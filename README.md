@@ -35,7 +35,7 @@ You need the server only for network games. The game against the computer works 
 | `Sea-Battle-server-0.1.1.zip` | Server, ready for Docker |
 | `Sea-Battle-pc-0.1.1-windows-x64.zip` | PC version, Windows on Intel or AMD |
 | `Sea-Battle-pc-0.1.1-windows-arm64.zip` | PC version, Windows on ARM |
-| `Sea-Battle-pc-0.1.1-macos.zip` | PC version, macOS on Apple silicon or Intel |
+| `Sea-Battle-pc-0.1.1-macos.pkg` | PC version, installer for macOS on Apple silicon or Intel |
 | `Sea-Battle-pc-0.1.1-linux-x64.tar.gz` | PC version, Linux on Intel or AMD |
 | `SHA256SUMS.txt` | Checksums |
 
