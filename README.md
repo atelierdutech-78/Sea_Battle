@@ -1,6 +1,6 @@
 # Sea Battle for Commodore 64 and PC
 
-Version 0.1.0
+Version 0.1.1
 
 Sea Battle is a Battleship game. Play alone against the computer, or against another player over the network. The game runs on PAL Commodore 64 computers, in 6502 assembly, and on Windows, macOS and Linux, in Rust. Both versions have the same screens and can play against each other. The game text is available in English, French, Spanish, Portuguese and Italian. A server connects the two players and runs in Docker.
 
@@ -20,8 +20,8 @@ On PC: download the `Sea-Battle-pc` archive for your system, extract it and run 
 
 On C64:
 
-1. Download `Sea-Battle-c64-0.1.0.zip` and extract it.
-2. Open `Sea-Battle.prg` in the [VICE](https://vice-emu.sourceforge.io/) emulator, or load it on a Commodore 64 Ultimate.
+1. Download `Sea-Battle-c64-0.1.1.zip` and extract it.
+2. Open `seabat.prg` in the [VICE](https://vice-emu.sourceforge.io/) emulator, or load it on a Commodore 64 Ultimate.
 
 You need the server only for network games. The game against the computer works on its own.
 
@@ -29,13 +29,13 @@ You need the server only for network games. The game against the computer works 
 
 | File | Contents |
 |---|---|
-| `Sea-Battle-0.1.0.prg` | C64 game only |
-| `Sea-Battle-c64-0.1.0.zip` | C64 game, simulated modem for VICE and launch scripts |
-| `Sea-Battle-server-0.1.0.zip` | Server, ready for Docker |
-| `Sea-Battle-pc-0.1.0-windows-x64.zip` | PC version, Windows on Intel or AMD |
-| `Sea-Battle-pc-0.1.0-windows-arm64.zip` | PC version, Windows on ARM |
-| `Sea-Battle-pc-0.1.0-macos.zip` | PC version, macOS on Apple silicon or Intel |
-| `Sea-Battle-pc-0.1.0-linux-x64.tar.gz` | PC version, Linux on Intel or AMD |
+| `seabat.prg` | C64 game only |
+| `Sea-Battle-c64-0.1.1.zip` | C64 game, simulated modem for VICE and launch scripts |
+| `Sea-Battle-server-0.1.1.zip` | Server, ready for Docker |
+| `Sea-Battle-pc-0.1.1-windows-x64.zip` | PC version, Windows on Intel or AMD |
+| `Sea-Battle-pc-0.1.1-windows-arm64.zip` | PC version, Windows on ARM |
+| `Sea-Battle-pc-0.1.1-macos.zip` | PC version, macOS on Apple silicon or Intel |
+| `Sea-Battle-pc-0.1.1-linux-x64.tar.gz` | PC version, Linux on Intel or AMD |
 | `SHA256SUMS.txt` | Checksums |
 
 ## Prepare a release
@@ -47,8 +47,8 @@ Version numbers use the form `MAJOR.MINOR.PATCH`.
 3. Commit your changes, then create and push the tag:
 
    ```
-   git tag v0.1.0
-   git push origin main v0.1.0
+   git tag v0.1.1
+   git push origin main v0.1.1
    ```
 
 4. GitHub Actions builds and tests the Windows version, builds the server, then creates a draft release with the C64, Windows and server files.

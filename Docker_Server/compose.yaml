@@ -2,7 +2,7 @@ name: bataille-navale
 services:
   serveur:
     build: .
-    image: bataille-navale-serveur:0.1.0
+    image: bataille-navale-serveur:0.1.1
     container_name: bataille-navale-serveur
     ports:
       # BN_ADRESSE=127.0.0.1 limite le serveur à ce PC.

@@ -16,7 +16,7 @@ The source code, file names and comments are in French.
    .\compile.bat
    ```
 
-The script writes `Sea-Battle.prg`.
+The script writes `seabat.prg`.
 
 ## Build on macOS
 
@@ -27,7 +27,7 @@ The script writes `Sea-Battle.prg`.
    sh compile.sh
    ```
 
-The script writes `Sea-Battle.prg`.
+The script writes `seabat.prg`.
 
 ## Run in VICE
 
@@ -51,7 +51,7 @@ $env:VICE = "D:\vice\bin\x64sc.exe"; .\lance.bat
 VICE=/path/to/x64sc sh lance.sh
 ```
 
-You can also drag `Sea-Battle.prg` into the VICE window.
+You can also drag `seabat.prg` into the VICE window.
 
 ## Languages
 
@@ -62,7 +62,7 @@ In a network game, each player keeps their own language.
 ## Play over the network
 
 1. Start the server: see [Docker_Server/README.md](../Docker_Server/README.md).
-2. On the Commodore 64 Ultimate, load `Sea-Battle.prg`. On a computer, run `lance_reseau` and keep the terminal open.
+2. On the Commodore 64 Ultimate, load `seabat.prg`. On a computer, run `lance_reseau` and keep the terminal open.
 3. On the title screen, choose "TWO PLAYERS ONLINE".
 4. Replace the suggested address with the address of your server, for example `192.168.1.50:6464`. Type your name if you want.
 5. Choose a random opponent, a private game, or join with a code.

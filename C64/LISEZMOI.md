@@ -1,10 +1,10 @@
 # Sea Battle for Commodore 64
 
-`Sea-Battle.prg` is the game, ready to run. It works in the [VICE](https://vice-emu.sourceforge.io/) emulator and on a Commodore 64 Ultimate.
+`seabat.prg` is the game, ready to run. It works in the [VICE](https://vice-emu.sourceforge.io/) emulator and on a Commodore 64 Ultimate.
 
 ## Against the computer
 
-Drag `Sea-Battle.prg` into the VICE window. With Python 3.9 or later, you can also run `lance.bat` (Windows) or `sh lance.sh` (macOS).
+Drag `seabat.prg` into the VICE window. With Python 3.9 or later, you can also run `lance.bat` (Windows) or `sh lance.sh` (macOS).
 
 ## Two players, over the network
 

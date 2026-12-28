@@ -13,7 +13,7 @@ import zipfile
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent
-JEU = ["LISEZMOI.md", "Sea-Battle.prg", "lance.bat", "lance.sh", "lance_reseau.bat", "lance_reseau.sh",
+JEU = ["LISEZMOI.md", "seabat.prg", "lance.bat", "lance.sh", "lance_reseau.bat", "lance_reseau.sh",
        "outils/vice.py", "reseau/pont_modem.py"]
 SERVEUR = ["README.md", "PROTOCOLE.md", "compose.yaml", "Dockerfile", ".dockerignore",
            "lignes.py", "partie.py", "serveur.py", "tests/client.py", "tests/test_limites.py",
@@ -50,13 +50,13 @@ def archive(chemin, dossier, fichiers):
 def main():
     version = (RACINE / "VERSION").read_text(encoding="utf-8").strip()
     controle_version(version)
-    prg = RACINE / "C64/Sea-Battle.prg"
+    prg = RACINE / "C64/seabat.prg"
     if subprocess.run([sys.executable, str(RACINE / "C64/outils/assemble.py"),
                        str(RACINE / "C64/bataille_navale.asm"), str(prg)]).returncode:
         raise SystemExit("ERREUR : compilation impossible.")
     dist = RACINE / "dist"
     dist.mkdir(exist_ok=True)
-    sorties = [dist / f"Sea-Battle-{version}.prg", dist / f"Sea-Battle-c64-{version}.zip",
+    sorties = [dist / "seabat.prg", dist / f"Sea-Battle-c64-{version}.zip",
                dist / f"Sea-Battle-server-{version}.zip"]
     sorties[0].write_bytes(prg.read_bytes())
     archive(sorties[1], RACINE / "C64", JEU)

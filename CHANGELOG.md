@@ -1,5 +1,14 @@
 # Versions
 
+## 0.1.1
+
+The game does not change. Versions 0.1.0 and 0.1.1 can play together.
+
+- Release files and the PC program are now named `Sea-Battle`. The C64 program is named `seabat.prg`, a short name that fits on a C64 disk.
+- The PC window title is now "Sea Battle".
+- The README files, the notices and this changelog are now in English.
+- New folder layout for the source code: `C64`, `pc` and `Docker_Server`.
+
 ## 0.1.0
 
 First published version.

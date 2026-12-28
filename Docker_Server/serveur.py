@@ -11,7 +11,7 @@ import signal
 from lignes import Liaison, LiaisonPerdue
 from partie import Partie, Refus
 
-VERSION_LOGICIEL = "0.1.0"
+VERSION_LOGICIEL = "0.1.1"
 VERSION = "1"               # version du protocole, comparée à celle du C64
 ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"      # sans I, O, 0, 1
 CODES_FAUX_MAX = 10
