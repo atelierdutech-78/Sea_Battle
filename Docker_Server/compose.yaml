@@ -1,0 +1,21 @@
+name: bataille-navale
+services:
+  serveur:
+    build: .
+    image: bataille-navale-serveur:0.1.0
+    container_name: bataille-navale-serveur
+    ports:
+      # BN_ADRESSE=127.0.0.1 limite le serveur à ce PC.
+      - "${BN_ADRESSE:-0.0.0.0}:6464:6464"
+    environment:
+      BN_JOUEURS_MAX: ${BN_JOUEURS_MAX:-400}
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    cpus: 1
+    pids_limit: 50
+    logging:
+      driver: json-file
+      options: {max-size: "1m", max-file: "3"}

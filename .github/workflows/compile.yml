@@ -1,0 +1,74 @@
+# Compile et teste tout à chaque envoi. Un tag vX.Y.Z prépare en plus un brouillon de release.
+name: Compiler
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pc:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { systeme: windows-latest, cibles: "x86_64-pc-windows-msvc aarch64-pc-windows-msvc" }
+          - { systeme: macos-latest, cibles: "aarch64-apple-darwin x86_64-apple-darwin" }
+          - { systeme: ubuntu-22.04, cibles: "x86_64-unknown-linux-gnu" }
+    runs-on: ${{ matrix.systeme }}
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v6
+      - name: Bibliothèques Linux
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev
+      - run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add ${{ matrix.cibles }}
+      - run: cargo test --locked
+        working-directory: C64/pc
+      - run: ${{ runner.os == 'Windows' && 'py -3' || 'python3' }} C64/pc/outils/paquet.py ${{ matrix.cibles }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: pc-${{ runner.os }}
+          path: dist/*
+          if-no-files-found: error
+
+  serveur:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 -m unittest tests.test_regles
+        working-directory: Docker_Server
+      - name: Image Docker, puis 50 duos
+        working-directory: Docker_Server
+        run: |
+          docker compose up -d --build --wait
+          python3 tests/test_serveur.py 127.0.0.1 6464 50
+          docker compose down
+
+  release:
+    needs: [pc, serveur]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Le tag suit VERSION
+        run: test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+      - uses: actions/download-artifact@v7
+        with:
+          path: dist
+          merge-multiple: true
+      - run: python3 release.py
+      - name: Brouillon de release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --draft --title "Version $(cat VERSION)" --notes-file CHANGELOG.md dist/*

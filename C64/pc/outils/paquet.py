@@ -1,0 +1,95 @@
+"""Compile la version PC et écrit son archive dans dist/.
+
+Usage : paquet.py CIBLE [CIBLE]
+Exemples de cibles : x86_64-pc-windows-msvc, aarch64-pc-windows-msvc, x86_64-unknown-linux-gnu.
+Deux cibles « apple-darwin » donnent une seule application, pour puce Apple et Intel.
+"""
+import io
+import json
+import platform
+import plistlib
+import subprocess
+import sys
+import tarfile
+import tempfile
+import zipfile
+from pathlib import Path
+
+PC = Path(__file__).resolve().parent.parent
+DIST = PC.parent.parent / "dist"
+VERSION = (PC.parent.parent / "VERSION").read_text(encoding="utf-8").strip()
+DATE = (2026, 1, 1, 0, 0, 0)
+NOMS = {"x86_64-pc-windows-msvc": "windows-x64", "aarch64-pc-windows-msvc": "windows-arm64",
+        "x86_64-unknown-linux-gnu": "linux-x64", "aarch64-unknown-linux-gnu": "linux-arm64"}
+
+
+def compile_cible(cible):
+    """Rend le chemin du programme."""
+    r = subprocess.run(["cargo", "build", "--release", "--locked", "--bin", "bataille-navale", "--target", cible,
+                        "--message-format=json-render-diagnostics"], cwd=PC, stdout=subprocess.PIPE)
+    if r.returncode:
+        raise SystemExit(f"ERREUR : compilation impossible pour {cible}.")
+    messages = [json.loads(ligne) for ligne in r.stdout.splitlines()]
+    return Path([m["executable"] for m in messages if m.get("executable")][-1])
+
+
+def application_mac(programmes, dossier):
+    """Fichiers de l'application macOS, signée sans certificat."""
+    app = dossier / "Bataille navale.app"
+    binaire = app / "Contents/MacOS/bataille-navale"
+    binaire.parent.mkdir(parents=True)
+    subprocess.run(["lipo", "-create", "-output", binaire, *programmes], check=True)
+    (app / "Contents/Info.plist").write_bytes(plistlib.dumps({
+        "CFBundleName": "Bataille navale", "CFBundleDisplayName": "Bataille navale",
+        "CFBundleIdentifier": "fr.bataille-navale.c64", "CFBundleExecutable": "bataille-navale",
+        "CFBundlePackageType": "APPL", "CFBundleVersion": VERSION, "CFBundleShortVersionString": VERSION,
+        "LSMinimumSystemVersion": "11.0", "NSHighResolutionCapable": True,
+        "NSLocalNetworkUsageDescription": "Le jeu se connecte au serveur de bataille navale de votre réseau."}))
+    subprocess.run(["codesign", "--force", "--sign", "-", app], check=True)
+    return {f.relative_to(dossier).as_posix(): f.read_bytes() for f in app.rglob("*") if f.is_file()}
+
+
+def ecrit(chemin, fichiers):
+    racine = chemin.name.removesuffix(".zip").removesuffix(".tar.gz")
+
+    def droits(nom):
+        return 0o644 if nom.endswith((".md", ".plist", "CodeResources")) else 0o755
+
+    if chemin.suffix == ".zip":
+        with zipfile.ZipFile(chemin, "w", zipfile.ZIP_DEFLATED) as z:
+            for nom, octets in fichiers.items():
+                info = zipfile.ZipInfo(f"{racine}/{nom}", DATE)
+                info.create_system, info.compress_type = 3, zipfile.ZIP_DEFLATED
+                info.external_attr = (0o100000 | droits(nom)) << 16
+                z.writestr(info, octets)
+    else:
+        with tarfile.open(chemin, "w:gz") as t:
+            for nom, octets in fichiers.items():
+                info = tarfile.TarInfo(f"{racine}/{nom}")
+                info.size, info.mode = len(octets), droits(nom)
+                t.addfile(info, io.BytesIO(octets))
+    print(f"dist/{chemin.name}  {chemin.stat().st_size} octets")
+
+
+def main():
+    cibles = sys.argv[1:]
+    mac = [c for c in cibles if c.endswith("apple-darwin")]
+    if not cibles or mac and (mac != cibles or platform.system() != "Darwin") or set(cibles) - set(mac) - set(NOMS):
+        raise SystemExit(__doc__)
+    DIST.mkdir(exist_ok=True)
+    notice = {"LISEZMOI.md": (PC / "LISEZMOI.md").read_bytes()}
+    if mac:
+        with tempfile.TemporaryDirectory() as tmp:
+            fichiers = application_mac([compile_cible(c) for c in mac], Path(tmp))
+        ecrit(DIST / f"bataille-navale-pc-{VERSION}-macos.zip", {**fichiers, **notice})
+        return
+    for cible in cibles:
+        programme = compile_cible(cible)
+        suffixe = "zip" if "windows" in cible else "tar.gz"
+        ecrit(DIST / f"bataille-navale-pc-{VERSION}-{NOMS[cible]}.{suffixe}",
+              {programme.name: programme.read_bytes(), **notice})
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    main()

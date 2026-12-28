@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.prg binary
+C64/pc/tests/ecrans_c64/*.txt linguist-generated

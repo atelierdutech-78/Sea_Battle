@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.prg
+dist/
+target/
+graphify-out/
+.DS_Store
+.env
