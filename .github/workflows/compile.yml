@@ -1,4 +1,4 @@
-# Compile et teste tout à chaque envoi. Un tag vX.Y.Z prépare en plus un brouillon de release.
+# Compile et teste la version Windows et le serveur à chaque envoi. macOS et Linux se compilent à la main. Un tag vX.Y.Z prépare en plus un brouillon de release.
 name: Compiler
 
 on:
@@ -12,31 +12,19 @@ permissions:
 
 jobs:
   pc:
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - { systeme: windows-latest, cibles: "x86_64-pc-windows-msvc aarch64-pc-windows-msvc" }
-          - { systeme: macos-latest, cibles: "aarch64-apple-darwin x86_64-apple-darwin" }
-          - { systeme: ubuntu-22.04, cibles: "x86_64-unknown-linux-gnu" }
-    runs-on: ${{ matrix.systeme }}
-    env:
-      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    runs-on: windows-latest
     defaults:
       run:
         shell: bash
     steps:
       - uses: actions/checkout@v6
-      - name: Bibliothèques Linux
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev
-      - run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add ${{ matrix.cibles }}
+      - run: rustup toolchain install stable --profile minimal && rustup default stable && rustup target add x86_64-pc-windows-msvc aarch64-pc-windows-msvc
       - run: cargo test --locked
         working-directory: pc
-      - run: ${{ runner.os == 'Windows' && 'py -3' || 'python3' }} pc/outils/paquet.py ${{ matrix.cibles }}
+      - run: py -3 pc/outils/paquet.py x86_64-pc-windows-msvc aarch64-pc-windows-msvc
       - uses: actions/upload-artifact@v6
         with:
-          name: pc-${{ runner.os }}
+          name: pc-Windows
           path: dist/*
           if-no-files-found: error
 

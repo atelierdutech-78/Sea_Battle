@@ -51,7 +51,8 @@ Version numbers use the form `MAJOR.MINOR.PATCH`.
    git push origin main v0.1.0
    ```
 
-4. GitHub Actions builds and tests the PC versions, builds the server, then creates a draft release with all the files.
-5. On GitHub, open **Releases**, review the draft and publish it.
+4. GitHub Actions builds and tests the Windows version, builds the server, then creates a draft release with the C64, Windows and server files.
+5. Build the macOS version on a Mac and the Linux version on Linux with `pc/outils/paquet.py`. Copy all the PC archives to `dist/`, then run `release.py` to update `SHA256SUMS.txt`.
+6. On GitHub, open **Releases** and add the macOS and Linux archives to the draft. Replace the C64, server and `SHA256SUMS.txt` files with those from `dist/`. Review the draft and publish it.
 
 To prepare the files on your own computer, run `pc/outils/paquet.py` with the target for your system, then `release.py`. The files are written to `dist/`. The macOS version can only be built on a Mac.
