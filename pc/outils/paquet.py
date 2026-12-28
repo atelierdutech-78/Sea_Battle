@@ -39,10 +39,14 @@ def application_mac(programmes, dossier):
     binaire = app / "Contents/MacOS/Sea-Battle"
     binaire.parent.mkdir(parents=True)
     subprocess.run(["lipo", "-create", "-output", binaire, *programmes], check=True)
+    ressources = app / "Contents/Resources"
+    ressources.mkdir()
+    (ressources / "SeaBattle.icns").write_bytes((PC.parent / "icons/macos/SeaBattle.icns").read_bytes())
     (app / "Contents/Info.plist").write_bytes(plistlib.dumps({
         "CFBundleName": "Sea Battle", "CFBundleDisplayName": "Sea Battle",
         "CFBundleIdentifier": "fr.bataille-navale.c64", "CFBundleExecutable": "Sea-Battle",
-        "CFBundlePackageType": "APPL", "CFBundleVersion": VERSION, "CFBundleShortVersionString": VERSION,
+        "CFBundleIconFile": "SeaBattle", "CFBundlePackageType": "APPL",
+        "CFBundleVersion": VERSION, "CFBundleShortVersionString": VERSION,
         "LSMinimumSystemVersion": "11.0", "NSHighResolutionCapable": True,
         "NSLocalNetworkUsageDescription": "Le jeu se connecte au serveur de bataille navale de votre réseau."}))
     subprocess.run(["codesign", "--force", "--sign", "-", app], check=True)
@@ -53,7 +57,7 @@ def ecrit(chemin, fichiers):
     racine = chemin.name.removesuffix(".zip").removesuffix(".tar.gz")
 
     def droits(nom):
-        return 0o644 if nom.endswith((".md", ".plist", "CodeResources")) else 0o755
+        return 0o644 if nom.endswith((".md", ".plist", ".icns", "CodeResources")) else 0o755
 
     if chemin.suffix == ".zip":
         with zipfile.ZipFile(chemin, "w", zipfile.ZIP_DEFLATED) as z:

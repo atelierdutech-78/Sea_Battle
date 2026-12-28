@@ -102,6 +102,8 @@ impl Fenetre {
             ..WindowOptions::default()
         };
         let mut fenetre = Window::new("Sea Battle", LARGEUR, HAUTEUR, options)?;
+        #[cfg(windows)]
+        met_icone(fenetre.get_window_handle());
         fenetre.set_target_fps(IMAGES);
         let touches = File::default();
         fenetre.set_input_callback(Box::new(Clavier { file: touches.clone(), shift: [false; 2] }));
@@ -115,6 +117,35 @@ impl Fenetre {
         };
         let manettes = Gilrs::new().ok();
         Ok(Fenetre { fenetre, ecran: vec![0; LARGEUR * HAUTEUR], image: Vec::new(), touches, manettes, sid, _son: son })
+    }
+}
+
+/// Donne à la fenêtre et à la barre des tâches l'icône mise dans le programme par build.rs.
+#[cfg(windows)]
+fn met_icone(fenetre: *mut std::ffi::c_void) {
+    use std::ffi::c_void;
+    #[link(name = "kernel32")]
+    extern "system" {
+        fn GetModuleHandleW(nom: *const u16) -> *mut c_void;
+    }
+    #[link(name = "user32")]
+    extern "system" {
+        fn GetSystemMetrics(numero: i32) -> i32;
+        fn LoadImageW(module: *mut c_void, nom: *const u16, genre: u32, l: i32, h: i32, options: u32) -> *mut c_void;
+        fn SendMessageW(fenetre: *mut c_void, message: u32, w: usize, l: isize) -> isize;
+    }
+    const WM_SETICON: u32 = 0x80;
+    const IMAGE_ICON: u32 = 1;
+    // Petite icône : SM_CXSMICON, SM_CYSMICON. Grande icône : SM_CXICON, SM_CYICON.
+    for (genre, l, h) in [(0, 49, 50), (1, 11, 12)] {
+        // SAFETY : la fenêtre existe, et l'icône numéro 1 reste chargée jusqu'à la fin du programme.
+        unsafe {
+            let icone = LoadImageW(GetModuleHandleW(std::ptr::null()), 1 as *const u16, IMAGE_ICON,
+                                   GetSystemMetrics(l), GetSystemMetrics(h), 0);
+            if !icone.is_null() {
+                SendMessageW(fenetre, WM_SETICON, genre, icone as isize);
+            }
+        }
     }
 }
 
