@@ -17,7 +17,7 @@ import threading
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
-sys.path[:0] = [str(RACINE / "reseau"), str(RACINE.parent.parent / "Docker_Server"), str(RACINE.parent.parent / "Docker_Server/tests")]
+sys.path[:0] = [str(RACINE / "reseau"), str(RACINE.parent / "Docker_Server"), str(RACINE.parent / "Docker_Server/tests")]
 from client import Client
 from lignes import Liaison
 from pont_modem import Pont, options_vice

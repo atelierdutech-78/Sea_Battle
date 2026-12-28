@@ -50,16 +50,16 @@ def archive(chemin, dossier, fichiers):
 def main():
     version = (RACINE / "VERSION").read_text(encoding="utf-8").strip()
     controle_version(version)
-    prg = RACINE / "C64/jeu/bataille_navale.prg"
-    if subprocess.run([sys.executable, str(RACINE / "C64/jeu/outils/assemble.py"),
-                       str(RACINE / "C64/jeu/bataille_navale.asm"), str(prg)]).returncode:
+    prg = RACINE / "C64/bataille_navale.prg"
+    if subprocess.run([sys.executable, str(RACINE / "C64/outils/assemble.py"),
+                       str(RACINE / "C64/bataille_navale.asm"), str(prg)]).returncode:
         raise SystemExit("ERREUR : compilation impossible.")
     dist = RACINE / "dist"
     dist.mkdir(exist_ok=True)
     sorties = [dist / f"bataille_navale-{version}.prg", dist / f"bataille-navale-c64-{version}.zip",
                dist / f"bataille-navale-serveur-{version}.zip"]
     sorties[0].write_bytes(prg.read_bytes())
-    archive(sorties[1], RACINE / "C64/jeu", JEU)
+    archive(sorties[1], RACINE / "C64", JEU)
     archive(sorties[2], RACINE / "Docker_Server", SERVEUR)
     sorties += sorted(dist.glob(f"bataille-navale-pc-{version}-*"))
     sommes = "".join(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.name}\n" for f in sorties)

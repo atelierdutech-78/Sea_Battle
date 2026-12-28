@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent
-sys.path[:0] = [str(ICI.parent.parent.parent / "Docker_Server"), str(ICI.parent.parent.parent / "Docker_Server/tests")]
+sys.path[:0] = [str(ICI.parent.parent / "Docker_Server"), str(ICI.parent.parent / "Docker_Server/tests")]
 from client import Client, flotte_hasard
 from essai_liaison import C64
 from partie import Flotte

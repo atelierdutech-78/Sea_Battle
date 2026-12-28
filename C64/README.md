@@ -59,7 +59,7 @@ En réseau, chaque joueur garde sa langue.
 
 ## Jouer en réseau
 
-1. Lancez le serveur : voir [Docker_Server/README.md](../../Docker_Server/README.md).
+1. Lancez le serveur : voir [Docker_Server/README.md](../Docker_Server/README.md).
 2. Sur le Commodore 64 Ultimate, chargez `bataille_navale.prg`. Sur un ordinateur, lancez `lance_reseau`, et gardez le terminal ouvert.
 3. Au titre, choisissez « DEUX JOUEURS EN RESEAU ».
 4. Remplacez l'adresse proposée par celle de votre serveur, par exemple `192.168.1.50:6464`. Tapez votre nom si vous voulez.

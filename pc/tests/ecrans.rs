@@ -168,7 +168,7 @@ fn change_de_langue_depuis_le_titre() {
 /// src/donnees.rs doit suivre les données de la version C64.
 #[test]
 fn memes_donnees_que_le_c64() {
-    let chemin = Path::new(env!("CARGO_MANIFEST_DIR")).join("../C64/jeu/donnees_ecran.asm");
+    let chemin = Path::new(env!("CARGO_MANIFEST_DIR")).join("../C64/donnees_ecran.asm");
     let asm = std::fs::read_to_string(chemin).unwrap();
     let octets: Vec<u8> = asm
         .lines()

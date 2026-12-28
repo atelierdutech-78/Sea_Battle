@@ -60,4 +60,4 @@ Python 3.9 ou plus récent est nécessaire : les tests lancent le vrai serveur.
 - `tests/reseau.rs` joue des parties complètes entre deux versions PC.
 - `outils/essai_c64.py` joue deux parties entre la version PC et la version C64 dans VICE : `py outils/essai_c64.py`, ou `python3` sur macOS et Linux.
 
-Les textes viennent de `C64/jeu/outils/langues.py`. Si un texte ou un écran du C64 change, lancez `outils/genere_donnees.py`, puis `outils/capture_c64.py`.
+Les textes viennent de `C64/outils/langues.py`. Si un texte ou un écran du C64 change, lancez `outils/genere_donnees.py`, puis `outils/capture_c64.py`.

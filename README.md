@@ -6,7 +6,7 @@ Un joueur contre l'ordinateur, ou deux joueurs en réseau. Le jeu existe pour Co
 
 | Dossier | Contenu | Installation |
 |---|---|---|
-| [`C64/jeu/`](C64/jeu/README.md) | Code du jeu pour C64, assembleur et tests | Compiler et jouer sur Windows ou macOS |
+| [`C64/`](C64/README.md) | Code du jeu pour C64, assembleur et tests | Compiler et jouer sur Windows ou macOS |
 | [`pc/`](pc/README.md) | Code de la version PC, en Rust, et tests | Compiler et jouer sur Windows, macOS ou Linux |
 | [`Docker_Server/`](Docker_Server/README.md) | Serveur pour deux joueurs, dans Docker | Installer sur Windows ou macOS |
 

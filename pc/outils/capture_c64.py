@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ICI.parent / "C64/jeu/outils"))
+sys.path.insert(0, str(ICI.parent / "C64/outils"))
 from verifie_placement import joue, touches, touches_langue
 from verifie_tir import CASES, CODE, OPTIONS
 
