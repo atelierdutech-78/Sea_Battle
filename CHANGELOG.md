@@ -2,12 +2,12 @@
 
 ## 0.1.0
 
-Première version publiée.
+First published version.
 
-- Version PC pour Windows, macOS et Linux, en Rust. Elle joue en réseau contre les C64.
-- Cinq langues au choix : anglais, français, espagnol, portugais et italien.
-- Page d'aide, et touches F1, F3, F5, F7 au titre.
-- Jeu contre l'ordinateur, au clavier ou au joystick.
-- Jeu à deux en réseau, avec un modem SwiftLink : joueur au hasard ou partie privée avec un code.
-- Serveur pour plusieurs parties en même temps, dans Docker.
-- Assembleur en Python : le jeu se compile sur Windows et macOS sans autre outil.
+- PC version for Windows, macOS and Linux, in Rust. It plays over the network against the C64 version.
+- Choice of five languages: English, French, Spanish, Portuguese and Italian.
+- Help page, and F1, F3, F5, F7 keys on the title screen.
+- Game against the computer, with keyboard or joystick.
+- Two-player network game, with a SwiftLink modem: random opponent or private game with a code.
+- Server for several games at the same time, in Docker.
+- Assembler in Python: the game builds on Windows and macOS without any other tool.

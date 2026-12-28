@@ -13,7 +13,7 @@ import zipfile
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent
-JEU = ["LISEZMOI.md", "bataille_navale.prg", "lance.bat", "lance.sh", "lance_reseau.bat", "lance_reseau.sh",
+JEU = ["LISEZMOI.md", "Sea-Battle.prg", "lance.bat", "lance.sh", "lance_reseau.bat", "lance_reseau.sh",
        "outils/vice.py", "reseau/pont_modem.py"]
 SERVEUR = ["README.md", "PROTOCOLE.md", "compose.yaml", "Dockerfile", ".dockerignore",
            "lignes.py", "partie.py", "serveur.py", "tests/client.py", "tests/test_limites.py",
@@ -26,8 +26,8 @@ def controle_version(version):
     for nom, texte in (("Docker_Server/serveur.py", f'VERSION_LOGICIEL = "{version}"'),
                        ("Docker_Server/compose.yaml", f"image: bataille-navale-serveur:{version}\n"),
                        ("Docker_Server/README.md", f"Version {version}\n"), ("README.md", f"Version {version}\n"),
-                       ("README.md", f"bataille-navale-c64-{version}.zip"),
-                       ("Docker_Server/README.md", f"bataille-navale-serveur-{version}.zip"),
+                       ("README.md", f"Sea-Battle-c64-{version}.zip"),
+                       ("Docker_Server/README.md", f"Sea-Battle-server-{version}.zip"),
                        ("pc/README.md", f"Version {version}\n"),
                        ("pc/Cargo.toml", f'\nversion = "{version}"\n'),
                        ("pc/Cargo.lock", f'name = "bataille-navale"\nversion = "{version}"\n'),
@@ -50,18 +50,18 @@ def archive(chemin, dossier, fichiers):
 def main():
     version = (RACINE / "VERSION").read_text(encoding="utf-8").strip()
     controle_version(version)
-    prg = RACINE / "C64/bataille_navale.prg"
+    prg = RACINE / "C64/Sea-Battle.prg"
     if subprocess.run([sys.executable, str(RACINE / "C64/outils/assemble.py"),
                        str(RACINE / "C64/bataille_navale.asm"), str(prg)]).returncode:
         raise SystemExit("ERREUR : compilation impossible.")
     dist = RACINE / "dist"
     dist.mkdir(exist_ok=True)
-    sorties = [dist / f"bataille_navale-{version}.prg", dist / f"bataille-navale-c64-{version}.zip",
-               dist / f"bataille-navale-serveur-{version}.zip"]
+    sorties = [dist / f"Sea-Battle-{version}.prg", dist / f"Sea-Battle-c64-{version}.zip",
+               dist / f"Sea-Battle-server-{version}.zip"]
     sorties[0].write_bytes(prg.read_bytes())
     archive(sorties[1], RACINE / "C64", JEU)
     archive(sorties[2], RACINE / "Docker_Server", SERVEUR)
-    sorties += sorted(dist.glob(f"bataille-navale-pc-{version}-*"))
+    sorties += sorted(dist.glob(f"Sea-Battle-pc-{version}-*"))
     sommes = "".join(f"{hashlib.sha256(f.read_bytes()).hexdigest()}  {f.name}\n" for f in sorties)
     (dist / "SHA256SUMS.txt").write_bytes(sommes.encode())
     print(f"Version {version} :")

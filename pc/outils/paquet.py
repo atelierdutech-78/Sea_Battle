@@ -35,13 +35,13 @@ def compile_cible(cible):
 
 def application_mac(programmes, dossier):
     """Fichiers de l'application macOS, signée sans certificat."""
-    app = dossier / "Bataille navale.app"
-    binaire = app / "Contents/MacOS/bataille-navale"
+    app = dossier / "Sea-Battle.app"
+    binaire = app / "Contents/MacOS/Sea-Battle"
     binaire.parent.mkdir(parents=True)
     subprocess.run(["lipo", "-create", "-output", binaire, *programmes], check=True)
     (app / "Contents/Info.plist").write_bytes(plistlib.dumps({
-        "CFBundleName": "Bataille navale", "CFBundleDisplayName": "Bataille navale",
-        "CFBundleIdentifier": "fr.bataille-navale.c64", "CFBundleExecutable": "bataille-navale",
+        "CFBundleName": "Sea Battle", "CFBundleDisplayName": "Sea Battle",
+        "CFBundleIdentifier": "fr.bataille-navale.c64", "CFBundleExecutable": "Sea-Battle",
         "CFBundlePackageType": "APPL", "CFBundleVersion": VERSION, "CFBundleShortVersionString": VERSION,
         "LSMinimumSystemVersion": "11.0", "NSHighResolutionCapable": True,
         "NSLocalNetworkUsageDescription": "Le jeu se connecte au serveur de bataille navale de votre réseau."}))
@@ -81,13 +81,13 @@ def main():
     if mac:
         with tempfile.TemporaryDirectory() as tmp:
             fichiers = application_mac([compile_cible(c) for c in mac], Path(tmp))
-        ecrit(DIST / f"bataille-navale-pc-{VERSION}-macos.zip", {**fichiers, **notice})
+        ecrit(DIST / f"Sea-Battle-pc-{VERSION}-macos.zip", {**fichiers, **notice})
         return
     for cible in cibles:
         programme = compile_cible(cible)
         suffixe = "zip" if "windows" in cible else "tar.gz"
-        ecrit(DIST / f"bataille-navale-pc-{VERSION}-{NOMS[cible]}.{suffixe}",
-              {programme.name: programme.read_bytes(), **notice})
+        ecrit(DIST / f"Sea-Battle-pc-{VERSION}-{NOMS[cible]}.{suffixe}",
+              {f"Sea-Battle{programme.suffix}": programme.read_bytes(), **notice})
 
 
 if __name__ == "__main__":

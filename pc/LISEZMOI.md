@@ -1,37 +1,37 @@
-# Bataille navale pour PC
+# Sea Battle for PC
 
-Le jeu du Commodore 64 pour Windows, macOS et Linux. Il joue contre l'ordinateur, ou en réseau contre un C64 ou un autre PC.
+The Commodore 64 game for Windows, macOS and Linux. Play against the computer, or over the network against a C64 or another PC.
 
-## Lancer
+## Start the game
 
-- **Windows** : double-cliquez sur `bataille-navale.exe`. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur « Informations complémentaires », puis « Exécuter quand même ».
-- **macOS** : ouvrez `Bataille navale.app`. Si macOS bloque le jeu, ouvrez « Réglages Système », « Confidentialité et sécurité », puis cliquez sur « Ouvrir quand même ».
-- **Linux** : lancez `./bataille-navale`. Les bibliothèques ALSA et udev sont nécessaires ; la plupart des bureaux les ont déjà.
+- **Windows**: double-click `Sea-Battle.exe`. If Windows shows "Windows protected your PC", click "More info", then "Run anyway".
+- **macOS**: open `Sea-Battle.app`. If macOS blocks the game, open "System Settings", "Privacy & Security", then click "Open Anyway".
+- **Linux**: run `./Sea-Battle`. The ALSA and udev libraries are required; most desktops already have them.
 
-Ces messages viennent de l'absence de signature payante du programme.
+These messages appear because the program does not have a paid signature.
 
-## Langue
+## Language
 
-Au départ, choisissez la langue avec les flèches, puis Entrée : anglais, français, espagnol, portugais ou italien. Pour changer ensuite, appuyez sur F7 au titre.
+At startup, choose the language with the arrow keys, then Enter: English, French, Spanish, Portuguese or Italian. To change it later, press F7 on the title screen.
 
-## Commandes
+## Controls
 
-| Action | Clavier | Manette |
+| Action | Keyboard | Gamepad |
 |---|---|---|
-| Déplacer | flèches, ou W A S D | croix ou stick gauche |
-| Choisir la case | lettre A à J, chiffre 1 à 9, 0 pour 10 ; Maj + A et Maj + D pour les lignes A et D | |
-| Poser, confirmer, tirer | Entrée (RET) | bouton bref |
-| Tourner le bateau, changer de vue | Espace | bouton tenu + direction |
-| Placer la flotte au hasard | R | |
-| Au titre : aide, ordinateur, réseau, langue | F1, F3, F5, F7 | |
-| Quitter la partie | Échap | |
+| Move | arrow keys, or W A S D | D-pad or left stick |
+| Choose the square | letter A to J, digit 1 to 9, 0 for 10; Shift + A and Shift + D for rows A and D | |
+| Place, confirm, shoot | Enter (RET) | short press of a button |
+| Rotate the ship, change view | Space | hold a button + direction |
+| Place the fleet at random | R | |
+| On the title screen: help, computer, network, language | F1, F3, F5, F7 | |
+| Quit the game | Esc | |
 
-Avec un clavier AZERTY, les chiffres marchent avec ou sans Maj.
+On an AZERTY keyboard, the digits work with or without Shift.
 
-## Jouer en réseau
+## Play over the network
 
-1. Un joueur lance le serveur : archive `bataille-navale-serveur` de la même release.
-2. Choisissez « DEUX JOUEURS EN RESEAU », puis tapez l'adresse du serveur, par exemple `192.168.1.50:6464`.
-3. Choisissez un joueur au hasard, une partie privée, ou un code reçu.
+1. One player starts the server: `Sea-Battle-server` archive from the same release.
+2. Choose "TWO PLAYERS ONLINE", then type the server address, for example `192.168.1.50:6464`.
+3. Choose a random opponent, a private game, or a code you received.
 
-L'adversaire peut jouer sur un Commodore 64, dans VICE, ou avec cette version. Chaque joueur garde sa langue. Le jeu oublie la langue et l'adresse à sa fermeture. Vous pouvez la donner au lancement : `bataille-navale 192.168.1.50:6464`.
+Your opponent can play on a Commodore 64, in VICE, or with this version. Each player keeps their own language. The game forgets the language and the address when it closes. You can give the address at startup: `Sea-Battle 192.168.1.50:6464`.

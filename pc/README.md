@@ -4,7 +4,7 @@ Version 0.1.0
 
 The Commodore 64 Sea Battle game for Windows, macOS and Linux, in Rust. The screens, rules, controls and sounds follow the C64 version. For network games, it uses the same server: a PC can play against a C64, real or in VICE, or against another PC.
 
-To play without building, get the `bataille-navale-pc` archive for your system from the Releases. The controls are described in [LISEZMOI.md](LISEZMOI.md) (in French).
+To play without building, get the `Sea-Battle-pc` archive for your system from the Releases. The controls are described in [LISEZMOI.md](LISEZMOI.md).
 
 ## Build
 

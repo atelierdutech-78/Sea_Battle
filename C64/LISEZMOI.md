@@ -1,32 +1,32 @@
-# Bataille navale pour Commodore 64
+# Sea Battle for Commodore 64
 
-`bataille_navale.prg` est le jeu, prêt à lancer. Il marche dans l'émulateur [VICE](https://vice-emu.sourceforge.io/) et sur un Commodore 64 Ultimate.
+`Sea-Battle.prg` is the game, ready to run. It works in the [VICE](https://vice-emu.sourceforge.io/) emulator and on a Commodore 64 Ultimate.
 
-## Contre l'ordinateur
+## Against the computer
 
-Glissez `bataille_navale.prg` dans la fenêtre de VICE. Avec Python 3.9 ou plus récent, vous pouvez aussi lancer `lance.bat` (Windows) ou `sh lance.sh` (macOS).
+Drag `Sea-Battle.prg` into the VICE window. With Python 3.9 or later, you can also run `lance.bat` (Windows) or `sh lance.sh` (macOS).
 
-## À deux, en réseau
+## Two players, over the network
 
-1. Un des joueurs installe le serveur : archive `bataille-navale-serveur` de la même release.
-2. Chaque joueur lance `lance_reseau.bat` (Windows) ou `sh lance_reseau.sh` (macOS), et garde le terminal ouvert. Python est nécessaire.
-3. Au titre, choisissez « DEUX JOUEURS EN RESEAU », puis tapez l'adresse du serveur, par exemple `192.168.1.50:6464`.
+1. One of the players installs the server: `Sea-Battle-server` archive from the same release.
+2. Each player runs `lance_reseau.bat` (Windows) or `sh lance_reseau.sh` (macOS), and keeps the terminal open. Python is required.
+3. On the title screen, choose "TWO PLAYERS ONLINE", then type the server address, for example `192.168.1.50:6464`.
 
-Si VICE est introuvable, mettez le chemin de `x64sc` dans la variable d'environnement `VICE`.
+If VICE is not found, set the path of `x64sc` in the `VICE` environment variable.
 
-## Langue
+## Language
 
-Au départ, choisissez la langue avec les curseurs, puis RETURN : anglais, français, espagnol, portugais ou italien. Pour changer ensuite, appuyez sur F7 au titre.
+At startup, choose the language with the cursor keys, then RETURN: English, French, Spanish, Portuguese or Italian. To change it later, press F7 on the title screen.
 
-## Commandes
+## Controls
 
-| Action | Clavier | Joystick (port 2) |
+| Action | Keyboard | Joystick (port 2) |
 |---|---|---|
-| Déplacer | curseurs, ou W A S D | direction |
-| Poser, confirmer, tirer | RETURN | feu bref |
-| Tourner le bateau, changer de vue | ESPACE | feu tenu + direction |
-| Placer la flotte au hasard | R | |
-| Au titre : aide, ordinateur, réseau, langue | F1, F3, F5, F7 | |
-| Quitter | STOP (Échap dans VICE) | |
+| Move | cursor keys, or W A S D | direction |
+| Place, confirm, shoot | RETURN | short press of fire |
+| Rotate the ship, change view | SPACE | hold fire + direction |
+| Place the fleet at random | R | |
+| On the title screen: help, computer, network, language | F1, F3, F5, F7 | |
+| Quit | STOP (Esc in VICE) | |
 
-Les règles, le code source et les réglages du modem sont dans le dépôt GitHub.
+The rules, the source code and the modem settings are in the GitHub repository.

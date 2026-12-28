@@ -101,7 +101,7 @@ impl Fenetre {
             scale_mode: ScaleMode::Stretch, // voir avec_marges
             ..WindowOptions::default()
         };
-        let mut fenetre = Window::new("Bataille navale", LARGEUR, HAUTEUR, options)?;
+        let mut fenetre = Window::new("Sea Battle", LARGEUR, HAUTEUR, options)?;
         fenetre.set_target_fps(IMAGES);
         let touches = File::default();
         fenetre.set_input_callback(Box::new(Clavier { file: touches.clone(), shift: [false; 2] }));

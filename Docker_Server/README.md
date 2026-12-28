@@ -27,7 +27,7 @@ docker compose version
 
 ## 2. Start the server
 
-1. Download `bataille-navale-serveur-0.1.0.zip` from the Releases and extract it. You can also use this folder of the repository.
+1. Download `Sea-Battle-server-0.1.0.zip` from the Releases and extract it. You can also use this folder of the repository.
 2. Open PowerShell (Windows) or Terminal (macOS) in the folder that contains `compose.yaml`.
 3. Run:
 
@@ -83,7 +83,7 @@ Write these settings in a `.env` file, next to `compose.yaml`, then run `docker 
 | `failed to connect to the docker API` or `Cannot connect to the Docker daemon` | Docker Desktop is stopped. Open it and wait |
 | `port is already allocated` | Another program uses port 6464. Stop it, or change `:6464:6464` to `:6465:6464` in `compose.yaml` and type port 6465 in the game |
 | `container name ... is already in use` | An old server exists. Remove it with `docker rm -f bataille-navale-serveur` |
-| The game says that the server does not answer | Check the address, then the firewall, with step 3 |
+| The game shows "THE SERVER DOES NOT ANSWER" | Check the address, then the firewall, with step 3 |
 
 ## Before you open it to the Internet
 

@@ -50,7 +50,7 @@ class Essai:
         await self.frappe([0xC1 + int(case[1]), 0x30 + (int(case[0]) + 1) % 10, 13])
 
     async def joue(self, serveur):
-        await asyncio.to_thread(self.c.lance, ICI.parent / "bataille_navale.prg")
+        await asyncio.to_thread(self.c.lance, ICI.parent / "Sea-Battle.prg")
         await self.attend(24, "RETURN = OK")
         await self.frappe([13])             # garde le français
         await self.attend(19, "DEUX JOUEURS EN RESEAU")

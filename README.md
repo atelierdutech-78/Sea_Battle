@@ -10,18 +10,18 @@ Sea Battle is a Battleship game. Play alone against the computer, or against ano
 | [`pc/`](pc/README.md) | PC version source code, in Rust, and tests | Build and play on Windows, macOS or Linux |
 | [`Docker_Server/`](Docker_Server/README.md) | Two-player server, in Docker | Install on Windows or macOS |
 
-The code comments, file names, changelog and some detailed documents are in French.
+The code comments, file names and some detailed documents are in French.
 
 ## Play without building
 
 Open the **Releases** page of this repository.
 
-On PC: download the `bataille-navale-pc` archive for your system, extract it and run the game.
+On PC: download the `Sea-Battle-pc` archive for your system, extract it and run the game.
 
 On C64:
 
-1. Download `bataille-navale-c64-0.1.0.zip` and extract it.
-2. Open `bataille_navale.prg` in the [VICE](https://vice-emu.sourceforge.io/) emulator, or load it on a Commodore 64 Ultimate.
+1. Download `Sea-Battle-c64-0.1.0.zip` and extract it.
+2. Open `Sea-Battle.prg` in the [VICE](https://vice-emu.sourceforge.io/) emulator, or load it on a Commodore 64 Ultimate.
 
 You need the server only for network games. The game against the computer works on its own.
 
@@ -29,13 +29,13 @@ You need the server only for network games. The game against the computer works 
 
 | File | Contents |
 |---|---|
-| `bataille_navale-0.1.0.prg` | C64 game only |
-| `bataille-navale-c64-0.1.0.zip` | C64 game, simulated modem for VICE and launch scripts |
-| `bataille-navale-serveur-0.1.0.zip` | Server, ready for Docker |
-| `bataille-navale-pc-0.1.0-windows-x64.zip` | PC version, Windows on Intel or AMD |
-| `bataille-navale-pc-0.1.0-windows-arm64.zip` | PC version, Windows on ARM |
-| `bataille-navale-pc-0.1.0-macos.zip` | PC version, macOS on Apple silicon or Intel |
-| `bataille-navale-pc-0.1.0-linux-x64.tar.gz` | PC version, Linux on Intel or AMD |
+| `Sea-Battle-0.1.0.prg` | C64 game only |
+| `Sea-Battle-c64-0.1.0.zip` | C64 game, simulated modem for VICE and launch scripts |
+| `Sea-Battle-server-0.1.0.zip` | Server, ready for Docker |
+| `Sea-Battle-pc-0.1.0-windows-x64.zip` | PC version, Windows on Intel or AMD |
+| `Sea-Battle-pc-0.1.0-windows-arm64.zip` | PC version, Windows on ARM |
+| `Sea-Battle-pc-0.1.0-macos.zip` | PC version, macOS on Apple silicon or Intel |
+| `Sea-Battle-pc-0.1.0-linux-x64.tar.gz` | PC version, Linux on Intel or AMD |
 | `SHA256SUMS.txt` | Checksums |
 
 ## Prepare a release
