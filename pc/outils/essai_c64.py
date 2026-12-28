@@ -13,7 +13,7 @@ import tempfile
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ICI.parent / "jeu/outils"))
+sys.path.insert(0, str(ICI.parent / "C64/jeu/outils"))
 from verifie_reseau import BAS, CONNECTE, DEL, JOUE, RET, Machine, attend, taille, verifie_fin
 from serveur import Serveur
 

@@ -16,8 +16,8 @@ import zipfile
 from pathlib import Path
 
 PC = Path(__file__).resolve().parent.parent
-DIST = PC.parent.parent / "dist"
-VERSION = (PC.parent.parent / "VERSION").read_text(encoding="utf-8").strip()
+DIST = PC.parent / "dist"
+VERSION = (PC.parent / "VERSION").read_text(encoding="utf-8").strip()
 DATE = (2026, 1, 1, 0, 0, 0)
 NOMS = {"x86_64-pc-windows-msvc": "windows-x64", "aarch64-pc-windows-msvc": "windows-arm64",
         "x86_64-unknown-linux-gnu": "linux-x64", "aarch64-unknown-linux-gnu": "linux-arm64"}

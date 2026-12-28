@@ -42,7 +42,7 @@ cargo run --release -- 192.168.1.50:6464
 |---|---|
 | `src/jeu.rs` | Déroulement : menus, placement, tours, fin, réseau |
 | `src/regles.rs`, `src/ordinateur.rs` | Flottes et tirs, choix de l'ordinateur |
-| `src/reseau.rs` | Liaison avec le serveur, voir [PROTOCOLE.md](../../Docker_Server/PROTOCOLE.md) |
+| `src/reseau.rs` | Liaison avec le serveur, voir [PROTOCOLE.md](../Docker_Server/PROTOCOLE.md) |
 | `src/ecran.rs`, `src/police.rs` | Écran de 40 x 25 caractères, et dessin des caractères |
 | `src/donnees.rs`, `src/langues.rs` | Plateau et bateaux, textes des cinq langues : produits par `outils/genere_donnees.py` |
 | `src/sid.rs`, `src/son.rs` | Voix du SID et effets sonores |
@@ -60,4 +60,4 @@ Python 3.9 ou plus récent est nécessaire : les tests lancent le vrai serveur.
 - `tests/reseau.rs` joue des parties complètes entre deux versions PC.
 - `outils/essai_c64.py` joue deux parties entre la version PC et la version C64 dans VICE : `py outils/essai_c64.py`, ou `python3` sur macOS et Linux.
 
-Les textes viennent de `jeu/outils/langues.py`. Si un texte ou un écran du C64 change, lancez `outils/genere_donnees.py`, puis `outils/capture_c64.py`.
+Les textes viennent de `C64/jeu/outils/langues.py`. Si un texte ou un écran du C64 change, lancez `outils/genere_donnees.py`, puis `outils/capture_c64.py`.

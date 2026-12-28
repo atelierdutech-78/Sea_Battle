@@ -17,7 +17,7 @@ struct Serveur(Child, u16);
 impl Serveur {
     #[allow(clippy::zombie_processes)] // le processus est attendu dans drop
     fn lance(port: u16) -> Self {
-        let script = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../Docker_Server/serveur.py");
+        let script = Path::new(env!("CARGO_MANIFEST_DIR")).join("../Docker_Server/serveur.py");
         let python: &[&str] = if cfg!(windows) { &["py", "-3"] } else { &["python3"] };
         let enfant = Command::new(python[0])
             .args(&python[1..])

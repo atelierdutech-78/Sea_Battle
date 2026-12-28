@@ -1,12 +1,12 @@
 """Écrit src/donnees.rs et src/langues.rs à partir du jeu C64.
 
-Sources : jeu/BATAILLE_NAVALE_C64.md pour l'écran et les caractères, jeu/outils/langues.py pour les textes.
+Sources : C64/jeu/BATAILLE_NAVALE_C64.md pour l'écran et les caractères, C64/jeu/outils/langues.py pour les textes.
 """
 import sys
 from pathlib import Path
 
 ICI = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ICI.parent / "jeu/outils"))
+sys.path.insert(0, str(ICI.parent / "C64/jeu/outils"))
 import langues
 from genere_donnees import lire_spec
 

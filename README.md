@@ -7,7 +7,7 @@ Un joueur contre l'ordinateur, ou deux joueurs en réseau. Le jeu existe pour Co
 | Dossier | Contenu | Installation |
 |---|---|---|
 | [`C64/jeu/`](C64/jeu/README.md) | Code du jeu pour C64, assembleur et tests | Compiler et jouer sur Windows ou macOS |
-| [`C64/pc/`](C64/pc/README.md) | Code de la version PC, en Rust, et tests | Compiler et jouer sur Windows, macOS ou Linux |
+| [`pc/`](pc/README.md) | Code de la version PC, en Rust, et tests | Compiler et jouer sur Windows, macOS ou Linux |
 | [`Docker_Server/`](Docker_Server/README.md) | Serveur pour deux joueurs, dans Docker | Installer sur Windows ou macOS |
 
 ## Jouer sans compiler
@@ -40,7 +40,7 @@ Le serveur sert seulement au jeu en réseau. Contre l'ordinateur, le jeu marche 
 
 Le numéro de version suit la forme `MAJEUR.MINEUR.CORRECTIF`.
 
-1. Changez le numéro dans `VERSION`, `Docker_Server/serveur.py`, `Docker_Server/compose.yaml`, `C64/pc/Cargo.toml` et les README. Lancez `cargo check` dans `C64/pc/` : il met `Cargo.lock` à jour.
+1. Changez le numéro dans `VERSION`, `Docker_Server/serveur.py`, `Docker_Server/compose.yaml`, `pc/Cargo.toml` et les README. Lancez `cargo check` dans `pc/` : il met `Cargo.lock` à jour.
 2. Ajoutez une section dans `CHANGELOG.md`.
 3. Faites un commit, puis créez et envoyez le tag :
 
@@ -52,4 +52,4 @@ Le numéro de version suit la forme `MAJEUR.MINEUR.CORRECTIF`.
 4. GitHub Actions compile et teste les versions PC, construit le serveur, puis crée un brouillon de release avec tous les fichiers.
 5. Sur GitHub, ouvrez **Releases**, relisez le brouillon et publiez-le.
 
-Pour préparer les fichiers sur votre ordinateur, lancez `C64/pc/outils/paquet.py` avec la cible de votre système, puis `release.py`. Les fichiers sont dans `dist/`. Une version macOS se compile seulement sur un Mac.
+Pour préparer les fichiers sur votre ordinateur, lancez `pc/outils/paquet.py` avec la cible de votre système, puis `release.py`. Les fichiers sont dans `dist/`. Une version macOS se compile seulement sur un Mac.

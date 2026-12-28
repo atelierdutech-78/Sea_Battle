@@ -3,7 +3,7 @@
 Usage : release.py
 Compile le jeu C64, vérifie que le numéro de version est le même partout, puis écrit
 le .prg, les archives du C64 et du serveur, et les sommes de contrôle de toute la release.
-Les archives PC viennent de C64/pc/outils/paquet.py, lancé avant.
+Les archives PC viennent de pc/outils/paquet.py, lancé avant.
 """
 import hashlib
 import re
@@ -28,9 +28,9 @@ def controle_version(version):
                        ("Docker_Server/README.md", f"Version {version}\n"), ("README.md", f"Version {version}\n"),
                        ("README.md", f"bataille-navale-c64-{version}.zip"),
                        ("Docker_Server/README.md", f"bataille-navale-serveur-{version}.zip"),
-                       ("C64/pc/README.md", f"Version {version}\n"),
-                       ("C64/pc/Cargo.toml", f'\nversion = "{version}"\n'),
-                       ("C64/pc/Cargo.lock", f'name = "bataille-navale"\nversion = "{version}"\n'),
+                       ("pc/README.md", f"Version {version}\n"),
+                       ("pc/Cargo.toml", f'\nversion = "{version}"\n'),
+                       ("pc/Cargo.lock", f'name = "bataille-navale"\nversion = "{version}"\n'),
                        ("CHANGELOG.md", f"## {version}\n")):
         if texte not in (RACINE / nom).read_text(encoding="utf-8"):
             raise SystemExit(f"ERREUR : {nom} ne contient pas : {texte.strip()}")
