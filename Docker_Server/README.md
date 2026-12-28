@@ -1,112 +1,112 @@
-# Le serveur
+# The server
 
 Version 0.1.0
 
-Le serveur relie deux joueurs, sur C64 ou sur PC, et joue l'arbitre. Il gère plusieurs parties en même temps. Il tourne dans Docker, sur Windows ou macOS, et écoute sur le port TCP 6464. Les messages sont décrits dans [PROTOCOLE.md](PROTOCOLE.md).
+The server connects two players, on C64 or PC, and acts as the referee. It handles several games at the same time. It runs in Docker, on Windows or macOS, and listens on TCP port 6464. The messages are described in [PROTOCOLE.md](PROTOCOLE.md) (in French).
 
-## 1. Installer Docker
+## 1. Install Docker
 
 ### Windows
 
-1. Ouvrez PowerShell en administrateur et installez WSL 2 : `wsl --install`. Redémarrez le PC si Windows le demande.
-2. Installez Docker Desktop : `winget install Docker.DockerDesktop`, ou le programme de [la page Docker pour Windows](https://docs.docker.com/desktop/setup/install/windows-install/). Cette page donne aussi les versions de Windows acceptées.
-3. Ouvrez Docker Desktop et attendez la fin du démarrage.
+1. Open PowerShell as administrator and install WSL 2: `wsl --install`. Restart the PC if Windows asks you to.
+2. Install Docker Desktop: `winget install Docker.DockerDesktop`, or the installer from [the Docker page for Windows](https://docs.docker.com/desktop/setup/install/windows-install/). This page also lists the supported Windows versions.
+3. Open Docker Desktop and wait until it has started.
 
 ### macOS
 
-1. Menu Pomme, « À propos de ce Mac » : notez si la puce est Apple ou Intel.
-2. Téléchargez la version pour cette puce sur [la page Docker pour Mac](https://docs.docker.com/desktop/setup/install/mac-install/).
-3. Ouvrez `Docker.dmg` et glissez Docker dans Applications.
-4. Ouvrez Docker et attendez la fin du démarrage.
+1. Apple menu, "About This Mac": note whether the chip is Apple or Intel.
+2. Download the version for this chip from [the Docker page for Mac](https://docs.docker.com/desktop/setup/install/mac-install/).
+3. Open `Docker.dmg` and drag Docker to Applications.
+4. Open Docker and wait until it has started.
 
-### Vérifier
+### Check
 
 ```
 docker compose version
 ```
 
-## 2. Lancer le serveur
+## 2. Start the server
 
-1. Téléchargez `bataille-navale-serveur-0.1.0.zip` dans les Releases et décompressez-le. Vous pouvez aussi utiliser ce dossier du dépôt.
-2. Ouvrez PowerShell (Windows) ou le Terminal (macOS) dans le dossier qui contient `compose.yaml`.
-3. Lancez :
+1. Download `bataille-navale-serveur-0.1.0.zip` from the Releases and extract it. You can also use this folder of the repository.
+2. Open PowerShell (Windows) or Terminal (macOS) in the folder that contains `compose.yaml`.
+3. Run:
 
    ```
    docker compose up -d --build
    ```
 
-4. Vérifiez :
+4. Check:
 
    ```
    docker compose ps
    docker compose logs
    ```
 
-   L'état devient `healthy` après environ 30 secondes. Le journal contient `serveur 0.1.0 prêt, port 6464`.
+   The status becomes `healthy` after about 30 seconds. The log contains `serveur 0.1.0 prêt, port 6464` (server ready).
 
-| Action | Commande |
+| Action | Command |
 |---|---|
-| Suivre le journal | `docker compose logs -f` |
-| Arrêter | `docker compose down` |
-| Installer une nouvelle version | Remplacez les fichiers, puis `docker compose up -d --build` |
+| Follow the log | `docker compose logs -f` |
+| Stop | `docker compose down` |
+| Install a new version | Replace the files, then `docker compose up -d --build` |
 
-Le serveur redémarre avec Docker Desktop, sauf si vous l'arrêtez. Un arrêt coupe toutes les parties : rien n'est gardé sur disque.
+The server restarts with Docker Desktop, unless you stop it. Stopping it ends all games: nothing is saved to disk.
 
-## 3. Connecter les joueurs
+## 3. Connect the players
 
-1. Trouvez l'adresse de l'ordinateur sur votre réseau :
-   - Windows : `ipconfig`, ligne « Adresse IPv4 » ;
-   - macOS : `ipconfig getifaddr en0` (essayez `en1` si la réponse est vide).
-2. Si le pare-feu demande une autorisation pour Docker, acceptez pour le réseau privé.
-3. Depuis un autre ordinateur, vérifiez le port, avec votre adresse :
-   - Windows : `Test-NetConnection 192.168.1.50 -Port 6464` ;
-   - macOS : `nc -vz 192.168.1.50 6464`.
-4. Dans le jeu, choisissez « DEUX JOUEURS EN RESEAU » et tapez l'adresse, par exemple `192.168.1.50:6464`.
+1. Find the address of the computer on your network:
+   - Windows: `ipconfig`, "IPv4 Address" line;
+   - macOS: `ipconfig getifaddr en0` (try `en1` if the answer is empty).
+2. If the firewall asks for permission for Docker, accept for the private network.
+3. From another computer, check the port, with your address:
+   - Windows: `Test-NetConnection 192.168.1.50 -Port 6464`;
+   - macOS: `nc -vz 192.168.1.50 6464`.
+4. In the game, choose "TWO PLAYERS ONLINE" and type the address, for example `192.168.1.50:6464`.
 
-L'adresse de l'ordinateur peut changer. Réservez-la dans votre box.
+The address of the computer can change. Reserve it in your router.
 
-## Réglages
+## Settings
 
-Écrivez ces réglages dans un fichier `.env`, à côté de `compose.yaml`, puis relancez `docker compose up -d`.
+Write these settings in a `.env` file, next to `compose.yaml`, then run `docker compose up -d` again.
 
-| Variable | Défaut | Rôle |
+| Variable | Default | Purpose |
 |---|---|---|
-| `BN_ADRESSE` | `0.0.0.0` | Adresse où le port 6464 est ouvert. `127.0.0.1` : cet ordinateur seulement |
-| `BN_JOUEURS_MAX` | `400` | Joueurs connectés en même temps |
+| `BN_ADRESSE` | `0.0.0.0` | Address on which port 6464 is open. `127.0.0.1`: this computer only |
+| `BN_JOUEURS_MAX` | `400` | Players connected at the same time |
 
-`serveur.py` lit aussi `BN_PING`, `BN_SILENCE`, `BN_ACCUEIL` et `BN_INACTIF`, en secondes. Pour les changer, ajoutez-les dans `environment` de `compose.yaml`.
+`serveur.py` also reads `BN_PING`, `BN_SILENCE`, `BN_ACCUEIL` and `BN_INACTIF`, in seconds. To change them, add them to `environment` in `compose.yaml`.
 
-## En cas de problème
+## Troubleshooting
 
-| Problème | Solution |
+| Problem | Solution |
 |---|---|
-| `failed to connect to the docker API` ou `Cannot connect to the Docker daemon` | Docker Desktop est arrêté. Ouvrez-le et attendez |
-| `port is already allocated` | Un autre programme utilise le port 6464. Arrêtez-le, ou changez `:6464:6464` en `:6465:6464` dans `compose.yaml` et tapez le port 6465 dans le jeu |
-| `container name ... is already in use` | Un ancien serveur existe. Arrêtez-le avec `docker rm -f bataille-navale-serveur` |
-| Le jeu affiche « LE SERVEUR NE REPOND PAS » | Vérifiez l'adresse, puis le pare-feu, avec l'étape 3 |
+| `failed to connect to the docker API` or `Cannot connect to the Docker daemon` | Docker Desktop is stopped. Open it and wait |
+| `port is already allocated` | Another program uses port 6464. Stop it, or change `:6464:6464` to `:6465:6464` in `compose.yaml` and type port 6465 in the game |
+| `container name ... is already in use` | An old server exists. Remove it with `docker rm -f bataille-navale-serveur` |
+| The game says that the server does not answer | Check the address, then the firewall, with step 3 |
 
-## Avant une ouverture sur Internet
+## Before you open it to the Internet
 
-- La liaison n'est pas chiffrée. N'ajoutez ni mot de passe ni donnée personnelle.
-- Le serveur ne limite pas le nombre de connexions par adresse. Sous Docker Desktop, il ne peut pas voir la vraie adresse des joueurs. Mettez cette limite dans un pare-feu.
+- The connection is not encrypted. Do not add passwords or personal data.
+- The server does not limit the number of connections per address. Under Docker Desktop, it cannot see the real address of the players. Set this limit in a firewall.
 
-## Fichiers
+## Files
 
-| Fichier | Contenu |
+| File | Contents |
 |---|---|
-| `serveur.py` | Connexions, codes de partie, duos |
-| `partie.py` | Règles du jeu |
-| `lignes.py` | Numéros, contrôle et renvoi des lignes |
-| `Dockerfile`, `compose.yaml` | Conteneur |
+| `serveur.py` | Connections, game codes, pairs of players |
+| `partie.py` | Game rules |
+| `lignes.py` | Line numbers, checks and retransmission |
+| `Dockerfile`, `compose.yaml` | Container |
 | `tests/` | Tests |
 
 ## Tests
 
-Ils demandent Python 3. Remplacez `py` par `python3` sur macOS.
+They require Python 3. Replace `py` with `python3` on macOS.
 
 ```
 py -m unittest tests.test_regles
 py tests/test_serveur.py 127.0.0.1 6464 150
 ```
 
-Le dernier nombre est le nombre de duos en même temps ; le serveur doit tourner. `tests/test_limites.py` demande un serveur avec des réglages courts, indiqués au début du fichier.
+The last number is the number of pairs playing at the same time; the server must be running. `tests/test_limites.py` requires a server with short timeouts, given at the start of the file.

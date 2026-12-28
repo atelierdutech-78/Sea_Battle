@@ -1,55 +1,57 @@
-# Bataille navale pour Commodore 64 et PC
+# Sea Battle for Commodore 64 and PC
 
 Version 0.1.0
 
-Un joueur contre l'ordinateur, ou deux joueurs en réseau. Le jeu existe pour Commodore 64 PAL, en assembleur 6502, et pour Windows, macOS et Linux, en Rust. Les deux versions ont le même écran et jouent ensemble. Les textes sont en anglais, français, espagnol, portugais ou italien, au choix. Le serveur relie les deux joueurs et tourne dans Docker.
+Sea Battle is a Battleship game. Play alone against the computer, or against another player over the network. The game runs on PAL Commodore 64 computers, in 6502 assembly, and on Windows, macOS and Linux, in Rust. Both versions have the same screens and can play against each other. The game text is available in English, French, Spanish, Portuguese and Italian. A server connects the two players and runs in Docker.
 
-| Dossier | Contenu | Installation |
+| Folder | Contents | Setup |
 |---|---|---|
-| [`C64/`](C64/README.md) | Code du jeu pour C64, assembleur et tests | Compiler et jouer sur Windows ou macOS |
-| [`pc/`](pc/README.md) | Code de la version PC, en Rust, et tests | Compiler et jouer sur Windows, macOS ou Linux |
-| [`Docker_Server/`](Docker_Server/README.md) | Serveur pour deux joueurs, dans Docker | Installer sur Windows ou macOS |
+| [`C64/`](C64/README.md) | C64 game source code, assembler and tests | Build and play on Windows or macOS |
+| [`pc/`](pc/README.md) | PC version source code, in Rust, and tests | Build and play on Windows, macOS or Linux |
+| [`Docker_Server/`](Docker_Server/README.md) | Two-player server, in Docker | Install on Windows or macOS |
 
-## Jouer sans compiler
+The code comments, file names, changelog and some detailed documents are in French.
 
-Ouvrez la page **Releases** de ce dépôt.
+## Play without building
 
-Sur PC : téléchargez l'archive `bataille-navale-pc` de votre système, décompressez-la et lancez le jeu.
+Open the **Releases** page of this repository.
 
-Sur C64 :
+On PC: download the `bataille-navale-pc` archive for your system, extract it and run the game.
 
-1. Téléchargez `bataille-navale-c64-0.1.0.zip` et décompressez-le.
-2. Ouvrez `bataille_navale.prg` dans l'émulateur [VICE](https://vice-emu.sourceforge.io/), ou chargez-le sur un Commodore 64 Ultimate.
+On C64:
 
-Le serveur sert seulement au jeu en réseau. Contre l'ordinateur, le jeu marche seul.
+1. Download `bataille-navale-c64-0.1.0.zip` and extract it.
+2. Open `bataille_navale.prg` in the [VICE](https://vice-emu.sourceforge.io/) emulator, or load it on a Commodore 64 Ultimate.
 
-## Fichiers d'une release
+You need the server only for network games. The game against the computer works on its own.
 
-| Fichier | Contenu |
+## Release files
+
+| File | Contents |
 |---|---|
-| `bataille_navale-0.1.0.prg` | Le jeu seul |
-| `bataille-navale-c64-0.1.0.zip` | Le jeu, le modem simulé pour VICE et les scripts de lancement |
-| `bataille-navale-serveur-0.1.0.zip` | Le serveur, prêt pour Docker |
-| `bataille-navale-pc-0.1.0-windows-x64.zip` | Version PC, Windows Intel ou AMD |
-| `bataille-navale-pc-0.1.0-windows-arm64.zip` | Version PC, Windows ARM |
-| `bataille-navale-pc-0.1.0-macos.zip` | Version PC, macOS puce Apple ou Intel |
-| `bataille-navale-pc-0.1.0-linux-x64.tar.gz` | Version PC, Linux Intel ou AMD |
-| `SHA256SUMS.txt` | Sommes de contrôle |
+| `bataille_navale-0.1.0.prg` | C64 game only |
+| `bataille-navale-c64-0.1.0.zip` | C64 game, simulated modem for VICE and launch scripts |
+| `bataille-navale-serveur-0.1.0.zip` | Server, ready for Docker |
+| `bataille-navale-pc-0.1.0-windows-x64.zip` | PC version, Windows on Intel or AMD |
+| `bataille-navale-pc-0.1.0-windows-arm64.zip` | PC version, Windows on ARM |
+| `bataille-navale-pc-0.1.0-macos.zip` | PC version, macOS on Apple silicon or Intel |
+| `bataille-navale-pc-0.1.0-linux-x64.tar.gz` | PC version, Linux on Intel or AMD |
+| `SHA256SUMS.txt` | Checksums |
 
-## Préparer une release
+## Prepare a release
 
-Le numéro de version suit la forme `MAJEUR.MINEUR.CORRECTIF`.
+Version numbers use the form `MAJOR.MINOR.PATCH`.
 
-1. Changez le numéro dans `VERSION`, `Docker_Server/serveur.py`, `Docker_Server/compose.yaml`, `pc/Cargo.toml` et les README. Lancez `cargo check` dans `pc/` : il met `Cargo.lock` à jour.
-2. Ajoutez une section dans `CHANGELOG.md`.
-3. Faites un commit, puis créez et envoyez le tag :
+1. Change the number in `VERSION`, `Docker_Server/serveur.py`, `Docker_Server/compose.yaml`, `pc/Cargo.toml` and the README files. Run `cargo check` in `pc/` to update `Cargo.lock`.
+2. Add a section to `CHANGELOG.md`.
+3. Commit your changes, then create and push the tag:
 
    ```
    git tag v0.1.0
    git push origin main v0.1.0
    ```
 
-4. GitHub Actions compile et teste les versions PC, construit le serveur, puis crée un brouillon de release avec tous les fichiers.
-5. Sur GitHub, ouvrez **Releases**, relisez le brouillon et publiez-le.
+4. GitHub Actions builds and tests the PC versions, builds the server, then creates a draft release with all the files.
+5. On GitHub, open **Releases**, review the draft and publish it.
 
-Pour préparer les fichiers sur votre ordinateur, lancez `pc/outils/paquet.py` avec la cible de votre système, puis `release.py`. Les fichiers sont dans `dist/`. Une version macOS se compile seulement sur un Mac.
+To prepare the files on your own computer, run `pc/outils/paquet.py` with the target for your system, then `release.py`. The files are written to `dist/`. The macOS version can only be built on a Mac.
