@@ -2,7 +2,8 @@
 
 Usage : paquet.py CIBLE [CIBLE]
 Exemples de cibles : x86_64-pc-windows-msvc, aarch64-pc-windows-msvc, x86_64-unknown-linux-gnu.
-Deux cibles « apple-darwin » donnent une seule application, pour puce Apple et Intel.
+Deux cibles « apple-darwin » donnent une seule application, pour puce Apple et Intel,
+en archive .zip et en installateur .pkg.
 """
 import io
 import json
@@ -18,6 +19,7 @@ from pathlib import Path
 PC = Path(__file__).resolve().parent.parent
 DIST = PC.parent / "dist"
 VERSION = (PC.parent / "VERSION").read_text(encoding="utf-8").strip()
+IDENTIFIANT = "fr.bataille-navale.c64"
 DATE = (2026, 1, 1, 0, 0, 0)
 NOMS = {"x86_64-pc-windows-msvc": "windows-x64", "aarch64-pc-windows-msvc": "windows-arm64",
         "x86_64-unknown-linux-gnu": "linux-x64", "aarch64-unknown-linux-gnu": "linux-arm64"}
@@ -44,13 +46,29 @@ def application_mac(programmes, dossier):
     (ressources / "SeaBattle.icns").write_bytes((PC.parent / "icons/macos/SeaBattle.icns").read_bytes())
     (app / "Contents/Info.plist").write_bytes(plistlib.dumps({
         "CFBundleName": "Sea Battle", "CFBundleDisplayName": "Sea Battle",
-        "CFBundleIdentifier": "fr.bataille-navale.c64", "CFBundleExecutable": "Sea-Battle",
+        "CFBundleIdentifier": IDENTIFIANT, "CFBundleExecutable": "Sea-Battle",
         "CFBundleIconFile": "SeaBattle", "CFBundlePackageType": "APPL",
         "CFBundleVersion": VERSION, "CFBundleShortVersionString": VERSION,
         "LSMinimumSystemVersion": "11.0", "NSHighResolutionCapable": True,
         "NSLocalNetworkUsageDescription": "Le jeu se connecte au serveur de bataille navale de votre réseau."}))
     subprocess.run(["codesign", "--force", "--sign", "-", app], check=True)
     return {f.relative_to(dossier).as_posix(): f.read_bytes() for f in app.rglob("*") if f.is_file()}
+
+
+def installateur_mac(racine, tmp, chemin, architectures):
+    """Installateur non signé, qui place l'application dans /Applications."""
+    # Non déplaçable : sinon macOS met à jour une copie trouvée ailleurs au lieu d'installer dans /Applications.
+    (tmp / "composants.plist").write_bytes(plistlib.dumps([{
+        "RootRelativeBundlePath": "Sea-Battle.app", "BundleIsRelocatable": False,
+        "BundleIsVersionChecked": False, "BundleOverwriteAction": "upgrade"}]))
+    # Sans « arch », macOS demande Rosetta sur puce Apple.
+    (tmp / "produit.plist").write_bytes(plistlib.dumps({"os": ["11.0"], "arch": architectures}))
+    subprocess.run(["pkgbuild", "--root", racine, "--component-plist", tmp / "composants.plist",
+                    "--identifier", IDENTIFIANT, "--version", VERSION, "--install-location", "/Applications",
+                    tmp / "Sea-Battle.pkg"], check=True)
+    subprocess.run(["productbuild", "--product", tmp / "produit.plist", "--package", tmp / "Sea-Battle.pkg",
+                    chemin], check=True)
+    print(f"dist/{chemin.name}  {chemin.stat().st_size} octets")
 
 
 def ecrit(chemin, fichiers):
@@ -84,7 +102,10 @@ def main():
     notice = {"LISEZMOI.md": (PC / "LISEZMOI.md").read_bytes()}
     if mac:
         with tempfile.TemporaryDirectory() as tmp:
-            fichiers = application_mac([compile_cible(c) for c in mac], Path(tmp))
+            racine = Path(tmp) / "racine"
+            fichiers = application_mac([compile_cible(c) for c in mac], racine)
+            installateur_mac(racine, Path(tmp), DIST / f"Sea-Battle-pc-{VERSION}-macos.pkg",
+                             [c.split("-")[0].replace("aarch64", "arm64") for c in mac])
         ecrit(DIST / f"Sea-Battle-pc-{VERSION}-macos.zip", {**fichiers, **notice})
         return
     for cible in cibles:
