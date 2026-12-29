@@ -16,8 +16,8 @@ The source code, file names and comments are in French.
 
 The build writes two files:
 
-- `Sea-Battle.adf`: bootable floppy disk;
-- `SeaBattle`: the program alone, to start from a Shell on a hard disk.
+- `Sea-Battle.adf`: bootable floppy disk. From the Workbench, open the disk, then double-click the game icon;
+- `SeaBattle`: the program alone. To play from a hard disk, copy it with its icon, `SeaBattle.info`.
 
 ## Run in FS-UAE
 
