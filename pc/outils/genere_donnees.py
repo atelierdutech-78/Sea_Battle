@@ -31,6 +31,8 @@ def ecrit_langues():
          "/// Numéros des textes.", "pub mod t {"]
     s += [f"    pub const {cle}: usize = {n};" for n, (cle, *_) in enumerate(table)] + ["}", "",
          "pub const NB_LANGUES: usize = %d;" % len(langues.LANGUES),
+         "/// Nom de chaque langue dans le fichier des réglages.",
+         f"pub const CODES_LANGUES: [&str; NB_LANGUES] = [{', '.join(chr(34) + l + chr(34) for l in langues.LANGUES)}];",
          "/// Langue proposée au départ : le français.", f"pub const LANGUE_DEPART: usize = {langues.DEPART};", "",
          "/// Textes en anglais, français, espagnol, portugais et italien.", "#[rustfmt::skip]",
          f"pub const TEXTES: [[&str; {len(table)}]; NB_LANGUES] = ["]

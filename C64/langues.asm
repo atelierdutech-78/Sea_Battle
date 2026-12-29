@@ -13,96 +13,124 @@ T_LANGUE_2 = 5
 T_LANGUE_3 = 6
 T_LANGUE_4 = 7
 T_F1 = 8
-T_F3 = 9
-T_F5 = 10
-T_F7 = 11
-T_TITRE_BAS = 12
-T_AIDE_CLAVIER = 13
-T_AIDE_CURSEURS = 14
-T_AIDE_CASE = 15
-T_AIDE_SHIFT = 16
-T_AIDE_RETURN = 17
-T_AIDE_ESPACE = 18
-T_AIDE_R = 19
-T_AIDE_STOP = 20
-T_AIDE_F = 21
-T_AIDE_JOYSTICK = 22
-T_AIDE_DIRECTION = 23
-T_AIDE_FEU = 24
-T_AIDE_FEU_DIR = 25
-T_AIDE_DEPLACE = 26
-T_AIDE_CHOISIT = 27
-T_AIDE_LIGNES = 28
-T_AIDE_TIRE = 29
-T_AIDE_TOURNE = 30
-T_AIDE_HASARD = 31
-T_AIDE_QUITTE = 32
-T_AIDE_REGLES = 33
-T_AIDE_REGLE_1 = 34
-T_AIDE_REGLE_2 = 35
-T_AIDE_BAS = 36
-T_LEGENDE_PA = 37
-T_LEGENDE_CR = 38
-T_LEGENDE_SM = 39
-T_LEGENDE_TO = 40
-T_LEGENDE_EAU = 41
-T_LEGENDE_TOUCHE = 42
-T_LEGENDE_STOP = 43
-T_PLACE_PA = 44
-T_PLACE_CR = 45
-T_PLACE_SM = 46
-T_PLACE_TO = 47
-T_REFUSE = 48
-T_PRETE = 49
-T_A_VOUS = 50
-T_MA_FLOTTE = 51
-T_DEJA = 52
-T_TOUCHE = 53
-T_COULE_PA = 54
-T_COULE_CR = 55
-T_COULE_SM = 56
-T_COULE_TO = 57
-T_EAU = 58
-T_VISE = 59
-T_O_EAU = 60
-T_O_TOUCHE = 61
-T_R_EAU = 62
-T_R_VISE = 63
-T_R_O_EAU = 64
-T_R_O_TOUCHE = 65
-T_O_COULE_PA = 66
-T_O_COULE_CR = 67
-T_O_COULE_SM = 68
-T_O_COULE_TO = 69
-T_GAGNE = 70
-T_PERDU = 71
-T_VUE_ORDI = 72
-T_VUE_ADVERSE = 73
-T_VUE_JOUEUR = 74
-T_FIN = 75
-T_NOM_DEFAUT = 76
-T_MENU_BAS = 77
-T_PARTI_MENU = 78
-T_PERDUE = 79
-T_CODE_FAUX = 80
-T_PLEIN = 81
-T_REFUS = 82
-T_ECHEC = 83
-T_MODEM = 84
-T_SAISIE = 85
-T_APPEL = 86
-T_ATTENTE = 87
-T_PARTI = 88
-T_ENCORE = 89
-T_RESEAU_TITRE = 90
-T_HASARD = 91
-T_CREER = 92
-T_REJOINDRE = 93
-T_NOM = 94
-T_SERVEUR = 95
-T_RETOUR = 96
-T_DONNEZ = 97
-T_CONTRE = 98
+T_F2 = 9
+T_F3 = 10
+T_F5 = 11
+T_F7 = 12
+T_TITRE_BAS = 13
+T_AIDE_CLAVIER = 14
+T_AIDE_CURSEURS = 15
+T_AIDE_CASE = 16
+T_AIDE_SHIFT = 17
+T_AIDE_RETURN = 18
+T_AIDE_ESPACE = 19
+T_AIDE_R = 20
+T_AIDE_STOP = 21
+T_AIDE_F = 22
+T_AIDE_JOYSTICK = 23
+T_AIDE_DIRECTION = 24
+T_AIDE_FEU = 25
+T_AIDE_FEU_DIR = 26
+T_AIDE_DEPLACE = 27
+T_AIDE_CHOISIT = 28
+T_AIDE_LIGNES = 29
+T_AIDE_TIRE = 30
+T_AIDE_TOURNE = 31
+T_AIDE_HASARD = 32
+T_AIDE_QUITTE = 33
+T_AIDE_REGLES = 34
+T_AIDE_REGLE_1 = 35
+T_AIDE_REGLE_2 = 36
+T_AIDE_BAS = 37
+T_LEGENDE_PA = 38
+T_LEGENDE_CR = 39
+T_LEGENDE_SM = 40
+T_LEGENDE_TO = 41
+T_LEGENDE_EAU = 42
+T_LEGENDE_TOUCHE = 43
+T_LEGENDE_STOP = 44
+T_PLACE_PA = 45
+T_PLACE_CR = 46
+T_PLACE_SM = 47
+T_PLACE_TO = 48
+T_REFUSE = 49
+T_PRETE = 50
+T_A_VOUS = 51
+T_MA_FLOTTE = 52
+T_DEJA = 53
+T_TOUCHE = 54
+T_COULE_PA = 55
+T_COULE_CR = 56
+T_COULE_SM = 57
+T_COULE_TO = 58
+T_EAU = 59
+T_VISE = 60
+T_O_EAU = 61
+T_O_TOUCHE = 62
+T_R_EAU = 63
+T_R_VISE = 64
+T_R_O_EAU = 65
+T_R_O_TOUCHE = 66
+T_O_COULE_PA = 67
+T_O_COULE_CR = 68
+T_O_COULE_SM = 69
+T_O_COULE_TO = 70
+T_GAGNE = 71
+T_PERDU = 72
+T_VUE_ORDI = 73
+T_VUE_ADVERSE = 74
+T_VUE_JOUEUR = 75
+T_FIN = 76
+T_NOM_DEFAUT = 77
+T_MENU_BAS = 78
+T_PARTI_MENU = 79
+T_PERDUE = 80
+T_CODE_FAUX = 81
+T_PLEIN = 82
+T_REFUS = 83
+T_ECHEC = 84
+T_MODEM = 85
+T_SAISIE = 86
+T_APPEL = 87
+T_ATTENTE = 88
+T_PARTI = 89
+T_ENCORE = 90
+T_RESEAU_TITRE = 91
+T_HASARD = 92
+T_CREER = 93
+T_REJOINDRE = 94
+T_NOM = 95
+T_SERVEUR = 96
+T_RETOUR = 97
+T_DONNEZ = 98
+T_CONTRE = 99
+T_REC_TITRE = 100
+T_REC_ENTETE = 101
+T_REC_ORDI = 102
+T_REC_GAGNE = 103
+T_REC_PERDU = 104
+T_REC_PARTIES = 105
+T_REC_GAGNEES = 106
+T_REC_PERDUES = 107
+T_REC_SAUVE = 108
+T_REC_CHARGE = 109
+T_REC_PAGE = 110
+T_REC_VIDE = 111
+T_REC_BAS = 112
+T_SAUVER_TITRE = 113
+T_CHARGER_TITRE = 114
+T_LECTEUR = 115
+T_INSERE_1 = 116
+T_INSERE_2 = 117
+T_FICHIER = 118
+T_PATIENTE = 119
+T_CONFIRME = 120
+T_EXISTE = 121
+T_SAUVES = 122
+T_CHARGES = 123
+T_DISQUE_ERREUR = 124
+T_ABSENT = 125
+T_ABIME = 126
 
 !ifndef SANS_TEXTES {
 langue_lo:
@@ -125,6 +153,7 @@ langue_en:
     !word en_langue_3
     !word en_langue_4
     !word en_f1
+    !word en_f2
     !word en_f3
     !word en_f5
     !word en_f7
@@ -215,6 +244,33 @@ langue_en:
     !word en_retour
     !word en_donnez
     !word en_contre
+    !word en_rec_titre
+    !word en_rec_entete
+    !word en_rec_ordi
+    !word en_rec_gagne
+    !word en_rec_perdu
+    !word en_rec_parties
+    !word en_rec_gagnees
+    !word en_rec_perdues
+    !word en_rec_sauve
+    !word en_rec_charge
+    !word en_rec_page
+    !word en_rec_vide
+    !word en_rec_bas
+    !word en_sauver_titre
+    !word en_charger_titre
+    !word en_lecteur
+    !word en_insere_1
+    !word en_insere_2
+    !word en_fichier
+    !word en_patiente
+    !word en_confirme
+    !word en_existe
+    !word en_sauves
+    !word en_charges
+    !word en_disque_erreur
+    !word en_absent
+    !word en_abime
 en_titre:
     !text "       SEA BATTLE       ", 0
 en_langue_titre:
@@ -233,6 +289,8 @@ en_langue_4:
     !text "ITALIANO", 0
 en_f1:
     !text "F1  HELP", 0
+en_f2:
+    !text "F2  RECORDS", 0
 en_f3:
     !text "F3  YOU VS THE COMPUTER", 0
 en_f5:
@@ -258,7 +316,7 @@ en_aide_r:
 en_aide_stop:
     !text "STOP", 0
 en_aide_f:
-    !text "F1, F3, F5, F7: TITLE MENU", 0
+    !text "F1, F2, F3, F5, F7: TITLE MENU", 0
 en_aide_joystick:
     !text "JOYSTICK PORT 2", 0
 en_aide_direction:
@@ -406,13 +464,67 @@ en_rejoindre:
 en_nom:
     !text "NAME:", 0
 en_serveur:
-    !text "SERVER:", 0
+    !text "SERV:", 0
 en_retour:
     !text "BACK", 0
 en_donnez:
     !text "GIVE THIS CODE TO YOUR OPPONENT:", 0
 en_contre:
     !text "    VS", 0
+en_rec_titre:
+    !text "RECORDS", 0
+en_rec_entete:
+    !text "NO  AGAINST     RESULT    SHOTS TIME ", 0
+en_rec_ordi:
+    !text "COMPUTER", 0
+en_rec_gagne:
+    !text "WON", 0
+en_rec_perdu:
+    !text "LOST", 0
+en_rec_parties:
+    !text " GAMES   ", 0
+en_rec_gagnees:
+    !text " WON   ", 0
+en_rec_perdues:
+    !text " LOST", 0
+en_rec_sauve:
+    !text "S  SAVE", 0
+en_rec_charge:
+    !text "L  LOAD", 0
+en_rec_page:
+    !text "PAGE ", 0
+en_rec_vide:
+    !text "NO GAME YET", 0
+en_rec_bas:
+    !text "UP, DOWN: PAGE   STOP=BACK", 0
+en_sauver_titre:
+    !text "SAVE THE RECORDS", 0
+en_charger_titre:
+    !text "LOAD THE RECORDS", 0
+en_lecteur:
+    !text "DISK, DRIVE ", 0
+en_insere_1:
+    !text "INSERT YOUR SAVE DISK", 0
+en_insere_2:
+    !text "ALREADY FORMATTED, NOT THE GAME DISK", 0
+en_fichier:
+    !text "FILE: BN-RECORDS", 0
+en_patiente:
+    !text "PLEASE WAIT...", 0
+en_confirme:
+    !text "RETURN=OK   STOP=CANCEL", 0
+en_existe:
+    !text "FILE ALREADY THERE   RETURN=REPLACE", 0
+en_sauves:
+    !text "RECORDS SAVED", 0
+en_charges:
+    !text "RECORDS LOADED", 0
+en_disque_erreur:
+    !text "DISK ERROR", 0
+en_absent:
+    !text "NO RECORDS FILE ON THIS DISK", 0
+en_abime:
+    !text "THIS FILE IS DAMAGED", 0
 lettres_en:
     !byte 32, 32, 32, 32, 32, 32, 32, 108, 226, 226, 225, 226, 226, 108, 226, 127, 32, 32, 32, 32, 32, 32, 32, 32
     !byte 32, 32, 32, 32, 32, 32, 32, 32, 226, 127, 225, 226, 126, 225, 98, 254, 32, 32, 32, 32, 32, 32, 32, 32
@@ -432,6 +544,7 @@ langue_fr:
     !word fr_langue_3
     !word fr_langue_4
     !word fr_f1
+    !word fr_f2
     !word fr_f3
     !word fr_f5
     !word fr_f7
@@ -522,6 +635,33 @@ langue_fr:
     !word fr_retour
     !word fr_donnez
     !word fr_contre
+    !word fr_rec_titre
+    !word fr_rec_entete
+    !word fr_rec_ordi
+    !word fr_rec_gagne
+    !word fr_rec_perdu
+    !word fr_rec_parties
+    !word fr_rec_gagnees
+    !word fr_rec_perdues
+    !word fr_rec_sauve
+    !word fr_rec_charge
+    !word fr_rec_page
+    !word fr_rec_vide
+    !word fr_rec_bas
+    !word fr_sauver_titre
+    !word fr_charger_titre
+    !word fr_lecteur
+    !word fr_insere_1
+    !word fr_insere_2
+    !word fr_fichier
+    !word fr_patiente
+    !word fr_confirme
+    !word fr_existe
+    !word fr_sauves
+    !word fr_charges
+    !word fr_disque_erreur
+    !word fr_absent
+    !word fr_abime
 fr_titre:
     !text "   LA BATAILLE NAVALE   ", 0
 fr_langue_titre:
@@ -540,6 +680,8 @@ fr_langue_4:
     !text "ITALIANO", 0
 fr_f1:
     !text "F1  AIDE", 0
+fr_f2:
+    !text "F2  RECORDS", 0
 fr_f3:
     !text "F3  VOUS CONTRE L'ORDINATEUR", 0
 fr_f5:
@@ -565,7 +707,7 @@ fr_aide_r:
 fr_aide_stop:
     !text "STOP", 0
 fr_aide_f:
-    !text "F1, F3, F5, F7 : MENU DU TITRE", 0
+    !text "F1, F2, F3, F5, F7 : MENU DU TITRE", 0
 fr_aide_joystick:
     !text "JOYSTICK PORT 2", 0
 fr_aide_direction:
@@ -713,13 +855,67 @@ fr_rejoindre:
 fr_nom:
     !text "NOM :", 0
 fr_serveur:
-    !text "SERVEUR :", 0
+    !text "SERV :", 0
 fr_retour:
     !text "RETOUR", 0
 fr_donnez:
     !text "DONNEZ CE CODE A L'AUTRE JOUEUR :", 0
 fr_contre:
     !text "CONTRE", 0
+fr_rec_titre:
+    !text "RECORDS", 0
+fr_rec_entete:
+    !text "NO  CONTRE      RESULTAT  TIRS  TEMPS", 0
+fr_rec_ordi:
+    !text "ORDINATEUR", 0
+fr_rec_gagne:
+    !text "GAGNE", 0
+fr_rec_perdu:
+    !text "PERDU", 0
+fr_rec_parties:
+    !text " PARTIES   ", 0
+fr_rec_gagnees:
+    !text " GAGNEES   ", 0
+fr_rec_perdues:
+    !text " PERDUES", 0
+fr_rec_sauve:
+    !text "S  SAUVER", 0
+fr_rec_charge:
+    !text "C  CHARGER", 0
+fr_rec_page:
+    !text "PAGE ", 0
+fr_rec_vide:
+    !text "AUCUNE PARTIE", 0
+fr_rec_bas:
+    !text "HAUT, BAS : PAGE   STOP=RETOUR", 0
+fr_sauver_titre:
+    !text "SAUVER LES RECORDS", 0
+fr_charger_titre:
+    !text "CHARGER LES RECORDS", 0
+fr_lecteur:
+    !text "DISQUETTE, LECTEUR ", 0
+fr_insere_1:
+    !text "INSEREZ VOTRE DISQUETTE DE SAUVEGARDE", 0
+fr_insere_2:
+    !text "DEJA FORMATEE, PAS CELLE DU JEU", 0
+fr_fichier:
+    !text "FICHIER : BN-RECORDS", 0
+fr_patiente:
+    !text "PATIENTEZ...", 0
+fr_confirme:
+    !text "RETURN=OK   STOP=ANNULER", 0
+fr_existe:
+    !text "FICHIER DEJA LA   RETURN=REMPLACER", 0
+fr_sauves:
+    !text "RECORDS SAUVES", 0
+fr_charges:
+    !text "RECORDS CHARGES", 0
+fr_disque_erreur:
+    !text "ERREUR DE DISQUETTE", 0
+fr_absent:
+    !text "PAS DE RECORDS SUR CETTE DISQUETTE", 0
+fr_abime:
+    !text "CE FICHIER EST ABIME", 0
 lettres_fr:
     !byte 32, 236, 226, 123, 255, 226, 123, 226, 236, 126, 255, 226, 123, 251, 126, 97, 32, 32, 97, 32, 32, 236, 226, 126
     !byte 32, 236, 226, 123, 252, 98, 97, 32, 97, 32, 252, 98, 97, 225, 32, 97, 32, 32, 97, 32, 32, 236, 226, 32
@@ -739,6 +935,7 @@ langue_es:
     !word es_langue_3
     !word es_langue_4
     !word es_f1
+    !word es_f2
     !word es_f3
     !word es_f5
     !word es_f7
@@ -829,6 +1026,33 @@ langue_es:
     !word es_retour
     !word es_donnez
     !word es_contre
+    !word es_rec_titre
+    !word es_rec_entete
+    !word es_rec_ordi
+    !word es_rec_gagne
+    !word es_rec_perdu
+    !word es_rec_parties
+    !word es_rec_gagnees
+    !word es_rec_perdues
+    !word es_rec_sauve
+    !word es_rec_charge
+    !word es_rec_page
+    !word es_rec_vide
+    !word es_rec_bas
+    !word es_sauver_titre
+    !word es_charger_titre
+    !word es_lecteur
+    !word es_insere_1
+    !word es_insere_2
+    !word es_fichier
+    !word es_patiente
+    !word es_confirme
+    !word es_existe
+    !word es_sauves
+    !word es_charges
+    !word es_disque_erreur
+    !word es_absent
+    !word es_abime
 es_titre:
     !text "     BATALLA NAVAL      ", 0
 es_langue_titre:
@@ -847,6 +1071,8 @@ es_langue_4:
     !text "ITALIANO", 0
 es_f1:
     !text "F1  AYUDA", 0
+es_f2:
+    !text "F2  RECORDS", 0
 es_f3:
     !text "F3  JUGAR CONTRA EL ORDENADOR", 0
 es_f5:
@@ -872,7 +1098,7 @@ es_aide_r:
 es_aide_stop:
     !text "STOP", 0
 es_aide_f:
-    !text "F1, F3, F5, F7: MENU DE INICIO", 0
+    !text "F1, F2, F3, F5, F7: MENU DE INICIO", 0
 es_aide_joystick:
     !text "JOYSTICK PUERTO 2", 0
 es_aide_direction:
@@ -1020,13 +1246,67 @@ es_rejoindre:
 es_nom:
     !text "NICK:", 0
 es_serveur:
-    !text "SERVIDOR:", 0
+    !text "SERV:", 0
 es_retour:
     !text "VOLVER", 0
 es_donnez:
     !text "   DA ESTE CODIGO A TU RIVAL:", 0
 es_contre:
     !text "CONTRA", 0
+es_rec_titre:
+    !text "RECORDS", 0
+es_rec_entete:
+    !text "NO  CONTRA      RESULTADO TIROS TIEMPO", 0
+es_rec_ordi:
+    !text "ORDENADOR", 0
+es_rec_gagne:
+    !text "GANADA", 0
+es_rec_perdu:
+    !text "PERDIDA", 0
+es_rec_parties:
+    !text " PARTIDAS   ", 0
+es_rec_gagnees:
+    !text " GANADAS   ", 0
+es_rec_perdues:
+    !text " PERDIDAS", 0
+es_rec_sauve:
+    !text "S  GUARDAR", 0
+es_rec_charge:
+    !text "C  CARGAR", 0
+es_rec_page:
+    !text "PAGINA ", 0
+es_rec_vide:
+    !text "NINGUNA PARTIDA", 0
+es_rec_bas:
+    !text "ARRIBA, ABAJO: PAGINA   STOP=VOLVER", 0
+es_sauver_titre:
+    !text "GUARDAR LOS RECORDS", 0
+es_charger_titre:
+    !text "CARGAR LOS RECORDS", 0
+es_lecteur:
+    !text "DISCO, UNIDAD ", 0
+es_insere_1:
+    !text "INSERTA TU DISCO DE GUARDADO", 0
+es_insere_2:
+    !text "YA FORMATEADO, NO EL DEL JUEGO", 0
+es_fichier:
+    !text "ARCHIVO: BN-RECORDS", 0
+es_patiente:
+    !text "ESPERA...", 0
+es_confirme:
+    !text "RETURN=OK   STOP=ANULAR", 0
+es_existe:
+    !text "YA EXISTE   RETURN=REEMPLAZAR", 0
+es_sauves:
+    !text "RECORDS GUARDADOS", 0
+es_charges:
+    !text "RECORDS CARGADOS", 0
+es_disque_erreur:
+    !text "ERROR DE DISCO", 0
+es_absent:
+    !text "NO HAY RECORDS EN ESTE DISCO", 0
+es_abime:
+    !text "ESTE ARCHIVO ESTA DA", 28, "ADO", 0
 lettres_es:
     !byte 32, 225, 226, 127, 108, 226, 127, 124, 251, 226, 108, 226, 127, 225, 32, 32, 225, 32, 32, 108, 226, 127, 32, 32
     !byte 32, 225, 226, 127, 225, 98, 254, 32, 225, 32, 225, 98, 254, 225, 32, 32, 225, 32, 32, 225, 98, 254, 32, 32
@@ -1046,6 +1326,7 @@ langue_pt:
     !word pt_langue_3
     !word pt_langue_4
     !word pt_f1
+    !word pt_f2
     !word pt_f3
     !word pt_f5
     !word pt_f7
@@ -1136,6 +1417,33 @@ langue_pt:
     !word pt_retour
     !word pt_donnez
     !word pt_contre
+    !word pt_rec_titre
+    !word pt_rec_entete
+    !word pt_rec_ordi
+    !word pt_rec_gagne
+    !word pt_rec_perdu
+    !word pt_rec_parties
+    !word pt_rec_gagnees
+    !word pt_rec_perdues
+    !word pt_rec_sauve
+    !word pt_rec_charge
+    !word pt_rec_page
+    !word pt_rec_vide
+    !word pt_rec_bas
+    !word pt_sauver_titre
+    !word pt_charger_titre
+    !word pt_lecteur
+    !word pt_insere_1
+    !word pt_insere_2
+    !word pt_fichier
+    !word pt_patiente
+    !word pt_confirme
+    !word pt_existe
+    !word pt_sauves
+    !word pt_charges
+    !word pt_disque_erreur
+    !word pt_absent
+    !word pt_abime
 pt_titre:
     !text "     BATALHA NAVAL      ", 0
 pt_langue_titre:
@@ -1154,6 +1462,8 @@ pt_langue_4:
     !text "ITALIANO", 0
 pt_f1:
     !text "F1  AJUDA", 0
+pt_f2:
+    !text "F2  RECORDES", 0
 pt_f3:
     !text "F3  JOGAR CONTRA O COMPUTADOR", 0
 pt_f5:
@@ -1179,7 +1489,7 @@ pt_aide_r:
 pt_aide_stop:
     !text "STOP", 0
 pt_aide_f:
-    !text "F1, F3, F5, F7: MENU INICIAL", 0
+    !text "F1, F2, F3, F5, F7: MENU INICIAL", 0
 pt_aide_joystick:
     !text "JOYSTICK PORTA 2", 0
 pt_aide_direction:
@@ -1327,13 +1637,67 @@ pt_rejoindre:
 pt_nom:
     !text "NOME:", 0
 pt_serveur:
-    !text "SERVIDOR:", 0
+    !text "SERV:", 0
 pt_retour:
     !text "VOLTAR", 0
 pt_donnez:
     !text "  DE ESTE CODIGO AO ADVERSARIO:", 0
 pt_contre:
     !text "CONTRA", 0
+pt_rec_titre:
+    !text "RECORDES", 0
+pt_rec_entete:
+    !text "NO  CONTRA      RESULTADO TIROS TEMPO", 0
+pt_rec_ordi:
+    !text "COMPUTADOR", 0
+pt_rec_gagne:
+    !text "GANHA", 0
+pt_rec_perdu:
+    !text "PERDIDA", 0
+pt_rec_parties:
+    !text " PARTIDAS   ", 0
+pt_rec_gagnees:
+    !text " GANHAS   ", 0
+pt_rec_perdues:
+    !text " PERDIDAS", 0
+pt_rec_sauve:
+    !text "S  SALVAR", 0
+pt_rec_charge:
+    !text "C  CARREGAR", 0
+pt_rec_page:
+    !text "PAGINA ", 0
+pt_rec_vide:
+    !text "NENHUMA PARTIDA", 0
+pt_rec_bas:
+    !text "CIMA, BAIXO: PAGINA   STOP=VOLTAR", 0
+pt_sauver_titre:
+    !text "SALVAR OS RECORDES", 0
+pt_charger_titre:
+    !text "CARREGAR OS RECORDES", 0
+pt_lecteur:
+    !text "DISQUETE, UNIDADE ", 0
+pt_insere_1:
+    !text "INSIRA A SUA DISQUETE DE GRAVA", 30, "AO", 0
+pt_insere_2:
+    !text "JA FORMATADA, NAO A DO JOGO", 0
+pt_fichier:
+    !text "ARQUIVO: BN-RECORDS", 0
+pt_patiente:
+    !text "AGUARDE...", 0
+pt_confirme:
+    !text "RETURN=OK   STOP=ANULAR", 0
+pt_existe:
+    !text "JA EXISTE   RETURN=SUBSTITUIR", 0
+pt_sauves:
+    !text "RECORDES SALVOS", 0
+pt_charges:
+    !text "RECORDES CARREGADOS", 0
+pt_disque_erreur:
+    !text "ERRO DE DISQUETE", 0
+pt_absent:
+    !text "SEM RECORDES NESTA DISQUETE", 0
+pt_abime:
+    !text "ESTE ARQUIVO ESTA DANIFICADO", 0
 lettres_pt:
     !byte 32, 225, 226, 127, 108, 226, 127, 124, 251, 226, 108, 226, 127, 225, 32, 32, 225, 32, 225, 108, 226, 127, 32, 32
     !byte 32, 225, 226, 127, 225, 98, 254, 32, 225, 32, 225, 98, 254, 225, 32, 32, 225, 226, 251, 225, 98, 254, 32, 32
@@ -1353,6 +1717,7 @@ langue_it:
     !word it_langue_3
     !word it_langue_4
     !word it_f1
+    !word it_f2
     !word it_f3
     !word it_f5
     !word it_f7
@@ -1443,6 +1808,33 @@ langue_it:
     !word it_retour
     !word it_donnez
     !word it_contre
+    !word it_rec_titre
+    !word it_rec_entete
+    !word it_rec_ordi
+    !word it_rec_gagne
+    !word it_rec_perdu
+    !word it_rec_parties
+    !word it_rec_gagnees
+    !word it_rec_perdues
+    !word it_rec_sauve
+    !word it_rec_charge
+    !word it_rec_page
+    !word it_rec_vide
+    !word it_rec_bas
+    !word it_sauver_titre
+    !word it_charger_titre
+    !word it_lecteur
+    !word it_insere_1
+    !word it_insere_2
+    !word it_fichier
+    !word it_patiente
+    !word it_confirme
+    !word it_existe
+    !word it_sauves
+    !word it_charges
+    !word it_disque_erreur
+    !word it_absent
+    !word it_abime
 it_titre:
     !text "    BATTAGLIA NAVALE    ", 0
 it_langue_titre:
@@ -1461,6 +1853,8 @@ it_langue_4:
     !text "ITALIANO", 0
 it_f1:
     !text "F1  AIUTO", 0
+it_f2:
+    !text "F2  RECORD", 0
 it_f3:
     !text "F3  GIOCA CONTRO IL COMPUTER", 0
 it_f5:
@@ -1486,7 +1880,7 @@ it_aide_r:
 it_aide_stop:
     !text "STOP", 0
 it_aide_f:
-    !text "F1, F3, F5, F7: MENU INIZIALE", 0
+    !text "F1, F2, F3, F5, F7: MENU INIZIALE", 0
 it_aide_joystick:
     !text "JOYSTICK PORTA 2", 0
 it_aide_direction:
@@ -1634,13 +2028,67 @@ it_rejoindre:
 it_nom:
     !text "NOME:", 0
 it_serveur:
-    !text "SERVER:", 0
+    !text "SERV:", 0
 it_retour:
     !text "INDIETRO", 0
 it_donnez:
     !text " DAI QUESTO CODICE ALL'AVVERSARIO:", 0
 it_contre:
     !text "CONTRO", 0
+it_rec_titre:
+    !text "RECORD", 0
+it_rec_entete:
+    !text "NO  CONTRO      RISULTATO TIRI  TEMPO", 0
+it_rec_ordi:
+    !text "COMPUTER", 0
+it_rec_gagne:
+    !text "VINTA", 0
+it_rec_perdu:
+    !text "PERSA", 0
+it_rec_parties:
+    !text " PARTITE   ", 0
+it_rec_gagnees:
+    !text " VINTE   ", 0
+it_rec_perdues:
+    !text " PERSE", 0
+it_rec_sauve:
+    !text "S  SALVA", 0
+it_rec_charge:
+    !text "C  CARICA", 0
+it_rec_page:
+    !text "PAGINA ", 0
+it_rec_vide:
+    !text "NESSUNA PARTITA", 0
+it_rec_bas:
+    !text "SU, GIU: PAGINA   STOP=INDIETRO", 0
+it_sauver_titre:
+    !text "SALVA I RECORD", 0
+it_charger_titre:
+    !text "CARICA I RECORD", 0
+it_lecteur:
+    !text "DISCO, DRIVE ", 0
+it_insere_1:
+    !text "INSERISCI IL TUO DISCO DI SALVATAGGIO", 0
+it_insere_2:
+    !text "GIA FORMATTATO, NON QUELLO DEL GIOCO", 0
+it_fichier:
+    !text "FILE: BN-RECORDS", 0
+it_patiente:
+    !text "ATTENDI...", 0
+it_confirme:
+    !text "RETURN=OK   STOP=ANNULLA", 0
+it_existe:
+    !text "ESISTE GIA   RETURN=SOSTITUISCI", 0
+it_sauves:
+    !text "RECORD SALVATI", 0
+it_charges:
+    !text "RECORD CARICATI", 0
+it_disque_erreur:
+    !text "ERRORE DEL DISCO", 0
+it_absent:
+    !text "NESSUN RECORD SU QUESTO DISCO", 0
+it_abime:
+    !text "QUESTO FILE E DANNEGGIATO", 0
 lettres_it:
     !byte 236, 127, 108, 226, 127, 124, 251, 226, 124, 251, 226, 108, 226, 127, 108, 226, 126, 97, 32, 124, 236, 108, 226, 127
     !byte 236, 127, 225, 98, 254, 32, 225, 32, 32, 225, 32, 225, 98, 254, 225, 124, 97, 97, 32, 32, 97, 225, 98, 254

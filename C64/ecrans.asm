@@ -78,20 +78,25 @@ titre_rang_suite:
     lda #<textes_titre
     ldx #>textes_titre
     jsr ecrit_textes
-    lda #1                  ; contre l'ordinateur
+    lda #2                  ; contre l'ordinateur
     ldx #0
     ldy #NB_MENU_TITRE
     jsr menu_choisit
-titre_choisi:               ; 0 = aide, 1 = ordinateur, 2 = réseau, 3 = langue
+titre_choisi:               ; 0 = aide, 1 = records, 2 = ordinateur, 3 = réseau, 4 = langue
     cmp #1
-    beq titre_fin
+    beq titre_records
     cmp #2
-    beq titre_reseau
+    beq titre_fin
     cmp #3
+    beq titre_reseau
+    cmp #4
     beq titre_langue
     jsr ecran_aide
     cmp #0
-    bne titre_choisi        ; F3, F5 ou F7 depuis l'aide
+    bne titre_choisi        ; F2, F3, F5 ou F7 depuis l'aide
+    jmp ecran_titre
+titre_records:
+    jsr ecran_records
     jmp ecran_titre
 titre_langue:
     jsr ecran_langue
@@ -123,7 +128,7 @@ titre_bateau:
     rts
 
 ; ---------------------------------------------
-; Page d'aide. Rend 0 pour revenir au titre, ou le choix d'une touche F3, F5 ou F7.
+; Page d'aide. Rend 0 pour revenir au titre, ou le choix d'une touche F2, F3, F5 ou F7.
 ; ---------------------------------------------
 ecran_aide:
     jsr vide_ecran
@@ -175,7 +180,7 @@ ecran_langue:
 
 ; ---------------------------------------------
 ; Fait choisir une entrée : haut, bas, puis RETURN ou feu bref.
-; Au titre, F1, F3, F5, F7 choisissent directement.
+; Au titre, F1, F2, F3, F5, F7 choisissent directement.
 ; A = choix de départ, X = première entrée dans menu_lo, Y = nombre.
 ; Rend le choix dans A.
 ; ---------------------------------------------
@@ -239,18 +244,21 @@ menu_fin:
     txa
     rts
 
-NB_MENU_TITRE = 4
+NB_MENU_TITRE = 5
 NB_MENU_RESEAU = 6
+MENU_LECTEURS = NB_MENU_TITRE+NB_MENU_RESEAU+NB_LANGUES ; voir records.asm
 menu_lo:
-    !byte <(SCREEN+15*40+4), <(SCREEN+17*40+4), <(SCREEN+19*40+4), <(SCREEN+21*40+4)
+    !byte <(SCREEN+15*40+4), <(SCREEN+17*40+4), <(SCREEN+19*40+4), <(SCREEN+21*40+4), <(SCREEN+23*40+4)
     !byte <(SCREEN+6*40+3), <(SCREEN+8*40+3), <(SCREEN+10*40+3)
     !byte <(SCREEN+12*40+3), <(SCREEN+14*40+3), <(SCREEN+17*40+3)
     !byte <(SCREEN+12*40+14), <(SCREEN+14*40+14), <(SCREEN+16*40+14), <(SCREEN+18*40+14), <(SCREEN+20*40+14)
+    !byte <(SCREEN+7*40+7), <(SCREEN+9*40+7), <(SCREEN+11*40+7)
 menu_hi:
-    !byte >(SCREEN+15*40+4), >(SCREEN+17*40+4), >(SCREEN+19*40+4), >(SCREEN+21*40+4)
+    !byte >(SCREEN+15*40+4), >(SCREEN+17*40+4), >(SCREEN+19*40+4), >(SCREEN+21*40+4), >(SCREEN+23*40+4)
     !byte >(SCREEN+6*40+3), >(SCREEN+8*40+3), >(SCREEN+10*40+3)
     !byte >(SCREEN+12*40+3), >(SCREEN+14*40+3), >(SCREEN+17*40+3)
     !byte >(SCREEN+12*40+14), >(SCREEN+14*40+14), >(SCREEN+16*40+14), >(SCREEN+18*40+14), >(SCREEN+20*40+14)
+    !byte >(SCREEN+7*40+7), >(SCREEN+9*40+7), >(SCREEN+11*40+7)
 
 ; Textes différents contre l'ordinateur et en réseau.
 ; Y = numéro. Rend le numéro de texte dans A.
@@ -481,10 +489,12 @@ textes_titre:
     !word SCREEN+15*40+6
     !byte C_BLANC, T_F1
     !word SCREEN+17*40+6
-    !byte C_BLANC, T_F3
+    !byte C_BLANC, T_F2
     !word SCREEN+19*40+6
-    !byte C_BLANC, T_F5
+    !byte C_BLANC, T_F3
     !word SCREEN+21*40+6
+    !byte C_BLANC, T_F5
+    !word SCREEN+23*40+6
     !byte C_BLANC, T_F7
     !word 0
 textes_aide:

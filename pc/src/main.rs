@@ -1,7 +1,7 @@
 // Sans console sous Windows.
 #![cfg_attr(windows, windows_subsystem = "windows")]
 
-use bataille_navale::{fenetre::Fenetre, jeu::Jeu};
+use bataille_navale::{fenetre::Fenetre, jeu::Jeu, reglages};
 
 fn main() {
     let fenetre = match Fenetre::ouvre() {
@@ -12,6 +12,9 @@ fn main() {
         }
     };
     let mut jeu = Jeu::new(fenetre);
+    if let Some(fichier) = reglages::fichier() {
+        jeu.garde_reglages(fichier);
+    }
     // Adresse du serveur en option : bataille-navale 192.168.1.50:6464
     if let Some(adresse) = std::env::args().nth(1) {
         jeu.regle_adresse(&adresse);

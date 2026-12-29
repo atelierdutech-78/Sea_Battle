@@ -59,6 +59,18 @@ At startup, the game asks for the language: English, French, Spanish, Portuguese
 
 In a network game, each player keeps their own language.
 
+## Records
+
+Press F2 on the title screen. The table keeps the last 48 finished games, against the computer or over the network, in the order played: opponent, result, number of your shots and time of the battle. A game that a player leaves is not in the table. Cursor up and down change the page.
+
+The game saves the records only when you ask:
+
+1. Press S to save, or C (or L) to load.
+2. Choose drive 8 or 9.
+3. Insert your save disk, already formatted, then press RETURN.
+
+The game asks before it replaces a file. Loading replaces the table with the file, then adds the games that you have not saved yet. Save before you turn the computer off. The `BN-RECORDS` file has the same format on the C64, the Amiga and the PC.
+
 ## Play over the network
 
 1. Start the server: see [Docker_Server/README.md](../Docker_Server/README.md).
@@ -112,7 +124,7 @@ The keyboard and the joystick (port 2) work at the same time.
 | Rotate the ship (placement) | SPACE | hold fire + direction |
 | Change view (shooting, end of game) | SPACE | hold fire + direction |
 | Place the whole fleet at random (placement) | R | |
-| On the title screen: help, computer, network, language | F1, F3, F5, F7 | |
+| On the title screen: help, records, computer, network, language | F1, F2, F3, F5, F7 | |
 | Choose in a menu | cursor up and down, or W and S, RETURN | up, down, short press of fire |
 | Quit: back to the title screen, or to the network menu | STOP (Esc in VICE) | |
 
@@ -145,6 +157,7 @@ It chooses only from the results of its own shots. It never reads the player's f
 | `ecrans.asm` | Title screen, help, language selection and end screen |
 | `langue.asm` | Text displayed by number, in the chosen language |
 | `langues.asm` | Texts and large titles in the five languages. Generated file, do not edit |
+| `records.asm` | Records table, saved to disk and loaded |
 | `modem.asm` | Modem, numbered and checked lines |
 | `reseau.asm` | Network menu and two-player game |
 | `serveur.asm` | Suggested server address |
@@ -173,7 +186,8 @@ To change a text, edit `outils/langues.py`, run it with Python, then build the g
 | `$3800` | Character set |
 | `$4000`-`$43FF` | Grids and variables |
 | `$4400`-`$47FF` | Network: variables, lines and receive queue |
-| `$4800` | Texts and large titles in the five languages. They must end before `$A000` |
+| `$4800` | Texts and large titles in the five languages. They must end before `$A000`. The records code follows them |
+| `$C000`-`$CAFF` | Records: table, file read, games not saved yet |
 
 ## Tests
 
@@ -186,6 +200,7 @@ The tests run the game in VICE and compare the memory with the expected result. 
 | `py outils/verifie_tir.py` | Shooting, rules, crosshair and views |
 | `py outils/verifie_ordinateur.py` | 400 games by the computer, shot by shot |
 | `py outils/verifie_parties.py` | Title screen, languages, end screen and new game |
+| `py outils/verifie_records.py` | Records table, saved to a disk image and loaded, disk errors |
 | `py outils/verifie_son.py` | Recorded and measured sounds |
 | `py outils/verifie_reseau.py` | Network games: end, rematch, losses, departures, disconnections |
 | `py reseau/essai_jeu.py C64_ADDRESS` | Full game on a real Commodore 64 Ultimate |

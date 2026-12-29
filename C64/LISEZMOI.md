@@ -18,6 +18,18 @@ If VICE is not found, set the path of `x64sc` in the `VICE` environment variable
 
 At startup, choose the language with the cursor keys, then RETURN: English, French, Spanish, Portuguese or Italian. To change it later, press F7 on the title screen.
 
+## Records
+
+Press F2 on the title screen. The table keeps the last 48 finished games, against the computer or over the network, in the order played: opponent, result, number of your shots and time of the battle. A game that a player leaves is not in the table. Cursor up and down change the page.
+
+The game saves the records only when you ask:
+
+1. Press S to save, or C (or L) to load.
+2. Choose drive 8 or 9.
+3. Insert your save disk, already formatted, then press RETURN.
+
+The game asks before it replaces a file. Loading replaces the table with the file, then adds the games that you have not saved yet. Save before you turn the computer off. The `BN-RECORDS` file has the same format on the C64, the Amiga and the PC.
+
 ## Controls
 
 | Action | Keyboard | Joystick (port 2) |
@@ -26,7 +38,7 @@ At startup, choose the language with the cursor keys, then RETURN: English, Fren
 | Place, confirm, shoot | RETURN | short press of fire |
 | Rotate the ship, change view | SPACE | hold fire + direction |
 | Place the fleet at random | R | |
-| On the title screen: help, computer, network, language | F1, F3, F5, F7 | |
+| On the title screen: help, records, computer, network, language | F1, F2, F3, F5, F7 | |
 | Quit | STOP (Esc in VICE) | |
 
 The rules, the source code and the modem settings are in the GitHub repository.

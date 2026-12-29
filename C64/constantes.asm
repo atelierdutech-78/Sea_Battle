@@ -71,7 +71,7 @@ ACT_COLONNE = 9             ; valeur = colonne 0-9
 ACT_HORIZ   = 10
 ACT_VERT    = 11
 ACT_QUITTE  = 12            ; touche STOP
-ACT_FONCTION = 13           ; valeur = 1 à 4 pour F1, F3, F5, F7, utilisée dans les menus
+ACT_FONCTION = 13           ; valeur = 1 à 5 pour F1, F2, F3, F5, F7, utilisée dans les menus
 
 ; --- Grilles 10 x 10, index = ligne * 10 + colonne ---
 VARS        = $4000         ; 4 pages, mises à zéro au départ
@@ -188,6 +188,29 @@ bord_min    = VARS+$28f
 bord_nb     = VARS+$290
 bord_marge  = VARS+$291
 
+; --- Records (voir records.asm) ---
+rec_debut   = VARS+$292     ; 3 octets : horloge au début de la bataille
+rec_val     = VARS+$295     ; 3 octets
+rec_min     = VARS+$298
+rec_sec     = VARS+$299
+rec_perdant = VARS+$29a
+rec_neuves  = VARS+$29b     ; dernières parties, pas encore sauvées
+rec_page    = VARS+$29c
+rec_pile    = VARS+$29d     ; pointeur de pile pour revenir au tableau, 0 = ailleurs
+rec_message = VARS+$29e
+rec_charge  = VARS+$29f     ; 0 = sauver, 1 = charger
+rec_ligne   = VARS+$2a0
+rec_gagnees = VARS+$2a1
+rec_base    = VARS+$2a2     ; 2 octets : début de la ligne à l'écran
+rec_zero    = VARS+$2a4     ; caractère écrit pour un zéro de tête
+rec_lecteur = VARS+$2a5     ; 8 ou 9
+rec_ecart   = VARS+$2a6
+rec_statut  = VARS+$2b0     ; réponse du lecteur, finie par 0
+REC_STATUT_MAX = 32
+REC         = $c000         ; image du fichier, 776 octets
+REC_LU      = $c400         ; fichier lu, 1024 octets
+REC_NEUF    = $c800         ; parties à remettre après le fichier lu
+
 ; --- Réseau : $4400 à $47FF ---
 RES         = $4400
 RES_NB_VARS = $20           ; variables remises à zéro à chaque appel
@@ -217,6 +240,7 @@ res_num     = RES+22
 res_delai   = RES+23        ; 2 octets
 nmi_ancien  = RES+25        ; 2 octets
 res_info    = RES+27        ; message montré sur l'écran de fin
+res_confirme = RES+28       ; 1 = le serveur comprend S
 
 res_pile    = RES+$20       ; pointeur de pile pour revenir au menu réseau
 res_raison  = RES+$21
@@ -230,13 +254,14 @@ champ_max   = RES+$28
 champ_curseur = RES+$29
 champ_ecran = RES+$2a       ; 2 octets
 nom_saisi   = RES+$2c       ; 0 = nom de départ, traduit avec la langue
+champ_pos   = RES+$2d       ; caractères écrits sur la ligne ou les deux lignes
 RES_NOM     = RES+$30       ; textes finis par 0
 RES_ADVERSE = RES+$40
 RES_CODE    = RES+$50
 RES_MSG     = RES+$60       ; dernier message pris
 RES_LIGNE   = RES+$80       ; ligne en réception
-RES_DIT     = RES+$c0       ; ligne à envoyer : type, données, 0
-RES_ADRESSE = RES+$e0
+RES_DIT     = RES+$b0       ; ligne à envoyer : type, données, 0
+RES_ADRESSE = RES+$d0       ; 47 caractères et 0
 RES_SORTIE  = RES+$100      ; 4 dernières lignes envoyées
 RES_MESSAGES = RES+$200     ; 12 messages de 20 octets
 RES_FILE    = RES+$300      ; 256 octets reçus

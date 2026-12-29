@@ -159,12 +159,13 @@ affiche_texte:
 attend_reseau:
 res_quitte:
 retour_titre:
+records_retour:
     rts
 !source "{racine}/donnees_ecran.asm"
 """
 
 
-def execute(source, zones, cycles, capture=None, wav=None):
+def execute(source, zones, cycles, capture=None, wav=None, plus=()):
     """Assemble, lance dans VICE et renvoie les zones de RAM lues au label repere."""
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
@@ -191,7 +192,7 @@ def execute(source, zones, cycles, capture=None, wav=None):
         if capture:
             capture.unlink(missing_ok=True)
             args += ["-exitscreenshot", capture.as_posix()]
-        r = subprocess.run(args + ["-autostartprgmode", "1", "-autostart", str(tmp / "t.prg")],
+        r = subprocess.run(args + [*plus, "-autostartprgmode", "1", "-autostart", str(tmp / "t.prg")],
                            capture_output=True, text=True, errors="replace", timeout=55)
         try:
             return [(tmp / f"z{i}.bin").read_bytes() for i in range(len(zones))]
@@ -220,7 +221,7 @@ def touches_langue(langue):
     return ("\x11" if ecart > 0 else "\x91") * abs(ecart)
 
 
-def joue(etapes, nom, sortie, options="", code="", titre=True, wav=None, langue="FR"):
+def joue(etapes, nom, sortie, options="", code="", titre=True, wav=None, langue="FR", plus=()):
     """Choisit la langue, ou reste sur la page des langues avec None. titre : passe aussi l'écran titre."""
     passe = touches("\r") + [(8, 0, 0)]
     if langue:
@@ -229,7 +230,7 @@ def joue(etapes, nom, sortie, options="", code="", titre=True, wav=None, langue=
     trames = 60 + sum(e[0] for e in etapes)
     t = execute(SAISIE.format(racine=RACINE.as_posix(), scenario=lignes, options=options, code=code),
                    [(0x4000, 0x400), (0x0400, 1000), (0xD800, 1000), (0x02AA, 1), (0xD000, 0x30)],
-                   12_000_000 + trames * 20_000, sortie / f"{nom}.png", wav)
+                   12_000_000 + trames * 20_000, sortie / f"{nom}.png", wav, plus)
     return t[:3] + [t[3] + t[4]]          # tours de l'ordinateur, puis registres du VIC
 
 

@@ -162,6 +162,8 @@ pub struct Lien {
     lignes: Lignes,
     messages: VecDeque<Message>,
     dernier: Instant,
+    /// Le serveur comprend S.
+    confirme: bool,
     /// L'adversaire est parti.
     pub parti: bool,
     /// La partie est finie.
@@ -185,6 +187,7 @@ impl Lien {
             lignes: Lignes::default(),
             messages: VecDeque::new(),
             dernier: Instant::now(),
+            confirme: false,
             parti: false,
             fini: false,
             encore: false,
@@ -203,6 +206,19 @@ impl Lien {
     pub fn dit(&mut self, type_: char, donnees: &str) {
         self.lignes.dit(type_, donnees);
         self.envoie();
+    }
+
+    /// Annonce au serveur que chaque tir reçu sera confirmé.
+    pub fn active_confirmation(&mut self) {
+        self.confirme = true;
+        self.confirme_tir();
+    }
+
+    /// Le dernier tir reçu est montré : l'adversaire peut tirer de nouveau.
+    pub fn confirme_tir(&mut self) {
+        if self.confirme {
+            self.dit('S', "");
+        }
     }
 
     pub fn prend(&mut self) -> Option<Message> {

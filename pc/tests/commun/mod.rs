@@ -7,7 +7,7 @@ use std::time::Duration;
 use bataille_navale::ecran::Ecran;
 use bataille_navale::jeu::{Jeu, Machine};
 use bataille_navale::saisie::{BAS, EFFACE, RETURN};
-use bataille_navale::sid::Sid;
+use bataille_navale::son::Puces;
 
 /// Ce que montre l'écran de fin.
 #[derive(Clone, Debug)]
@@ -97,6 +97,13 @@ impl Robot {
         let mut jeu = Jeu::new(self);
         jeu.regle_adresse(adresse);
         jeu.lance();
+        // Chaque partie finie est dans les records.
+        for (partie, bilan) in jeu.records.parties.iter().zip(&jeu.machine.bilans) {
+            assert_eq!(partie.adversaire.as_deref(), Some(bilan.adversaire.as_str()));
+            assert_eq!(partie.gagnee, bilan.resultat.starts_with("GAGN"));
+            assert!((17..=100).contains(&partie.tirs));
+        }
+        assert!(jeu.records.parties.len() >= jeu.machine.bilans.len());
         jeu.machine
     }
 
@@ -171,5 +178,5 @@ impl Machine for Robot {
         0
     }
 
-    fn sid(&mut self, _: &mut dyn FnMut(&mut Sid)) {}
+    fn puces(&mut self, _: &mut dyn FnMut(&mut Puces)) {}
 }

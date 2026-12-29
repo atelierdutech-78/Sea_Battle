@@ -13,6 +13,7 @@ name = "bataille_navale"
 minifb = "0.29.1"
 cpal = "0.18.2"
 gilrs = "0.11.2"
+rfd = "0.17"
 
 [target.'cfg(windows)'.build-dependencies]
 winresource = "0.1"

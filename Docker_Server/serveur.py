@@ -13,6 +13,8 @@ from partie import Partie, Refus
 
 VERSION_LOGICIEL = "0.1.1"
 VERSION = "1"               # version du protocole, comparée à celle du C64
+ACCUEIL = VERSION + "S"     # S : ce serveur comprend le message S
+CONFIRME_MAX = 8.0          # secondes : au-delà, le tir suivant passe sans attendre S
 ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"      # sans I, O, 0, 1
 CODES_FAUX_MAX = 10
 SORTIE_MAX = 16384          # octets en attente d'envoi : au-delà, le joueur ne lit plus
@@ -31,6 +33,7 @@ class Joueur:
         self.salon = None
         self.place = 0                      # 0 ou 1 dans le salon
         self.codes_faux = 0
+        self.confirme = False               # envoie S après chaque tir reçu
         self.vu = self.debut = self.actif = asyncio.get_running_loop().time()
         self.parti = False
 
@@ -57,6 +60,9 @@ class Salon:
         self.joueurs = [createur]
         self.partie = None
         self.encore = set()                 # joueurs qui veulent une nouvelle partie
+        self.regarde = None                 # joueur qui montre encore le dernier tir reçu
+        self.retenu = None                  # tir suivant, en attente : joueur, données
+        self.minuterie = None
         self.active = asyncio.get_running_loop().time()
         createur.salon, createur.place = self, 0
 
@@ -67,6 +73,7 @@ class Salon:
         journal.info("duo formé, %d parties en cours", self.serveur.nombre_parties())
 
     def commence(self, premier):
+        self.oublie_tir()
         self.partie = Partie(premier)
         self.encore.clear()
         a, b = self.joueurs
@@ -87,14 +94,12 @@ class Salon:
                 for j in self.joueurs:
                     j.dit("G", "1" if j.place == self.partie.tour else "0")
         elif type_ == "T":
-            resultat = self.partie.tire(joueur.place, donnees)
-            joueur.dit("T", donnees + resultat)
-            self.autre(joueur).dit("O", donnees + resultat)
-            if self.partie.finie:
-                for j in self.joueurs:
-                    adverse = self.partie.flottes[1 - j.place].donnees
-                    j.dit("V", ("1" if j is joueur else "0") + adverse)
-                self.serveur.finies += 1
+            if self.regarde is self.autre(joueur):
+                if self.retenu:
+                    raise Refus("4")
+                self.retenu = joueur, donnees
+            else:
+                self.tire(joueur, donnees)
         elif type_ == "N":
             if not self.partie.finie or joueur.place in self.encore:
                 raise Refus("4")
@@ -104,8 +109,42 @@ class Salon:
             else:
                 self.autre(joueur).dit("N")
 
+    def tire(self, joueur, donnees):
+        resultat = self.partie.tire(joueur.place, donnees)
+        self.oublie_tir()
+        autre = self.autre(joueur)
+        joueur.dit("T", donnees + resultat)
+        autre.dit("O", donnees + resultat)
+        if self.partie.finie:
+            for j in self.joueurs:
+                adverse = self.partie.flottes[1 - j.place].donnees
+                j.dit("V", ("1" if j is joueur else "0") + adverse)
+            self.serveur.finies += 1
+        elif autre.confirme:
+            self.regarde = autre
+            self.minuterie = asyncio.get_running_loop().call_later(CONFIRME_MAX, self.montre, autre)
+
+    def montre(self, joueur):
+        """joueur a montré le dernier tir reçu : le tir retenu peut passer."""
+        if self.regarde is not joueur:
+            return
+        retenu = self.retenu
+        self.oublie_tir()
+        if retenu:
+            tireur, donnees = retenu
+            try:
+                self.tire(tireur, donnees)
+            except Refus as r:
+                tireur.dit("E", r.args[0])
+
+    def oublie_tir(self):
+        if self.minuterie:
+            self.minuterie.cancel()
+        self.regarde = self.retenu = self.minuterie = None
+
     def dissout(self, partant):
         """partant quitte. L'autre joueur revient au choix."""
+        self.oublie_tir()
         self.serveur.oublie(self)
         for j in self.joueurs:
             j.salon = None
@@ -154,7 +193,11 @@ class Serveur:
             if not joueur.salon:
                 raise Refus("4")
             joueur.salon.dissout(joueur)
-            joueur.dit("H", VERSION)
+            joueur.dit("H", ACCUEIL)
+        elif type_ == "S" and not donnees:
+            joueur.confirme = True          # le premier S annonce les suivants
+            if joueur.salon:
+                joueur.salon.montre(joueur)
         elif type_ in "FTN":
             if not joueur.salon:
                 raise Refus("4")
@@ -174,7 +217,7 @@ class Serveur:
             joueur.ferme()
             return
         joueur.nom = donnees[1:]
-        joueur.dit("H", VERSION)
+        joueur.dit("H", ACCUEIL)
 
     def reunit(self, joueur, type_, donnees):
         if type_ == "C":

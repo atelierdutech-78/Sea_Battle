@@ -154,7 +154,7 @@ class Machine:
         self.labels = dict(re.findall(r"^(\w+) = \$([0-9A-F]{4})", r.stdout, re.M))
         self.vu = tmp / "vu.bin"
         (tmp / "mon.txt").write_text(f'trace exec {self.labels[label]}\n'
-                                     f'command 1 "bsave \\"{self.vu.as_posix()}\\" 0 0400 47ff"\n')
+                                     f'command 1 "bsave \\"{self.vu.as_posix()}\\" 0 0400 c307"\n')
         self.pont = Pont("127.0.0.1", 0, port_vice, journal=lambda *a: None)
         self.actif = True
         if coupe:
@@ -182,7 +182,7 @@ class Machine:
             self.pont.tour()
 
     async def memoire(self, delai=20):
-        """Mémoire de $0400 à $47FF, au prochain passage au label."""
+        """Mémoire de $0400 à $C307, records compris, au prochain passage au label."""
         for _ in range(100):            # Windows refuse pendant que VICE écrit le fichier
             try:
                 self.vu.unlink(missing_ok=True)
@@ -195,7 +195,7 @@ class Machine:
             await asyncio.sleep(0.1)
             try:
                 vu = self.vu.read_bytes()
-                if len(vu) == 0x4400:   # VICE réécrit le fichier : une lecture peut être coupée
+                if len(vu) == 0xBF08:   # VICE réécrit le fichier : une lecture peut être coupée
                     return Memoire(vu)
             except OSError:
                 pass
@@ -267,6 +267,10 @@ def verifie_fin(m, partie, moi, gagne, note, nom):
     titre = f"PERDU ! TIRS RECUS : {tirs}" if gagne else f"GAGNE ! TIRS : {tirs}"
     note(f"{nom} : titre", m.ligne(1) == titre, m.ligne(1))
     note(f"{nom} : vue", m.ligne(0) == "FLOTTE DE L'ADVERSAIRE", m.ligne(0))
+    n = m[0xC006]                           # dernière partie des records : nom, gagnée, tirs, en réseau
+    p = m[0xC008 + 16 * (n - 1):0xC018 + 16 * (n - 1)] if n else b""
+    attendu = {"privée": b"PAUL", "victoire": b"EVE"}[nom].ljust(8, b"\0") + bytes([not gagne, len(adverse.tirs)])
+    note(f"{nom} : records", p[:10] == attendu and p[12:] == b"\1\0\0\0", p.hex())
 
 
 def compte_renvois():

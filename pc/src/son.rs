@@ -1,6 +1,26 @@
-//! Effets sonores : les mêmes étapes que sur le C64, une étape dure quelques trames.
+//! Effets sonores du thème C64 : les mêmes étapes que sur le C64, une étape dure quelques trames.
+//! Le thème Amiga a ses effets et sa musique dans `paula`.
 
+use crate::paula::Paula;
 use crate::sid::Sid;
+
+/// Les deux circuits sonores. Le thème choisit celui qui joue.
+pub struct Puces {
+    pub sid: Sid,
+    pub paula: Paula,
+}
+
+impl Puces {
+    pub fn new(echantillons: u32) -> Self {
+        Puces { sid: Sid::new(echantillons), paula: Paula::new(echantillons) }
+    }
+
+    /// Échantillon suivant, à gauche et à droite.
+    pub fn echantillon(&mut self) -> [f32; 2] {
+        let sid = self.sid.echantillon();
+        self.paula.echantillon().map(|v| (v + sid).clamp(-1.0, 1.0))
+    }
+}
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub enum Effet {
@@ -65,6 +85,11 @@ impl Lecteur {
         self.etapes = son.etapes;
         self.reste = 1; // première étape à la prochaine trame
         self.pente = 0;
+    }
+
+    pub fn coupe(&mut self, sid: &mut Sid) {
+        self.reste = 0;
+        sid.controle(0);
     }
 
     /// Avance d'une trame.

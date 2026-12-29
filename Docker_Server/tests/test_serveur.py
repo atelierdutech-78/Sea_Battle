@@ -107,7 +107,7 @@ async def essai_refus():
     assert await premier.attend("E") == "4"
     # L'un quitte, l'autre revient au choix et peut rejouer avec quelqu'un d'autre.
     premier.dit("Q")
-    assert await premier.attend("H") == "1"
+    assert await premier.attend("H") == "1S"
     await second.attend("X")
     await duo_prive(second, c)
     # Coupure brutale.
@@ -115,6 +115,44 @@ async def essai_refus():
     await second.attend("X", 5)
     await duo_prive(premier, second)
     verifie(*await asyncio.gather(premier.joue(), second.joue()))
+
+
+async def essai_confirmation():
+    """Le tir suivant attend S, si l'autre joueur a annoncé qu'il l'envoie."""
+    a, b = await nouveau("TIREUR"), await nouveau("LENT")
+    b.dit("S")
+    await duo_prive(a, b)
+    for j in (a, b):
+        j.dit("F", "000010020030040")
+        await j.attend("F")
+    if await a.attend("G") == "0":
+        b.dit("T", "99")                    # a ne confirme pas : rien n'attend
+        await b.attend("T")
+        await a.attend("O")
+    await b.attend("G")
+    a.dit("T", "00")
+    assert await a.attend("T") == "001" and await b.attend("O") == "001"
+    a.dit("T", "10")
+    a.dit("T", "20")
+    assert await a.attend("E") == "4"       # un seul tir retenu
+    await asyncio.sleep(1)
+    assert a.recus.empty() and b.recus.empty(), "le tir n'a pas attendu"
+    b.dit("S")
+    assert await b.attend("O") == "101" and await a.attend("T") == "101"
+    a.dit("T", "10")                        # case déjà jouée : refusée après S
+    b.dit("S")
+    assert await a.attend("E") == "6"
+    a.dit("T", "20")
+    assert await a.attend("T", 2) == "201"
+    await b.attend("O")
+    t = time.monotonic()
+    a.dit("T", "30")                        # S perdu : le tir passe quand même
+    assert await a.attend("T") == "301" and 6 < time.monotonic() - t < 10
+    await b.attend("O")
+    a.dit("T", "31")
+    await a.ferme()                         # départ avec un tir retenu
+    await b.attend("X", 5)
+    await b.ferme()
 
 
 async def essai_mauvais_clients():
@@ -162,6 +200,7 @@ async def main():
 
     if not PERTE:
         await note("refus, abandon, coupure", essai_refus())
+        await note("confirmation des tirs", essai_confirmation())
         await note("mauvais clients", essai_mauvais_clients())
     await note(f"{DUOS} duos privés en même temps", foule())
     if not PERTE:

@@ -56,7 +56,7 @@ class Essai:
         await self.attend(19, "DEUX JOUEURS EN RESEAU")
         await self.frappe([0x11, 13])
         await self.attend(2, "DEUX JOUEURS EN RESEAU")
-        self.note("adresse proposée", True, await self.ligne(15))
+        self.note("adresse proposée", True, await self.ligne(14))
         await self.frappe([0x11, 13])
         await self.attend(9, "DONNEZ CE CODE")
         code = (await self.ligne(12)).strip()

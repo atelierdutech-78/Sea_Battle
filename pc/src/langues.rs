@@ -11,105 +11,145 @@ pub mod t {
     pub const LANGUE_3: usize = 6;
     pub const LANGUE_4: usize = 7;
     pub const F1: usize = 8;
-    pub const F3: usize = 9;
-    pub const F5: usize = 10;
-    pub const F7: usize = 11;
-    pub const TITRE_BAS: usize = 12;
-    pub const AIDE_CLAVIER: usize = 13;
-    pub const AIDE_CURSEURS: usize = 14;
-    pub const AIDE_CASE: usize = 15;
-    pub const AIDE_SHIFT: usize = 16;
-    pub const AIDE_RETURN: usize = 17;
-    pub const AIDE_ESPACE: usize = 18;
-    pub const AIDE_R: usize = 19;
-    pub const AIDE_STOP: usize = 20;
-    pub const AIDE_F: usize = 21;
-    pub const AIDE_JOYSTICK: usize = 22;
-    pub const AIDE_DIRECTION: usize = 23;
-    pub const AIDE_FEU: usize = 24;
-    pub const AIDE_FEU_DIR: usize = 25;
-    pub const AIDE_DEPLACE: usize = 26;
-    pub const AIDE_CHOISIT: usize = 27;
-    pub const AIDE_LIGNES: usize = 28;
-    pub const AIDE_TIRE: usize = 29;
-    pub const AIDE_TOURNE: usize = 30;
-    pub const AIDE_HASARD: usize = 31;
-    pub const AIDE_QUITTE: usize = 32;
-    pub const AIDE_REGLES: usize = 33;
-    pub const AIDE_REGLE_1: usize = 34;
-    pub const AIDE_REGLE_2: usize = 35;
-    pub const AIDE_BAS: usize = 36;
-    pub const LEGENDE_PA: usize = 37;
-    pub const LEGENDE_CR: usize = 38;
-    pub const LEGENDE_SM: usize = 39;
-    pub const LEGENDE_TO: usize = 40;
-    pub const LEGENDE_EAU: usize = 41;
-    pub const LEGENDE_TOUCHE: usize = 42;
-    pub const LEGENDE_STOP: usize = 43;
-    pub const PLACE_PA: usize = 44;
-    pub const PLACE_CR: usize = 45;
-    pub const PLACE_SM: usize = 46;
-    pub const PLACE_TO: usize = 47;
-    pub const REFUSE: usize = 48;
-    pub const PRETE: usize = 49;
-    pub const A_VOUS: usize = 50;
-    pub const MA_FLOTTE: usize = 51;
-    pub const DEJA: usize = 52;
-    pub const TOUCHE: usize = 53;
-    pub const COULE_PA: usize = 54;
-    pub const COULE_CR: usize = 55;
-    pub const COULE_SM: usize = 56;
-    pub const COULE_TO: usize = 57;
-    pub const EAU: usize = 58;
-    pub const VISE: usize = 59;
-    pub const O_EAU: usize = 60;
-    pub const O_TOUCHE: usize = 61;
-    pub const R_EAU: usize = 62;
-    pub const R_VISE: usize = 63;
-    pub const R_O_EAU: usize = 64;
-    pub const R_O_TOUCHE: usize = 65;
-    pub const O_COULE_PA: usize = 66;
-    pub const O_COULE_CR: usize = 67;
-    pub const O_COULE_SM: usize = 68;
-    pub const O_COULE_TO: usize = 69;
-    pub const GAGNE: usize = 70;
-    pub const PERDU: usize = 71;
-    pub const VUE_ORDI: usize = 72;
-    pub const VUE_ADVERSE: usize = 73;
-    pub const VUE_JOUEUR: usize = 74;
-    pub const FIN: usize = 75;
-    pub const NOM_DEFAUT: usize = 76;
-    pub const MENU_BAS: usize = 77;
-    pub const PARTI_MENU: usize = 78;
-    pub const PERDUE: usize = 79;
-    pub const CODE_FAUX: usize = 80;
-    pub const PLEIN: usize = 81;
-    pub const REFUS: usize = 82;
-    pub const ECHEC: usize = 83;
-    pub const MODEM: usize = 84;
-    pub const SAISIE: usize = 85;
-    pub const APPEL: usize = 86;
-    pub const ATTENTE: usize = 87;
-    pub const PARTI: usize = 88;
-    pub const ENCORE: usize = 89;
-    pub const RESEAU_TITRE: usize = 90;
-    pub const HASARD: usize = 91;
-    pub const CREER: usize = 92;
-    pub const REJOINDRE: usize = 93;
-    pub const NOM: usize = 94;
-    pub const SERVEUR: usize = 95;
-    pub const RETOUR: usize = 96;
-    pub const DONNEZ: usize = 97;
-    pub const CONTRE: usize = 98;
+    pub const F2: usize = 9;
+    pub const F3: usize = 10;
+    pub const F4: usize = 11;
+    pub const F5: usize = 12;
+    pub const F6: usize = 13;
+    pub const TITRE_BAS: usize = 14;
+    pub const AIDE_CLAVIER: usize = 15;
+    pub const AIDE_CURSEURS: usize = 16;
+    pub const AIDE_CASE: usize = 17;
+    pub const AIDE_SHIFT: usize = 18;
+    pub const AIDE_RETURN: usize = 19;
+    pub const AIDE_ESPACE: usize = 20;
+    pub const AIDE_R: usize = 21;
+    pub const AIDE_STOP: usize = 22;
+    pub const AIDE_F: usize = 23;
+    pub const AIDE_JOYSTICK: usize = 24;
+    pub const AIDE_DIRECTION: usize = 25;
+    pub const AIDE_FEU: usize = 26;
+    pub const AIDE_FEU_DIR: usize = 27;
+    pub const AIDE_DEPLACE: usize = 28;
+    pub const AIDE_CHOISIT: usize = 29;
+    pub const AIDE_LIGNES: usize = 30;
+    pub const AIDE_TIRE: usize = 31;
+    pub const AIDE_TOURNE: usize = 32;
+    pub const AIDE_HASARD: usize = 33;
+    pub const AIDE_QUITTE: usize = 34;
+    pub const AIDE_REGLES: usize = 35;
+    pub const AIDE_REGLE_1: usize = 36;
+    pub const AIDE_REGLE_2: usize = 37;
+    pub const AIDE_BAS: usize = 38;
+    pub const LEGENDE_PA: usize = 39;
+    pub const LEGENDE_CR: usize = 40;
+    pub const LEGENDE_SM: usize = 41;
+    pub const LEGENDE_TO: usize = 42;
+    pub const LEGENDE_EAU: usize = 43;
+    pub const LEGENDE_TOUCHE: usize = 44;
+    pub const LEGENDE_STOP: usize = 45;
+    pub const PLACE_PA: usize = 46;
+    pub const PLACE_CR: usize = 47;
+    pub const PLACE_SM: usize = 48;
+    pub const PLACE_TO: usize = 49;
+    pub const REFUSE: usize = 50;
+    pub const PRETE: usize = 51;
+    pub const A_VOUS: usize = 52;
+    pub const MA_FLOTTE: usize = 53;
+    pub const DEJA: usize = 54;
+    pub const TOUCHE: usize = 55;
+    pub const COULE_PA: usize = 56;
+    pub const COULE_CR: usize = 57;
+    pub const COULE_SM: usize = 58;
+    pub const COULE_TO: usize = 59;
+    pub const EAU: usize = 60;
+    pub const VISE: usize = 61;
+    pub const O_EAU: usize = 62;
+    pub const O_TOUCHE: usize = 63;
+    pub const R_EAU: usize = 64;
+    pub const R_VISE: usize = 65;
+    pub const R_O_EAU: usize = 66;
+    pub const R_O_TOUCHE: usize = 67;
+    pub const O_COULE_PA: usize = 68;
+    pub const O_COULE_CR: usize = 69;
+    pub const O_COULE_SM: usize = 70;
+    pub const O_COULE_TO: usize = 71;
+    pub const GAGNE: usize = 72;
+    pub const PERDU: usize = 73;
+    pub const VUE_ORDI: usize = 74;
+    pub const VUE_ADVERSE: usize = 75;
+    pub const VUE_JOUEUR: usize = 76;
+    pub const FIN: usize = 77;
+    pub const NOM_DEFAUT: usize = 78;
+    pub const MENU_BAS: usize = 79;
+    pub const PARTI_MENU: usize = 80;
+    pub const PERDUE: usize = 81;
+    pub const CODE_FAUX: usize = 82;
+    pub const PLEIN: usize = 83;
+    pub const REFUS: usize = 84;
+    pub const ECHEC: usize = 85;
+    pub const MODEM: usize = 86;
+    pub const SAISIE: usize = 87;
+    pub const APPEL: usize = 88;
+    pub const ATTENTE: usize = 89;
+    pub const PARTI: usize = 90;
+    pub const ENCORE: usize = 91;
+    pub const RESEAU_TITRE: usize = 92;
+    pub const HASARD: usize = 93;
+    pub const CREER: usize = 94;
+    pub const REJOINDRE: usize = 95;
+    pub const NOM: usize = 96;
+    pub const SERVEUR: usize = 97;
+    pub const RETOUR: usize = 98;
+    pub const DONNEZ: usize = 99;
+    pub const CONTRE: usize = 100;
+    pub const REC_TITRE: usize = 101;
+    pub const REC_ENTETE: usize = 102;
+    pub const REC_ORDI: usize = 103;
+    pub const REC_GAGNE: usize = 104;
+    pub const REC_PERDU: usize = 105;
+    pub const REC_PARTIES: usize = 106;
+    pub const REC_GAGNEES: usize = 107;
+    pub const REC_PERDUES: usize = 108;
+    pub const REC_SAUVE: usize = 109;
+    pub const REC_CHARGE: usize = 110;
+    pub const REC_PAGE: usize = 111;
+    pub const REC_VIDE: usize = 112;
+    pub const REC_BAS: usize = 113;
+    pub const SAUVER_TITRE: usize = 114;
+    pub const CHARGER_TITRE: usize = 115;
+    pub const LECTEUR: usize = 116;
+    pub const INSERE_1: usize = 117;
+    pub const INSERE_2: usize = 118;
+    pub const FICHIER: usize = 119;
+    pub const PATIENTE: usize = 120;
+    pub const CONFIRME: usize = 121;
+    pub const EXISTE: usize = 122;
+    pub const SAUVES: usize = 123;
+    pub const CHARGES: usize = 124;
+    pub const DISQUE_ERREUR: usize = 125;
+    pub const ABSENT: usize = 126;
+    pub const ABIME: usize = 127;
+    pub const REGLAGES: usize = 128;
+    pub const THEME: usize = 129;
+    pub const MUSIQUE: usize = 130;
+    pub const EFFETS: usize = 131;
+    pub const MER: usize = 132;
+    pub const TIRS: usize = 133;
+    pub const OUI: usize = 134;
+    pub const NON: usize = 135;
+    pub const LEGENDE_REGLAGES: usize = 136;
 }
 
 pub const NB_LANGUES: usize = 5;
+/// Nom de chaque langue dans le fichier des réglages.
+pub const CODES_LANGUES: [&str; NB_LANGUES] = ["EN", "FR", "ES", "PT", "IT"];
 /// Langue proposée au départ : le français.
 pub const LANGUE_DEPART: usize = 1;
 
 /// Textes en anglais, français, espagnol, portugais et italien.
 #[rustfmt::skip]
-pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
+pub const TEXTES: [[&str; 137]; NB_LANGUES] = [
     [
         "       SEA BATTLE       ",
         "LANGUAGE  LANGUE  IDIOMA  LINGUA",
@@ -120,9 +160,11 @@ pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
         "PORTUGUÊS",
         "ITALIANO",
         "F1  HELP",
-        "F3  YOU VS THE COMPUTER",
-        "F5  TWO PLAYERS ONLINE",
-        "F7  LANGUAGE: ENGLISH",
+        "F2  YOU VS THE COMPUTER",
+        "F3  TWO PLAYERS ONLINE",
+        "F4  LANGUAGE: ENGLISH",
+        "F5  SETTINGS",
+        "F6  RECORDS",
         "UP/W, DOWN/S: SELECT   RET, FIRE: OK",
         "KEYBOARD",
         "CURSOR OR W A S D",
@@ -132,7 +174,7 @@ pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
         "SPACE",
         "R",
         "ESC",
-        "F1, F3, F5, F7: TITLE MENU",
+        "F1 - F6: TITLE MENU",
         "GAMEPAD",
         "DIRECTION",
         "BUTTON",
@@ -206,10 +248,46 @@ pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
         "CREATE A PRIVATE GAME",
         "JOIN WITH A CODE",
         "NAME:",
-        "SERVER:",
+        "SERV:",
         "BACK",
         "GIVE THIS CODE TO YOUR OPPONENT:",
         "    VS",
+        "RECORDS",
+        "NO  AGAINST     RESULT    SHOTS TIME ",
+        "COMPUTER",
+        "WON",
+        "LOST",
+        " GAMES   ",
+        " WON   ",
+        " LOST",
+        "S  SAVE",
+        "L  LOAD",
+        "PAGE ",
+        "NO GAME YET",
+        "UP, DOWN: PAGE   ESC=BACK ",
+        "SAVE THE RECORDS",
+        "LOAD THE RECORDS",
+        "DISK, DRIVE ",
+        "INSERT YOUR SAVE DISK",
+        "ALREADY FORMATTED, NOT THE GAME DISK",
+        "FILE: BN-RECORDS",
+        "PLEASE WAIT...",
+        "RETURN=OK   ESC=CANCEL ",
+        "FILE ALREADY THERE   RETURN=REPLACE",
+        "RECORDS SAVED",
+        "RECORDS LOADED",
+        "FILE ERROR",
+        "NO RECORDS FILE ON THIS DISK",
+        "THIS FILE IS DAMAGED",
+        "SETTINGS",
+        "THEME: ",
+        "MUSIC: ",
+        "SOUND EFFECTS: ",
+        "SEA ANIMATION: ",
+        "SHOT ANIMATION: ",
+        "ON",
+        "OFF",
+        "F5=SETTINGS",
     ],
     [
         "   LA BATAILLE NAVALE   ",
@@ -221,9 +299,11 @@ pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
         "PORTUGUÊS",
         "ITALIANO",
         "F1  AIDE",
-        "F3  VOUS CONTRE L'ORDINATEUR",
-        "F5  DEUX JOUEURS EN RESEAU",
-        "F7  LANGUE : FRANÇAIS",
+        "F2  VOUS CONTRE L'ORDINATEUR",
+        "F3  DEUX JOUEURS EN RESEAU",
+        "F4  LANGUE : FRANÇAIS",
+        "F5  REGLAGES",
+        "F6  RECORDS",
         "HAUT/W, BAS/S : CHOISIR  RET, FEU : OK",
         "CLAVIER",
         "CURSEURS, W A S D",
@@ -233,7 +313,7 @@ pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
         "ESPACE",
         "R",
         "ECHAP",
-        "F1, F3, F5, F7 : MENU DU TITRE",
+        "F1 - F6 : MENU DU TITRE",
         "MANETTE",
         "DIRECTION",
         "BOUTON",
@@ -307,10 +387,46 @@ pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
         "CREER UNE PARTIE PRIVEE",
         "REJOINDRE AVEC UN CODE",
         "NOM :",
-        "SERVEUR :",
+        "SERV :",
         "RETOUR",
         "DONNEZ CE CODE A L'AUTRE JOUEUR :",
         "CONTRE",
+        "RECORDS",
+        "NO  CONTRE      RESULTAT  TIRS  TEMPS",
+        "ORDINATEUR",
+        "GAGNE",
+        "PERDU",
+        " PARTIES   ",
+        " GAGNEES   ",
+        " PERDUES",
+        "S  SAUVER",
+        "C  CHARGER",
+        "PAGE ",
+        "AUCUNE PARTIE",
+        "HAUT, BAS : PAGE   ECHAP=RETOUR",
+        "SAUVER LES RECORDS",
+        "CHARGER LES RECORDS",
+        "DISQUETTE, LECTEUR ",
+        "INSEREZ VOTRE DISQUETTE DE SAUVEGARDE",
+        "DEJA FORMATEE, PAS CELLE DU JEU",
+        "FICHIER : BN-RECORDS",
+        "PATIENTEZ...",
+        "RETURN=OK   ECHAP=ANNULER",
+        "FICHIER DEJA LA   RETURN=REMPLACER",
+        "RECORDS SAUVES",
+        "RECORDS CHARGES",
+        "ERREUR DE FICHIER",
+        "PAS DE RECORDS SUR CETTE DISQUETTE",
+        "CE FICHIER EST ABIME",
+        "REGLAGES",
+        "THEME : ",
+        "MUSIQUE : ",
+        "EFFETS SONORES : ",
+        "ANIMATION DE LA MER : ",
+        "ANIMATION DES TIRS : ",
+        "OUI",
+        "NON",
+        "F5=REGLAGES",
     ],
     [
         "     BATALLA NAVAL      ",
@@ -322,9 +438,11 @@ pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
         "PORTUGUÊS",
         "ITALIANO",
         "F1  AYUDA",
-        "F3  JUGAR CONTRA EL ORDENADOR",
-        "F5  DOS JUGADORES EN RED",
-        "F7  IDIOMA: ESPAÑOL",
+        "F2  JUGAR CONTRA EL ORDENADOR",
+        "F3  DOS JUGADORES EN RED",
+        "F4  IDIOMA: ESPAÑOL",
+        "F5  AJUSTES",
+        "F6  RECORDS",
         "ARRIBA/W ABAJO/S: ELEGIR  RETURN: OK",
         "TECLADO",
         "CURSOR O W A S D",
@@ -334,7 +452,7 @@ pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
         "ESPACIO",
         "R",
         "ESC",
-        "F1, F3, F5, F7: MENU DE INICIO",
+        "F1 - F6: MENU DE INICIO",
         "GAMEPAD",
         "DIRECCION",
         "BOTON",
@@ -408,10 +526,46 @@ pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
         "CREAR UNA PARTIDA PRIVADA",
         "UNIRSE CON UN CODIGO",
         "NICK:",
-        "SERVIDOR:",
+        "SERV:",
         "VOLVER",
         "   DA ESTE CODIGO A TU RIVAL:",
         "CONTRA",
+        "RECORDS",
+        "NO  CONTRA      RESULTADO TIROS TIEMPO",
+        "ORDENADOR",
+        "GANADA",
+        "PERDIDA",
+        " PARTIDAS   ",
+        " GANADAS   ",
+        " PERDIDAS",
+        "S  GUARDAR",
+        "C  CARGAR",
+        "PAGINA ",
+        "NINGUNA PARTIDA",
+        "ARRIBA, ABAJO: PAGINA   ESC=VOLVER ",
+        "GUARDAR LOS RECORDS",
+        "CARGAR LOS RECORDS",
+        "DISCO, UNIDAD ",
+        "INSERTA TU DISCO DE GUARDADO",
+        "YA FORMATEADO, NO EL DEL JUEGO",
+        "ARCHIVO: BN-RECORDS",
+        "ESPERA...",
+        "RETURN=OK   ESC=ANULAR ",
+        "YA EXISTE   RETURN=REEMPLAZAR",
+        "RECORDS GUARDADOS",
+        "RECORDS CARGADOS",
+        "ERROR DE ARCHIVO",
+        "NO HAY RECORDS EN ESTE DISCO",
+        "ESTE ARCHIVO ESTA DAÑADO",
+        "AJUSTES",
+        "TEMA: ",
+        "MUSICA: ",
+        "EFECTOS DE SONIDO: ",
+        "ANIMACION DEL MAR: ",
+        "ANIMACION DE DISPAROS: ",
+        "SI",
+        "NO",
+        "F5=AJUSTES",
     ],
     [
         "     BATALHA NAVAL      ",
@@ -423,9 +577,11 @@ pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
         "PORTUGUÊS",
         "ITALIANO",
         "F1  AJUDA",
-        "F3  JOGAR CONTRA O COMPUTADOR",
-        "F5  DOIS JOGADORES EM REDE",
-        "F7  IDIOMA: PORTUGUÊS",
+        "F2  JOGAR CONTRA O COMPUTADOR",
+        "F3  DOIS JOGADORES EM REDE",
+        "F4  IDIOMA: PORTUGUÊS",
+        "F5  AJUSTES",
+        "F6  RECORDES",
         "CIMA/W BAIXO/S: ESCOLHER  RETURN: OK",
         "TECLADO",
         "CURSOR OU W A S D",
@@ -435,7 +591,7 @@ pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
         "ESPAÇO",
         "R",
         "ESC",
-        "F1, F3, F5, F7: MENU INICIAL",
+        "F1 - F6: MENU INICIAL",
         "GAMEPAD",
         "DIRECAO",
         "BOTAO",
@@ -509,10 +665,46 @@ pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
         "CRIAR UM JOGO PRIVADO",
         "ENTRAR COM UM CODIGO",
         "NOME:",
-        "SERVIDOR:",
+        "SERV:",
         "VOLTAR",
         "  DE ESTE CODIGO AO ADVERSARIO:",
         "CONTRA",
+        "RECORDES",
+        "NO  CONTRA      RESULTADO TIROS TEMPO",
+        "COMPUTADOR",
+        "GANHA",
+        "PERDIDA",
+        " PARTIDAS   ",
+        " GANHAS   ",
+        " PERDIDAS",
+        "S  SALVAR",
+        "C  CARREGAR",
+        "PAGINA ",
+        "NENHUMA PARTIDA",
+        "CIMA, BAIXO: PAGINA   ESC=VOLTAR ",
+        "SALVAR OS RECORDES",
+        "CARREGAR OS RECORDES",
+        "DISQUETE, UNIDADE ",
+        "INSIRA A SUA DISQUETE DE GRAVAÇAO",
+        "JA FORMATADA, NAO A DO JOGO",
+        "ARQUIVO: BN-RECORDS",
+        "AGUARDE...",
+        "RETURN=OK   ESC=ANULAR ",
+        "JA EXISTE   RETURN=SUBSTITUIR",
+        "RECORDES SALVOS",
+        "RECORDES CARREGADOS",
+        "ERRO DE ARQUIVO",
+        "SEM RECORDES NESTA DISQUETE",
+        "ESTE ARQUIVO ESTA DANIFICADO",
+        "AJUSTES",
+        "TEMA: ",
+        "MUSICA: ",
+        "EFEITOS SONOROS: ",
+        "ANIMAÇAO DO MAR: ",
+        "ANIMAÇAO DOS TIROS: ",
+        "SIM",
+        "NAO",
+        "F5=AJUSTES",
     ],
     [
         "    BATTAGLIA NAVALE    ",
@@ -524,9 +716,11 @@ pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
         "PORTUGUÊS",
         "ITALIANO",
         "F1  AIUTO",
-        "F3  GIOCA CONTRO IL COMPUTER",
-        "F5  DUE GIOCATORI IN RETE",
-        "F7  LINGUA: ITALIANO",
+        "F2  GIOCA CONTRO IL COMPUTER",
+        "F3  DUE GIOCATORI IN RETE",
+        "F4  LINGUA: ITALIANO",
+        "F5  OPZIONI",
+        "F6  RECORD",
         "SU/W, GIU/S: SCEGLI   RET, FUOCO: OK",
         "TASTIERA",
         "CURSORI O W A S D",
@@ -536,7 +730,7 @@ pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
         "SPAZIO",
         "R",
         "ESC",
-        "F1, F3, F5, F7: MENU INIZIALE",
+        "F1 - F6: MENU INIZIALE",
         "GAMEPAD",
         "DIREZIONE",
         "TASTO",
@@ -610,10 +804,46 @@ pub const TEXTES: [[&str; 99]; NB_LANGUES] = [
         "CREA UNA PARTITA PRIVATA",
         "ENTRA CON UN CODICE",
         "NOME:",
-        "SERVER:",
+        "SERV:",
         "INDIETRO",
         " DAI QUESTO CODICE ALL'AVVERSARIO:",
         "CONTRO",
+        "RECORD",
+        "NO  CONTRO      RISULTATO TIRI  TEMPO",
+        "COMPUTER",
+        "VINTA",
+        "PERSA",
+        " PARTITE   ",
+        " VINTE   ",
+        " PERSE",
+        "S  SALVA",
+        "C  CARICA",
+        "PAGINA ",
+        "NESSUNA PARTITA",
+        "SU, GIU: PAGINA   ESC=INDIETRO ",
+        "SALVA I RECORD",
+        "CARICA I RECORD",
+        "DISCO, DRIVE ",
+        "INSERISCI IL TUO DISCO DI SALVATAGGIO",
+        "GIA FORMATTATO, NON QUELLO DEL GIOCO",
+        "FILE: BN-RECORDS",
+        "ATTENDI...",
+        "RETURN=OK   ESC=ANNULLA ",
+        "ESISTE GIA   RETURN=SOSTITUISCI",
+        "RECORD SALVATI",
+        "RECORD CARICATI",
+        "ERRORE DEL FILE",
+        "NESSUN RECORD SU QUESTO DISCO",
+        "QUESTO FILE E DANNEGGIATO",
+        "OPZIONI",
+        "TEMA: ",
+        "MUSICA: ",
+        "EFFETTI SONORI: ",
+        "ANIMAZIONE DEL MARE: ",
+        "ANIMAZIONE DEI TIRI: ",
+        "SI",
+        "NO",
+        "F5=OPZIONI",
     ],
 ];
 

@@ -44,6 +44,7 @@ TEXTES = [
     ("LANGUE_3", TEXTE, *["PORTUGUÊS"] * 5),
     ("LANGUE_4", TEXTE, *["ITALIANO"] * 5),
     ("F1", TEXTE, "F1  HELP", "F1  AIDE", "F1  AYUDA", "F1  AJUDA", "F1  AIUTO"),
+    ("F2", TEXTE, "F2  RECORDS", "F2  RECORDS", "F2  RECORDS", "F2  RECORDES", "F2  RECORD"),
     ("F3", TEXTE, "F3  YOU VS THE COMPUTER", "F3  VOUS CONTRE L'ORDINATEUR", "F3  JUGAR CONTRA EL ORDENADOR",
      "F3  JOGAR CONTRA O COMPUTADOR", "F3  GIOCA CONTRO IL COMPUTER"),
     ("F5", TEXTE, "F5  TWO PLAYERS ONLINE", "F5  DEUX JOUEURS EN RESEAU", "F5  DOS JUGADORES EN RED",
@@ -63,8 +64,9 @@ TEXTES = [
     ("AIDE_ESPACE", TEXTE, "SPACE", "ESPACE", "ESPACIO", "ESPAÇO", "SPAZIO"),
     ("AIDE_R", TEXTE, *["R"] * 5),
     ("AIDE_STOP", TEXTE, *["STOP"] * 5),
-    ("AIDE_F", TEXTE, "F1, F3, F5, F7: TITLE MENU", "F1, F3, F5, F7 : MENU DU TITRE",
-     "F1, F3, F5, F7: MENU DE INICIO", "F1, F3, F5, F7: MENU INICIAL", "F1, F3, F5, F7: MENU INIZIALE"),
+    ("AIDE_F", TEXTE, "F1, F2, F3, F5, F7: TITLE MENU", "F1, F2, F3, F5, F7 : MENU DU TITRE",
+     "F1, F2, F3, F5, F7: MENU DE INICIO", "F1, F2, F3, F5, F7: MENU INICIAL",
+     "F1, F2, F3, F5, F7: MENU INIZIALE"),
     ("AIDE_JOYSTICK", TEXTE, "JOYSTICK PORT 2", "JOYSTICK PORT 2", "JOYSTICK PUERTO 2", "JOYSTICK PORTA 2",
      "JOYSTICK PORTA 2"),
     ("AIDE_DIRECTION", TEXTE, "DIRECTION", "DIRECTION", "DIRECCION", "DIRECAO", "DIREZIONE"),
@@ -187,27 +189,70 @@ TEXTES = [
     ("REJOINDRE", TEXTE, "JOIN WITH A CODE", "REJOINDRE AVEC UN CODE", "UNIRSE CON UN CODIGO", "ENTRAR COM UM CODIGO",
      "ENTRA CON UN CODICE"),
     ("NOM", TEXTE, "NAME:", "NOM :", "NICK:", "NOME:", "NOME:"),
-    ("SERVEUR", TEXTE, "SERVER:", "SERVEUR :", "SERVIDOR:", "SERVIDOR:", "SERVER:"),
+    ("SERVEUR", TEXTE, "SERV:", "SERV :", "SERV:", "SERV:", "SERV:"),
     ("RETOUR", TEXTE, "BACK", "RETOUR", "VOLVER", "VOLTAR", "INDIETRO"),
     ("DONNEZ", TEXTE, "GIVE THIS CODE TO YOUR OPPONENT:", "DONNEZ CE CODE A L'AUTRE JOUEUR :",
      "   DA ESTE CODIGO A TU RIVAL:", "  DE ESTE CODIGO AO ADVERSARIO:", " DAI QUESTO CODICE ALL'AVVERSARIO:"),
     ("CONTRE", TEXTE, "    VS", "CONTRE", "CONTRA", "CONTRA", "CONTRO"),
+    # Records. L'en-tête a ses colonnes en 1, 5, 17, 27 et 33.
+    ("REC_TITRE", TEXTE, "RECORDS", "RECORDS", "RECORDS", "RECORDES", "RECORD"),
+    ("REC_ENTETE", TEXTE, *("".join(c.ljust(n) for c, n in zip(e.split(), (4, 12, 10, 6, 5))) for e in (
+        "NO AGAINST RESULT SHOTS TIME", "NO CONTRE RESULTAT TIRS TEMPS", "NO CONTRA RESULTADO TIROS TIEMPO",
+        "NO CONTRA RESULTADO TIROS TEMPO", "NO CONTRO RISULTATO TIRI TEMPO"))),
+    ("REC_ORDI", TEXTE, "COMPUTER", "ORDINATEUR", "ORDENADOR", "COMPUTADOR", "COMPUTER"),
+    ("REC_GAGNE", TEXTE, "WON", "GAGNE", "GANADA", "GANHA", "VINTA"),
+    ("REC_PERDU", TEXTE, "LOST", "PERDU", "PERDIDA", "PERDIDA", "PERSA"),
+    ("REC_PARTIES", TEXTE, " GAMES   ", " PARTIES   ", " PARTIDAS   ", " PARTIDAS   ", " PARTITE   "),     # après un nombre
+    ("REC_GAGNEES", TEXTE, " WON   ", " GAGNEES   ", " GANADAS   ", " GANHAS   ", " VINTE   "),
+    ("REC_PERDUES", TEXTE, " LOST", " PERDUES", " PERDIDAS", " PERDIDAS", " PERSE"),
+    ("REC_SAUVE", TEXTE, "S  SAVE", "S  SAUVER", "S  GUARDAR", "S  SALVAR", "S  SALVA"),
+    ("REC_CHARGE", TEXTE, "L  LOAD", "C  CHARGER", "C  CARGAR", "C  CARREGAR", "C  CARICA"),
+    ("REC_PAGE", TEXTE, "PAGE ", "PAGE ", "PAGINA ", "PAGINA ", "PAGINA "),
+    ("REC_VIDE", TEXTE, "NO GAME YET", "AUCUNE PARTIE", "NINGUNA PARTIDA", "NENHUMA PARTIDA", "NESSUNA PARTITA"),
+    ("REC_BAS", MESSAGE, "UP, DOWN: PAGE   STOP=BACK", "HAUT, BAS : PAGE   STOP=RETOUR", "ARRIBA, ABAJO: PAGINA   STOP=VOLVER",
+     "CIMA, BAIXO: PAGINA   STOP=VOLTAR", "SU, GIU: PAGINA   STOP=INDIETRO"),
+    ("SAUVER_TITRE", TEXTE, "SAVE THE RECORDS", "SAUVER LES RECORDS", "GUARDAR LOS RECORDS", "SALVAR OS RECORDES", "SALVA I RECORD"),
+    ("CHARGER_TITRE", TEXTE, "LOAD THE RECORDS", "CHARGER LES RECORDS", "CARGAR LOS RECORDS", "CARREGAR OS RECORDES",
+     "CARICA I RECORD"),
+    ("LECTEUR", TEXTE, "DISK, DRIVE ", "DISQUETTE, LECTEUR ", "DISCO, UNIDAD ", "DISQUETE, UNIDADE ", "DISCO, DRIVE "),   # 8 ou 9 suit
+    ("INSERE_1", TEXTE, "INSERT YOUR SAVE DISK", "INSEREZ VOTRE DISQUETTE DE SAUVEGARDE", "INSERTA TU DISCO DE GUARDADO",
+     "INSIRA A SUA DISQUETE DE GRAVAÇAO", "INSERISCI IL TUO DISCO DI SALVATAGGIO"),
+    ("INSERE_2", TEXTE, "ALREADY FORMATTED, NOT THE GAME DISK", "DEJA FORMATEE, PAS CELLE DU JEU", "YA FORMATEADO, NO EL DEL JUEGO",
+     "JA FORMATADA, NAO A DO JOGO", "GIA FORMATTATO, NON QUELLO DEL GIOCO"),
+    ("FICHIER", TEXTE, "FILE: BN-RECORDS", "FICHIER : BN-RECORDS", "ARCHIVO: BN-RECORDS", "ARQUIVO: BN-RECORDS", "FILE: BN-RECORDS"),
+    ("PATIENTE", TEXTE, "PLEASE WAIT...", "PATIENTEZ...", "ESPERA...", "AGUARDE...", "ATTENDI..."),
+    ("CONFIRME", MESSAGE, "RETURN=OK   STOP=CANCEL", "RETURN=OK   STOP=ANNULER", "RETURN=OK   STOP=ANULAR", "RETURN=OK   STOP=ANULAR",
+     "RETURN=OK   STOP=ANNULLA"),
+    ("EXISTE", MESSAGE, "FILE ALREADY THERE   RETURN=REPLACE", "FICHIER DEJA LA   RETURN=REMPLACER", "YA EXISTE   RETURN=REEMPLAZAR",
+     "JA EXISTE   RETURN=SUBSTITUIR", "ESISTE GIA   RETURN=SOSTITUISCI"),
+    ("SAUVES", MESSAGE, "RECORDS SAVED", "RECORDS SAUVES", "RECORDS GUARDADOS", "RECORDES SALVOS", "RECORD SALVATI"),
+    ("CHARGES", MESSAGE, "RECORDS LOADED", "RECORDS CHARGES", "RECORDS CARGADOS", "RECORDES CARREGADOS", "RECORD CARICATI"),
+    ("DISQUE_ERREUR", MESSAGE, "DISK ERROR", "ERREUR DE DISQUETTE", "ERROR DE DISCO", "ERRO DE DISQUETE", "ERRORE DEL DISCO"),
+    ("ABSENT", MESSAGE, "NO RECORDS FILE ON THIS DISK", "PAS DE RECORDS SUR CETTE DISQUETTE", "NO HAY RECORDS EN ESTE DISCO",
+     "SEM RECORDES NESTA DISQUETE", "NESSUN RECORD SU QUESTO DISCO"),
+    ("ABIME", MESSAGE, "THIS FILE IS DAMAGED", "CE FICHIER EST ABIME", "ESTE ARCHIVO ESTA DAÑADO", "ESTE ARQUIVO ESTA DANIFICADO",
+     "QUESTO FILE E DANNEGGIATO"),
 ]
 # La légende recouvre les textes français de l'écran de base.
 TEXTES = [(cle, genre, *(t.ljust(len(ts[LANGUES.index("FR")])) for t in ts)) if cle.startswith("LEGENDE_")
           else (cle, genre, *ts) for cle, genre, *ts in TEXTES]
 # Textes propres au PC. Ailleurs, la touche STOP devient ECHAP ou ESC.
 TEXTES_PC = {
+    "AIDE_F": ["F1 - F6: TITLE MENU", "F1 - F6 : MENU DU TITRE", "F1 - F6: MENU DE INICIO", "F1 - F6: MENU INICIAL",
+               "F1 - F6: MENU INIZIALE"],
     "AIDE_STOP": ["ESC", "ECHAP", "ESC", "ESC", "ESC"],
     "AIDE_JOYSTICK": ["GAMEPAD", "MANETTE", "GAMEPAD", "GAMEPAD", "GAMEPAD"],
     "AIDE_FEU": ["BUTTON", "BOUTON", "BOTON", "BOTAO", "TASTO"],
     "AIDE_FEU_DIR": ["BUTTON+DIRECTION", "BOUTON+DIRECTION", "BOTON+DIRECCION", "BOTAO+DIRECAO",
                      "TASTO+DIREZIONE"],
+    "DISQUE_ERREUR": ["FILE ERROR", "ERREUR DE FICHIER", "ERROR DE ARCHIVO", "ERRO DE ARQUIVO", "ERRORE DEL FILE"],
 }
 ECHAP = ["ESC", "ECHAP", "ESC", "ESC", "ESC"]
 # Longueur permise pour les textes suivis d'autre chose.
-MAXIMUMS = {"TITRE": 24, "NOM_DEFAUT": 8, "REJOINDRE": 23, "NOM": 5, "CONTRE": 6, "GAGNE": 21, "PERDU": 21,
-            **{f"LEGENDE_{c}": 15 for c in CLES + ["STOP"]}, "LEGENDE_EAU": 13, "LEGENDE_TOUCHE": 13, "DONNEZ": 36,
+MAXIMUMS = {"TITRE": 24, "NOM_DEFAUT": 8, "REJOINDRE": 23, "NOM": 6, "SERVEUR": 6, "CONTRE": 6, "GAGNE": 21, "PERDU": 21,
+            **{f"LEGENDE_{c}": 15 for c in CLES + ["STOP"]}, "LEGENDE_EAU": 13, "LEGENDE_TOUCHE": 13, "DONNEZ": 36, "F2": 34, "REC_ENTETE": 38,
+            "REC_ORDI": 11, "REC_GAGNE": 9, "REC_PERDU": 9, "REC_SAUVE": 12, "REC_CHARGE": 13, "REC_PAGE": 8, "LECTEUR": 28,
+            "INSERE_1": 37, "INSERE_2": 37, "FICHIER": 37,
             "F1": 34, "F3": 34, "F5": 34, "F7": 34, "RESEAU_TITRE": 32,
             **{f"AIDE_{c}": 17 for c in ("CURSEURS", "CASE", "SHIFT", "RETURN", "ESPACE", "R", "STOP", "DIRECTION", "FEU", "FEU_DIR")},
             **{f"AIDE_{c}": 20 for c in ("DEPLACE", "CHOISIT", "LIGNES", "TIRE", "TOURNE", "HASARD", "QUITTE")},
@@ -261,15 +306,43 @@ def coupe(texte):
     return t[:n].rstrip(), t[n:].lstrip()
 
 
+# Le menu du titre a F1, F2, F3, F5 et F7 sur C64. Il a F1 à F6 sur PC, comme sur Amiga.
+TOUCHES_PC = {"F2": "F6", "F3": "F2", "F5": "F3", "F7": "F4"}
+REGLAGES_PC = [
+    ("F5", TEXTE, "F5  SETTINGS", "F5  REGLAGES", "F5  AJUSTES", "F5  AJUSTES", "F5  OPZIONI"),
+    ("REGLAGES", MESSAGE, "SETTINGS", "REGLAGES", "AJUSTES", "AJUSTES", "OPZIONI"),
+    ("THEME", TEXTE, "THEME: ", "THEME : ", "TEMA: ", "TEMA: ", "TEMA: "),     # le nom du thème suit
+    # OUI ou NON suit.
+    ("MUSIQUE", TEXTE, "MUSIC: ", "MUSIQUE : ", "MUSICA: ", "MUSICA: ", "MUSICA: "),
+    ("EFFETS", TEXTE, "SOUND EFFECTS: ", "EFFETS SONORES : ", "EFECTOS DE SONIDO: ", "EFEITOS SONOROS: ", "EFFETTI SONORI: "),
+    ("MER", TEXTE, "SEA ANIMATION: ", "ANIMATION DE LA MER : ", "ANIMACION DEL MAR: ", "ANIMAÇAO DO MAR: ", "ANIMAZIONE DEL MARE: "),
+    ("TIRS", TEXTE, "SHOT ANIMATION: ", "ANIMATION DES TIRS : ", "ANIMACION DE DISPAROS: ", "ANIMAÇAO DOS TIROS: ",
+     "ANIMAZIONE DEI TIRI: "),
+    ("OUI", TEXTE, "ON", "OUI", "SI", "SIM", "SI"),
+    ("NON", TEXTE, "OFF", "NON", "NO", "NAO", "NO"),
+    ("LEGENDE_REGLAGES", TEXTE, "F5=SETTINGS", "F5=REGLAGES", "F5=AJUSTES", "F5=AJUSTES", "F5=OPZIONI"),
+]
+
+
 def textes_pc():
     """La table du PC : (clé, genre, textes). Un texte plus court garde sa longueur, avec des espaces."""
-    return [(cle, genre, *(t.replace("STOP=", ECHAP[n] + "=").ljust(len(t)) for n, t in enumerate(TEXTES_PC.get(cle, textes))))
-            for cle, genre, *textes in TEXTES]
+    table = []
+    for cle, genre, *textes in TEXTES:
+        textes = [t.replace("STOP=", ECHAP[n] + "=").ljust(len(t)) for n, t in enumerate(TEXTES_PC.get(cle, textes))]
+        if cle in TOUCHES_PC:
+            textes = [t.replace(cle, TOUCHES_PC[cle], 1) for t in textes]
+        if cle == "F2":
+            records = ("F6", genre, *textes)
+            continue
+        table.append((TOUCHES_PC.get(cle, cle), genre, *textes))
+        if cle == "F7":
+            table += [REGLAGES_PC[0], records]              # les six textes du menu du titre se suivent
+    return table + REGLAGES_PC[1:]
 
 
 def controle(table):
     cles = [t[0] for t in table]
-    assert len(set(cles)) == len(cles) <= 128
+    assert len(set(cles)) == len(cles)
     for cle, genre, *textes in table:
         assert len(textes) == len(LANGUES), cle
         for t in textes:
@@ -297,6 +370,7 @@ def ligne_asm(texte):
 
 def main():
     controle(TEXTES)
+    assert len(TEXTES) <= 128                               # voir texte_adresse dans langue.asm
     controle(textes_pc())
     s = ["; Fichier produit par outils/langues.py. Ne pas le modifier à la main.", "",
          f"NB_LANGUES  = {len(LANGUES)}", f"LANGUE_DEPART = {DEPART}", "", "; Numéro de chaque texte"]

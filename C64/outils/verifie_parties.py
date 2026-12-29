@@ -104,9 +104,10 @@ def main():
         _, e, c, _ = jeux[nom]
         note(f"{nom} : textes", (ligne(e, 15).strip(), ligne(e, 24).strip()) ==
              ("F1  AIDE", "HAUT/W, BAS/S : CHOISIR  RET, FEU : OK")
-             and ligne(e, 16) == "" and ligne(e, 17) == "    > F3  VOUS CONTRE L'ORDINATEUR"
-             and ligne(e, 19).strip() == "F5  DEUX JOUEURS EN RESEAU"
-             and bytes(e[21 * 40 + 6:21 * 40 + 27]) == code_ecran("F7  LANGUE : FRANÇAIS"))
+             and ligne(e, 16) == "" and ligne(e, 17).strip() == "F2  RECORDS"
+             and ligne(e, 19) == "    > F3  VOUS CONTRE L'ORDINATEUR"
+             and ligne(e, 21).strip() == "F5  DEUX JOUEURS EN RESEAU"
+             and bytes(e[23 * 40 + 6:23 * 40 + 27]) == code_ecran("F7  LANGUE : FRANÇAIS"))
         note(f"{nom} : viseur caché", viseur(jeux[nom][3]) is None)
         note(f"{nom} : lettres du titre", all(v == 32 for n in (0, 1, 5, 9, 10, 11) for v in e[n * 40:n * 40 + 40])
              and all(ligne(e, n).strip() and couleurs_texte(e, c, n) == {7} for n in (2, 3, 4, 6, 7, 8)))
@@ -115,28 +116,28 @@ def main():
              and couleurs_texte(e, c, 12) == {15})
 
     e = jeux["titre_bas"][1]
-    note("titre_bas : seconde entrée", (ligne(e, 17).strip(), ligne(e, 19).strip()) ==
+    note("titre_bas : seconde entrée", (ligne(e, 19).strip(), ligne(e, 21).strip()) ==
          ("F3  VOUS CONTRE L'ORDINATEUR", "> F5  DEUX JOUEURS EN RESEAU"))
-    note("titre_fin : dernière entrée", ligne(jeux["titre_fin"][1], 21).startswith("    > F7  LANGUE :"))
-    note("titre_zs : W et S", ligne(jeux["titre_zs"][1], 19).startswith("    > F5"), ligne(jeux["titre_zs"][1], 19))
+    note("titre_fin : dernière entrée", ligne(jeux["titre_fin"][1], 23).startswith("    > F7  LANGUE :"))
+    note("titre_zs : W et S", ligne(jeux["titre_zs"][1], 19).startswith("    > F3"), ligne(jeux["titre_zs"][1], 19))
     e = jeux["f1"][1]
     note("f1 : page d'aide", (ligne(e, 1).strip(), ligne(e, 24)) == ("CLAVIER", "RETURN : RETOUR AU TITRE"))
-    note("f1_retour : titre", ligne(jeux["f1_retour"][1], 17).startswith("    > F3"))
+    note("f1_retour : titre", ligne(jeux["f1_retour"][1], 19).startswith("    > F3"))
     for nom in ("f1_f5", "f5"):
         note(f"{nom} : menu réseau", ligne(jeux[nom][1], 2).strip() == "DEUX JOUEURS EN RESEAU"
              and ligne(jeux[nom][1], 6).startswith("   > JOUER"))
-    note("f7 : anglais", ligne(jeux["f7"][1], 17).strip() == "> F3  YOU VS THE COMPUTER", ligne(jeux["f7"][1], 17))
+    note("f7 : anglais", ligne(jeux["f7"][1], 19).strip() == "> F3  YOU VS THE COMPUTER", ligne(jeux["f7"][1], 19))
     e = jeux["menu_reseau"][1]
     note("menu_reseau : textes", ligne(e, 6) == "   > JOUER AVEC UN JOUEUR AU HASARD"
-         and ligne(e, 12) == "     NOM : JOUEUR" and ligne(e, 15) == "       192.168.1.20:6464", ligne(e, 15))
-    for nom, titre, joueur in (("langue_menu", "DOS JUGADORES EN RED", "NICK: JUGADOR"),
-                               ("langue_it", "DUE GIOCATORI IN RETE", "NOME: MARINAIO"),
-                               ("langue_nom", "DOIS JOGADORES EM REDE", "NOME: NICO")):
+         and ligne(e, 12) == "     NOM :  JOUEUR" and ligne(e, 14) == "     SERV : 192.168.1.20:6464", ligne(e, 14))
+    for nom, titre, joueur in (("langue_menu", "DOS JUGADORES EN RED", "NICK:  JUGADOR"),
+                               ("langue_it", "DUE GIOCATORI IN RETE", "NOME:  MARINAIO"),
+                               ("langue_nom", "DOIS JOGADORES EM REDE", "NOME:  NICO")):
         e = jeux[nom][1]
         note(f"{nom} : menu réseau traduit", (ligne(e, 2).strip(), ligne(e, 12).strip()) == (titre, joueur),
              f"{ligne(e, 2).strip()}, {ligne(e, 12).strip()}")
     e = jeux["menu_saisie"][1]
-    note("menu_saisie : nom sans point", ligne(e, 12) == "   > NOM : NICO9" and e[12 * 40 + 16] == 160, ligne(e, 12))
+    note("menu_saisie : nom sans point", ligne(e, 12) == "   > NOM :  NICO9" and e[12 * 40 + 17] == 160, ligne(e, 12))
 
     def placement(nom):
         v, e, c, t = jeux[nom]

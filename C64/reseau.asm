@@ -6,7 +6,8 @@
 ; =============================================
 
 NOM_MAX     = 8
-ADRESSE_MAX = 31
+ADRESSE_MAX = 47            ; deux lignes de CHAMP_LIGNE, avec le curseur
+CHAMP_LIGNE = 24
 CODE_MAX    = 4
 
 RAISON_AUCUNE = 0
@@ -142,16 +143,16 @@ champ_nom:
     ldx #>RES_NOM
     ldy #NOM_MAX
     jsr champ_choisit
-    lda #<(SCREEN+12*40+11)
-    ldx #>(SCREEN+12*40+11)
+    lda #<(SCREEN+12*40+12)
+    ldx #>(SCREEN+12*40+12)
     rts
 champ_adresse:
     lda #<RES_ADRESSE
     ldx #>RES_ADRESSE
     ldy #ADRESSE_MAX
     jsr champ_choisit
-    lda #<(SCREEN+15*40+7)
-    ldx #>(SCREEN+15*40+7)
+    lda #<(SCREEN+14*40+12)
+    ldx #>(SCREEN+14*40+12)
     rts
 
 ; ---------------------------------------------
@@ -173,12 +174,13 @@ champ_ecrit:
     lda #C_BLANC
     sta texte_coul
     ldy #0
+    sty champ_pos
 champ_ecrit_car:
     lda (GRILLE),y
     beq champ_ecrit_fin
     sty champ_long
     and #$3f
-    jsr ecrit_car
+    jsr champ_car
     ldy champ_long
     iny
     bne champ_ecrit_car
@@ -187,9 +189,25 @@ champ_ecrit_fin:
     lda champ_curseur
     beq champ_efface
     lda #CAR_BLOC
-    jsr ecrit_car
+    jsr champ_car
 champ_efface:
     lda #32
+
+; Écrit le code écran A. Après CHAMP_LIGNE caractères, passe à la ligne du dessous.
+champ_car:
+    pha
+    lda champ_pos
+    cmp #CHAMP_LIGNE
+    bne champ_meme_ligne
+    lda DST
+    clc
+    adc #40-CHAMP_LIGNE
+    sta DST
+    bcc champ_meme_ligne
+    inc DST+1
+champ_meme_ligne:
+    inc champ_pos
+    pla
     jmp ecrit_car
 
 ; Fait saisir le champ à l'adresse écran A, X. RETURN ou feu bref valide.
@@ -307,6 +325,12 @@ dit_nom:
     jsr res_dit
     lda #$48
     jsr res_attends
+    lda RES_MSG+2           ; "H1S" : le serveur comprend S
+    cmp #$53
+    bne accueil_fait
+    inc res_confirme
+    jsr confirme_tir        ; annonce les suivants
+accueil_fait:
 
     ldx #CODE_MAX
 dit_code:
@@ -401,6 +425,7 @@ dit_bateau:
     lda #CAMP_ORDI          ; flotte adverse inconnue
     jsr ouvre_camp
     jsr prepare_partie
+    jsr records_commence
     lda RES_MSG+1
     cmp #$31
     bne res_tour_adverse
@@ -438,6 +463,7 @@ res_perdant:
     lda #0
     sta res_info
     txa
+    jsr records_ajoute
     jsr ecran_fin
     lda #0
     sta res_fini
@@ -548,6 +574,19 @@ choisit_serveur:
     lda RES_MSG+2
     and #$0f
     sta pos_y
+    rts
+
+; Le dernier tir reçu est montré : l'adversaire peut tirer de nouveau.
+confirme_tir:
+    lda res_etat
+    beq confirme_fin
+    lda res_confirme
+    beq confirme_fin
+    lda #0
+    sta RES_DIT+1
+    lda #$53                ; S
+    jmp res_dit
+confirme_fin:
     rts
 
 ; ---------------------------------------------

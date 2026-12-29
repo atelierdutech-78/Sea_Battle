@@ -3,14 +3,20 @@
 //! Le jeu est écrit comme sur le C64 : une suite d'étapes qui attendent la trame
 //! suivante. Une étape s'arrête par l'erreur `Fin`, par exemple avec la touche STOP.
 
+use std::path::{Path, PathBuf};
+use std::time::Instant;
+
 use crate::ecran::*;
 use crate::langues::{t, NB_LANGUES};
 use crate::ordinateur::Ordinateur;
+use crate::paula::Partition;
+use crate::records::{Partie, Records};
+use crate::reglages::{Options, Reglages};
 use crate::regles::{Alea, Bateau, Camp, Etat, Tir, NB_BATEAUX, TAILLES};
 use crate::reseau::{Lien, Message};
-use crate::saisie::{action, Action, Joystick, EFFACE, RETURN, STOP};
-use crate::sid::Sid;
-use crate::son::{Effet, Lecteur};
+use crate::saisie::{action, Action, Joystick, BAS, EFFACE, FONCTIONS, HAUT, RETURN, STOP};
+use crate::son::{Effet, Lecteur, Puces};
+use crate::theme::Theme;
 
 /// Ce que le jeu demande au PC. Les tests en donnent une version sans fenêtre.
 pub trait Machine {
@@ -19,7 +25,11 @@ pub trait Machine {
     fn touche(&mut self) -> Option<u8>;
     fn vide_touches(&mut self);
     fn joystick(&mut self) -> u8;
-    fn sid(&mut self, change: &mut dyn FnMut(&mut Sid));
+    fn puces(&mut self, change: &mut dyn FnMut(&mut Puces));
+    /// Demande au joueur où écrire ou lire les records. `depart` : dernier fichier choisi.
+    fn choisit_fichier(&mut self, _ecrit: bool, _titre: &str, _depart: Option<&Path>) -> Option<PathBuf> {
+        None
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -54,18 +64,22 @@ const DELAI_VISE: usize = 40;
 const DELAI_RESULTAT: usize = 75;
 
 const NOM_MAX: usize = 8;
-const ADRESSE_MAX: usize = 31;
+const ADRESSE_MAX: usize = 47; // deux lignes de 24, avec le curseur
 const CODE_MAX: usize = 4;
 const ADRESSE_DEFAUT: &str = "192.168.1.20:6464";
 
-const MENU_TITRE: &[(usize, usize)] = &[(15, 4), (17, 4), (19, 4), (21, 4)];
+const MENU_TITRE: &[(usize, usize)] = &[(13, 4), (15, 4), (17, 4), (19, 4), (21, 4), (23, 4)];
 const MENU_RESEAU: &[(usize, usize)] = &[(6, 3), (8, 3), (10, 3), (12, 3), (14, 3), (17, 3)];
 const MENU_LANGUE: &[(usize, usize); NB_LANGUES] = &[(12, 14), (14, 14), (16, 14), (18, 14), (20, 14)];
 
-// Choix du titre, de F1 à F5. F7 change la langue.
+// Choix du titre, de F1 à F6. F4 change la langue.
 const AIDE: usize = 0;
 const ORDINATEUR: usize = 1;
 const RESEAU: usize = 2;
+const REGLAGES: usize = 4;
+const RECORDS: usize = 5;
+
+const PARTIES_PAR_PAGE: usize = 12;
 
 /// Page d'aide : ligne, colonne, couleur, texte.
 #[rustfmt::skip]
@@ -116,7 +130,15 @@ pub struct Jeu<M: Machine> {
     pub ecran: Ecran,
     #[doc(hidden)]
     pub essai: Essai,
+    /// Fichier des réglages. Les tests n'en ont pas.
+    fichier: Option<PathBuf>,
+    #[doc(hidden)]
+    pub records: Records,
+    fichier_records: Option<PathBuf>, // dernier fichier choisi
+    langue_connue: bool, // lue dans le fichier : le jeu commence au titre
     son: Lecteur,
+    partition: Partition,
+    au_titre: bool, // la musique joue au titre et dans ses menus
     joystick: Joystick,
     alea: Alea,
     joueur: Camp,
@@ -143,7 +165,13 @@ impl<M: Machine> Jeu<M> {
             nom_saisi: false,
             ecran,
             essai: Essai::default(),
+            fichier: None,
+            records: Records::default(),
+            fichier_records: None,
+            langue_connue: false,
             son: Lecteur::default(),
+            partition: Partition::default(),
+            au_titre: true,
             joystick: Joystick::default(),
             alea: Alea::du_systeme(),
             joueur: Camp::default(),
@@ -168,9 +196,33 @@ impl<M: Machine> Jeu<M> {
         }
     }
 
+    /// Reprend les réglages de ce fichier, puis y écrit chaque changement.
+    pub fn garde_reglages(&mut self, fichier: PathBuf) {
+        let lus = Reglages::lit(&fichier);
+        if let Some(langue) = lus.langue {
+            self.ecran.langue = langue;
+            self.nom = self.ecran.dit(t::NOM_DEFAUT).into();
+            self.langue_connue = true;
+        }
+        self.ecran.theme = lus.theme.unwrap_or_default();
+        self.ecran.options = lus.options;
+        self.fichier_records = lus.records;
+        self.fichier = Some(fichier);
+    }
+
+    fn ecrit_reglages(&self) {
+        let Some(fichier) = &self.fichier else { return };
+        let e = &self.ecran;
+        let records = self.fichier_records.clone();
+        let reglages = Reglages { langue: Some(e.langue), theme: Some(e.theme), options: e.options, records };
+        if let Err(e) = reglages.ecrit(fichier) {
+            eprintln!("Réglages non gardés : {e}"); // le jeu continue
+        }
+    }
+
     /// Joue jusqu'à la fermeture de la fenêtre.
     pub fn lance(&mut self) {
-        let mut fin = self.choisit_langue();
+        let mut fin = if self.langue_connue { Ok(()) } else { self.choisit_langue() };
         while !matches!(fin, Err(Fin::Fenetre)) {
             self.ecran.viseur = None;
             fin = self.depuis_titre();
@@ -178,18 +230,22 @@ impl<M: Machine> Jeu<M> {
     }
 
     fn depuis_titre(&mut self) -> Suite {
+        self.au_titre = true;
         let mut choix = self.ecran_titre()?;
         while choix == AIDE {
             choix = match self.ecran_aide()? {
-                Some(c) => c, // F3, F5 ou F7 depuis l'aide
+                Some(c) => c, // F2 à F6 depuis l'aide
                 None => self.ecran_titre()?,
             };
         }
+        self.au_titre = !matches!(choix, ORDINATEUR | RESEAU);
         match choix {
             ORDINATEUR => loop {
                 self.partie_ordinateur()?;
             },
             RESEAU => self.reseau(),
+            REGLAGES => self.ecran_reglages(),
+            RECORDS => self.ecran_records(),
             _ => self.choisit_langue(),
         }
     }
@@ -214,8 +270,25 @@ impl<M: Machine> Jeu<M> {
         if let Some(lien) = &mut self.lien {
             lien.trame();
         }
-        let son = &mut self.son;
-        self.machine.sid(&mut |sid| son.trame(sid));
+        self.ecran.trames += 1;
+        let Options { musique, effets, .. } = self.ecran.options;
+        let amiga = self.ecran.theme == Theme::Amiga;
+        let musique = musique && amiga && self.au_titre;
+        let (son, partition) = (&mut self.son, &mut self.partition);
+        self.machine.puces(&mut |puces| {
+            // Un thème se tait quand l'autre joue.
+            if amiga || !effets {
+                son.coupe(&mut puces.sid);
+            }
+            if partition.en_musique() != musique || !amiga && partition.joue() {
+                partition.coupe(&mut puces.paula);
+                if musique {
+                    partition.lance_musique();
+                }
+            }
+            son.trame(&mut puces.sid);
+            partition.trame(&mut puces.paula);
+        });
         if self.machine.trame(&self.ecran) {
             Ok(())
         } else {
@@ -228,8 +301,15 @@ impl<M: Machine> Jeu<M> {
     }
 
     fn joue_son(&mut self, effet: Effet) {
-        let son = &mut self.son;
-        self.machine.sid(&mut |sid| son.joue(effet, sid));
+        if !self.ecran.options.effets {
+            return;
+        }
+        if self.ecran.theme == Theme::Amiga {
+            self.partition.lance_effet(effet);
+        } else {
+            let son = &mut self.son;
+            self.machine.puces(&mut |puces| son.joue(effet, &mut puces.sid));
+        }
     }
 
     fn attend_action(&mut self) -> Suite<Action> {
@@ -246,6 +326,7 @@ impl<M: Machine> Jeu<M> {
             match vue {
                 None => {}
                 Some(Action::Quitte) => return Err(self.fin_stop()),
+                Some(Action::Fonction(REGLAGES)) if self.ecran.page == Page::Plateau => self.reglages_en_partie()?,
                 Some(a) => return Ok(a),
             }
         }
@@ -266,6 +347,7 @@ impl<M: Machine> Jeu<M> {
         let e = &mut self.ecran;
         e.vide();
         e.titre = false;
+        e.page = Page::Langue;
         e.bateaux_titre(2);
         e.ecrit(4, 4, JAUNE, t::LANGUE_TITRE);
         for (n, &(ligne, colonne)) in MENU_LANGUE.iter().enumerate() {
@@ -273,13 +355,14 @@ impl<M: Machine> Jeu<M> {
         }
         self.message(t::LANGUE_BAS);
         self.ecran.langue = self.menu(MENU_LANGUE, self.ecran.langue)?;
+        self.ecrit_reglages();
         if !self.nom_saisi {
             self.nom = self.ecran.dit(t::NOM_DEFAUT).into();
         }
         Ok(())
     }
 
-    /// Rend None pour revenir au titre, ou le choix d'une touche F3, F5 ou F7.
+    /// Rend None pour revenir au titre, ou le choix d'une touche F2 à F6.
     fn ecran_aide(&mut self) -> Suite<Option<usize>> {
         self.ecran.vide();
         for &(ligne, colonne, couleur, texte) in PAGE_AIDE {
@@ -296,18 +379,80 @@ impl<M: Machine> Jeu<M> {
         }
     }
 
-    /// Rend le choix : AIDE, ORDINATEUR, RESEAU, ou la langue.
+    /// Rend le choix : AIDE, ORDINATEUR, RESEAU, REGLAGES, RECORDS, ou la langue.
     fn ecran_titre(&mut self) -> Suite<usize> {
         let e = &mut self.ecran;
         e.vide();
         e.titre = false; // le titre est déjà en grand au centre
         e.grand_titre();
-        e.bateaux_titre(4);
+        e.bateaux_titre(3);
         for (n, &(ligne, colonne)) in MENU_TITRE.iter().enumerate() {
             e.ecrit(ligne, colonne + 2, BLANC, t::F1 + n);
         }
         self.message(t::TITRE_BAS);
         self.menu(MENU_TITRE, ORDINATEUR)
+    }
+
+    /// RETURN change le réglage choisi, et le montre tout de suite. Le thème C64 a seulement les effets sonores.
+    fn ecran_reglages(&mut self) -> Suite {
+        let mut choix = 0;
+        loop {
+            let options = self.ecran.options;
+            let oui_non = |active| self.ecran.dit(if active { t::OUI } else { t::NON });
+            let effets = (t::EFFETS, oui_non(options.effets));
+            let theme = (t::THEME, self.ecran.theme.nom());
+            let (premiere, lignes) = match self.ecran.theme {
+                Theme::C64 => (16, vec![theme, effets, (t::RETOUR, "")]),
+                Theme::Amiga => (
+                    13,
+                    vec![
+                        theme,
+                        (t::MUSIQUE, oui_non(options.musique)),
+                        effets,
+                        (t::MER, oui_non(options.mer)),
+                        (t::TIRS, oui_non(options.tirs)),
+                        (t::RETOUR, ""),
+                    ],
+                ),
+            };
+            let e = &mut self.ecran;
+            e.vide();
+            e.titre = false;
+            e.grand_titre();
+            e.bateaux_titre(4);
+            let places: Vec<_> = (0..lignes.len()).map(|n| (premiere + 2 * n, 4)).collect();
+            for (&(numero, valeur), &(ligne, _)) in lignes.iter().zip(&places) {
+                let colonne = e.ecrit(ligne, 6, BLANC, numero);
+                e.texte(ligne, colonne, BLANC, valeur);
+            }
+            self.message(t::REGLAGES);
+            choix = self.menu(&places, choix)?;
+            let e = &mut self.ecran;
+            match lignes[choix].0 {
+                t::THEME => e.theme = e.theme.suivant(),
+                t::MUSIQUE => e.options.musique ^= true,
+                t::EFFETS => e.options.effets ^= true,
+                t::MER => e.options.mer ^= true,
+                t::TIRS => e.options.tirs ^= true,
+                _ => return Ok(()),
+            }
+            self.ecrit_reglages();
+        }
+    }
+
+    /// F5 pendant la bataille : montre les réglages, puis reprend. STOP revient aussi à la bataille.
+    fn reglages_en_partie(&mut self) -> Suite {
+        let (bataille, informe) = (self.ecran.clone(), self.informe);
+        let fin = self.ecran_reglages();
+        let Ecran { theme, options, trames, .. } = self.ecran;
+        self.ecran = Ecran { theme, options, trames, ..bataille };
+        if self.informe != informe {
+            self.message(if self.informe == 1 { t::ENCORE } else { t::PARTI }); // arrivé pendant les réglages
+        }
+        match fin {
+            Err(Fin::Titre | Fin::MenuReseau(Raison::Aucune)) => Ok(()),
+            fin => fin,
+        }
     }
 
     fn menu(&mut self, places: &[(usize, usize)], mut choix: usize) -> Suite<usize> {
@@ -318,7 +463,7 @@ impl<M: Machine> Jeu<M> {
             }
             match self.attend_action()? {
                 Action::Valide => return Ok(choix),
-                // F1, F3, F5, F7 choisissent directement, au titre seulement.
+                // F1 à F6 choisissent directement, au titre seulement.
                 Action::Fonction(n) if places == MENU_TITRE => return Ok(n),
                 Action::Haut => choix = choix.saturating_sub(1),
                 Action::Bas => choix = (choix + 1).min(places.len() - 1),
@@ -339,8 +484,8 @@ impl<M: Machine> Jeu<M> {
             e.ecrit(12, 5, CYAN, t::NOM);
             e.ecrit(14, 5, CYAN, t::SERVEUR);
             e.ecrit(17, 5, BLANC, t::RETOUR);
-            e.champ(12, 11, &self.nom, false);
-            e.champ(15, 7, &self.adresse, false);
+            e.champ(12, 12, &self.nom, false);
+            e.champ(14, 12, &self.adresse, false);
             self.message(match raison {
                 Raison::Aucune => t::MENU_BAS,
                 Raison::Parti => t::PARTI_MENU,
@@ -365,14 +510,14 @@ impl<M: Machine> Jeu<M> {
                     raison = Raison::Code;
                 }
                 3 => {
-                    self.nom = self.saisit(self.nom.clone(), NOM_MAX, 12, 11)?;
+                    self.nom = self.saisit(self.nom.clone(), NOM_MAX, 12, 12)?;
                     self.nom_saisi = !self.nom.is_empty();
                     if !self.nom_saisi {
                         self.nom = self.ecran.dit(t::NOM_DEFAUT).into();
                     }
                 }
                 4 => {
-                    self.adresse = self.saisit(self.adresse.clone(), ADRESSE_MAX, 15, 7)?;
+                    self.adresse = self.saisit(self.adresse.clone(), ADRESSE_MAX, 14, 12)?;
                     if self.adresse.is_empty() {
                         self.adresse = ADRESSE_DEFAUT.into();
                     }
@@ -424,7 +569,9 @@ impl<M: Machine> Jeu<M> {
             flotte.iter().for_each(|&b| assert!(self.adverse.pose(b)));
         }
         self.ordi = Ordinateur::default();
+        let debut = Instant::now();
         let perdant = self.tours(Cote::Joueur)?;
+        self.retient(None, perdant, debut);
         self.ecran_fin(perdant)
     }
 
@@ -519,11 +666,11 @@ impl<M: Machine> Jeu<M> {
         self.trame()?;
         self.ecran.efface_plateau();
         for (num, &b) in self.joueur.bateaux.iter().enumerate() {
-            self.ecran.bateau(num, b, GRIS_CLAIR);
+            self.ecran.bateau(num, b, Aspect::Flot);
         }
         if let Some(b) = apercu {
-            let couleur = if self.joueur.place_libre(b) { JAUNE } else { ROUGE_CLAIR };
-            self.ecran.bateau(self.joueur.prochain(), b, couleur);
+            let aspect = if self.joueur.place_libre(b) { Aspect::Apercu } else { Aspect::Refuse };
+            self.ecran.bateau(self.joueur.prochain(), b, aspect);
         }
         Ok(())
     }
@@ -556,6 +703,7 @@ impl<M: Machine> Jeu<M> {
             let tir = self.tire_adverse()?;
             if tir != Tir::Refuse {
                 self.montre_camp(Cote::Adverse, false)?;
+                self.ecran.eclate(self.x as usize, self.y as usize, tir != Tir::Eau);
             }
             match tir {
                 Tir::Refuse => {
@@ -605,6 +753,7 @@ impl<M: Machine> Jeu<M> {
             self.ordi.retient(case, tir, &self.joueur.bateaux);
             self.montre_camp(Cote::Joueur, true)?;
             self.ecran.viseur = Some((x as u8, y as u8)); // montre encore la case jouée
+            self.ecran.eclate(x, y, tir != Tir::Eau);
             let (son, texte) = match tir {
                 Tir::Eau => (Effet::Eau, self.selon_lien(t::O_EAU, t::R_O_EAU)),
                 Tir::Touche => (Effet::Touche, self.selon_lien(t::O_TOUCHE, t::R_O_TOUCHE)),
@@ -616,6 +765,9 @@ impl<M: Machine> Jeu<M> {
             // Les 4 premiers caractères du texte reçoivent la case, de A1 à J10.
             self.ecran.message(&format!("{nom_case:<4}{}", &self.ecran.dit(texte)[4..]));
             self.pause(DELAI_RESULTAT)?;
+            if let Some(lien) = &mut self.lien {
+                lien.confirme_tir();
+            }
             if tir == Tir::Eau || self.joueur.coule() {
                 return Ok(());
             }
@@ -631,9 +783,9 @@ impl<M: Machine> Jeu<M> {
         e.efface_plateau();
         for (num, &b) in camp.bateaux.iter().enumerate() {
             if camp.bateau_coule(num) {
-                e.bateau(num, b, JAUNE);
+                e.bateau(num, b, Aspect::Coule);
             } else if tout {
-                e.bateau(num, b, GRIS_CLAIR);
+                e.bateau(num, b, Aspect::Flot);
             }
         }
         for (case, tir) in camp.tirs.iter().enumerate() {
@@ -644,6 +796,120 @@ impl<M: Machine> Jeu<M> {
             }
         }
         Ok(())
+    }
+
+    // --- Records ---
+
+    /// Ajoute aux records une partie finie, qui a commencé à `debut`.
+    fn retient(&mut self, adversaire: Option<&str>, perdant: Cote, debut: Instant) {
+        let gagnee = perdant == Cote::Adverse;
+        self.records.ajoute(Partie::new(adversaire, gagnee, self.adverse.tirs_recus(), debut.elapsed()));
+    }
+
+    /// Les parties dans l'ordre où elles ont été jouées. S sauve, C charge, haut et bas changent de page.
+    fn ecran_records(&mut self) -> Suite {
+        let derniere = |r: &Records| r.parties.len().saturating_sub(1) / PARTIES_PAR_PAGE;
+        let mut page = derniere(&self.records); // les parties les plus récentes
+        let mut message = t::REC_BAS;
+        loop {
+            self.page_records(page, derniere(&self.records));
+            self.message(message);
+            self.machine.vide_touches();
+            let touche = loop {
+                self.trame()?;
+                if let Some(touche) = self.machine.touche() {
+                    break touche;
+                }
+                let etat = self.machine.joystick();
+                match self.joystick.lit(etat) {
+                    Some(Action::Haut) => break HAUT,
+                    Some(Action::Bas) => break BAS,
+                    Some(Action::Valide) => break RETURN,
+                    _ => {}
+                }
+            };
+            message = t::REC_BAS;
+            // Une lettre avec SHIFT vaut la même lettre.
+            match if touche >= 0xc1 { touche & 0x7f } else { touche } {
+                HAUT => page = page.saturating_sub(1),
+                BAS => page = (page + 1).min(derniere(&self.records)),
+                b'S' if self.records.parties.is_empty() => {
+                    self.joue_son(Effet::Refus);
+                    message = t::REC_VIDE;
+                }
+                b'S' => message = self.fichier_des_records(true),
+                b'C' | b'L' => {
+                    message = self.fichier_des_records(false);
+                    page = derniere(&self.records);
+                }
+                RETURN | STOP => return Ok(()),
+                touche if touche == FONCTIONS[RECORDS] => return Ok(()),
+                _ => {}
+            }
+        }
+    }
+
+    fn page_records(&mut self, page: usize, derniere: usize) {
+        let (e, records) = (&mut self.ecran, &self.records);
+        e.vide();
+        e.titre = false;
+        e.ecrit(1, 16, JAUNE, t::REC_TITRE);
+        e.ecrit(3, 1, CYAN, t::REC_ENTETE);
+        if records.parties.is_empty() {
+            e.ecrit(10, 13, BLANC, t::REC_VIDE);
+        }
+        let lignes = records.parties.iter().enumerate().skip(page * PARTIES_PAR_PAGE).take(PARTIES_PAR_PAGE);
+        for (n, partie) in lignes {
+            let ligne = 5 + n % PARTIES_PAR_PAGE;
+            e.texte(ligne, 0, BLEU_CLAIR, &format!("{:>3}", records.numero(n)));
+            e.texte(ligne, 5, BLANC, partie.adversaire.as_deref().unwrap_or(e.dit(t::REC_ORDI)));
+            let (couleur, resultat) = if partie.gagnee { (JAUNE, t::REC_GAGNE) } else { (ROUGE_CLAIR, t::REC_PERDU) };
+            e.ecrit(ligne, 17, couleur, resultat);
+            e.texte(ligne, 28, BLANC, &format!("{:>3}", partie.tirs));
+            e.texte(ligne, 33, BLANC, &format!("{:02}:{:02}", partie.minutes, partie.secondes));
+        }
+        let gagnees = records.parties.iter().filter(|p| p.gagnee).count();
+        let total = records.parties.len();
+        let mut colonne = 1;
+        for (nombre, texte) in
+            [(total, t::REC_PARTIES), (gagnees, t::REC_GAGNEES), (total - gagnees, t::REC_PERDUES)]
+        {
+            colonne = e.texte(18, colonne, CYAN, &nombre.to_string());
+            colonne = e.ecrit(18, colonne, CYAN, texte);
+        }
+        e.ecrit(20, 1, BLANC, t::REC_SAUVE);
+        e.ecrit(20, 14, BLANC, t::REC_CHARGE);
+        let colonne = e.ecrit(20, 28, BLANC, t::REC_PAGE);
+        e.texte(20, colonne, BLANC, &format!("{}/{}", page + 1, derniere + 1));
+    }
+
+    /// Sauve ou charge les records à l'endroit choisi par le joueur. Rend le message à montrer.
+    fn fichier_des_records(&mut self, ecrit: bool) -> usize {
+        // Le jeu s'arrête pendant le choix : sans ce silence, une note resterait tenue.
+        let (son, partition) = (&mut self.son, &mut self.partition);
+        self.machine.puces(&mut |puces| {
+            son.coupe(&mut puces.sid);
+            partition.coupe(&mut puces.paula);
+        });
+        let titre = self.ecran.dit(if ecrit { t::SAUVER_TITRE } else { t::CHARGER_TITRE });
+        let Some(fichier) = self.machine.choisit_fichier(ecrit, titre, self.fichier_records.as_deref()) else {
+            return t::REC_BAS;
+        };
+        let fait = if ecrit { self.records.sauve(&fichier).map(|_| true) } else { self.records.charge(&fichier) };
+        let message = match fait {
+            Ok(true) => {
+                self.fichier_records = Some(fichier);
+                self.ecrit_reglages();
+                return if ecrit { t::SAUVES } else { t::CHARGES };
+            }
+            Ok(false) => t::ABIME,
+            Err(e) => {
+                eprintln!("Records, {} : {e}", fichier.display());
+                t::DISQUE_ERREUR
+            }
+        };
+        self.joue_son(Effet::Refus);
+        message
     }
 
     // --- Fin de partie ---
@@ -717,7 +983,9 @@ impl<M: Machine> Jeu<M> {
         }
         let nom = format!("1{}", self.nom); // version du protocole, puis nom
         self.lien().dit('H', &nom);
-        self.attend_message('H')?;
+        if self.attend_message('H')?.donnees.ends_with('S') {
+            self.lien().active_confirmation();
+        }
         match self.choix_reseau {
             0 => self.lien().dit('A', ""),
             1 => self.lien().dit('C', ""),
@@ -753,7 +1021,9 @@ impl<M: Machine> Jeu<M> {
         let premier = self.attend_message('G')?.donnees == "1";
         self.adverse = Camp::inconnu();
         self.ordi = Ordinateur::default();
+        let debut = Instant::now();
         let perdant = self.tours(if premier { Cote::Joueur } else { Cote::Adverse })?;
+        self.retient(Some(adversaire), perdant, debut);
 
         let fin = self.attend_message('V')?;
         for num in 0..NB_BATEAUX {

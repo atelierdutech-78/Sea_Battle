@@ -38,7 +38,7 @@ class Client:
         TACHES.add(self.tache)
         if accueil:
             self.dit("H", "1" + self.nom)
-            assert await self.attend("H") == "1"
+            assert (await self.attend("H"))[0] == "1"
         return self
 
     def _abime(self, octets):

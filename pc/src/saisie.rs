@@ -3,7 +3,7 @@
 //! Clavier  : curseurs ou W A S D, lettre A-J (ligne), chiffre 1-9 et 0 (colonne),
 //!            SHIFT + A et SHIFT + D pour les lignes A et D,
 //!            ESPACE = tourner, RETURN = valider, R = hasard, ECHAP = quitter,
-//!            F1, F3, F5, F7 = choix du titre
+//!            F1 à F6 = choix du titre
 //! Joystick : direction = déplacer, feu bref = valider,
 //!            feu tenu + direction = orienter le bateau, ou changer de vue
 
@@ -15,8 +15,8 @@ pub const DROITE: u8 = 0x1d;
 pub const RETURN: u8 = 0x0d;
 pub const EFFACE: u8 = 0x14;
 pub const STOP: u8 = 0x03;
-/// F1, F3, F5, F7.
-pub const FONCTIONS: [u8; 4] = [0x85, 0x86, 0x87, 0x88];
+/// F1 à F6.
+pub const FONCTIONS: [u8; 6] = [0x85, 0x89, 0x86, 0x8a, 0x87, 0x8b];
 
 /// Joystick : un bit par direction, et le feu.
 pub const JOY_HAUT: u8 = 1;
@@ -42,7 +42,7 @@ pub enum Action {
     /// Feu tenu + direction. `premier` : premier geste depuis l'appui.
     Oriente { vertical: bool, premier: bool },
     Quitte,
-    /// 0 à 3 pour F1, F3, F5, F7 : choix du titre.
+    /// 0 à 5 pour F1 à F6 : choix du titre.
     Fonction(usize),
 }
 
@@ -153,7 +153,7 @@ mod tests {
         assert_eq!(action(b'A' + 0x80), Some(Action::Ligne(0)));
         assert_eq!(action(b'J'), Some(Action::Ligne(9)));
         assert_eq!(action(b'K'), None);
-        assert_eq!(action(0x86), Some(Action::Fonction(1)));
-        assert_eq!(action(0x89), None); // F2
+        assert_eq!(action(0x89), Some(Action::Fonction(1))); // F2
+        assert_eq!(action(0x88), None); // F7
     }
 }

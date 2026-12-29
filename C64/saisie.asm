@@ -4,7 +4,7 @@
 ; Clavier  : curseurs ou W A S D, lettre A-J (ligne), chiffre 1-9 et 0 (colonne),
 ;            SHIFT + A et SHIFT + D pour les lignes A et D,
 ;            ESPACE = tourner, RETURN = valider, R = hasard,
-;            STOP = quitter, F1, F3, F5, F7 = choix du titre
+;            STOP = quitter, F1, F2, F3, F5, F7 = choix du titre
 ; Joystick : direction = déplacer, feu bref = valider,
 ;            feu tenu + direction = orienter le bateau, ou changer de vue
 ; =============================================
@@ -41,7 +41,11 @@ attend_lit:
 attend_quitte:
     bit res_etat
     bmi quitte_reseau
+    ldx rec_pile
+    bne quitte_disquette
     jmp retour_titre
+quitte_disquette:
+    jmp records_retour
 quitte_reseau:
     jmp res_quitte
 
@@ -83,7 +87,7 @@ chiffre_ok:
     lda #ACT_COLONNE
     rts
 pas_chiffre:
-    ldx #4
+    ldx #5
 cherche_fonction:
     cmp touches_f-1,x
     beq touche_f
@@ -183,8 +187,8 @@ joy_trouve:
     txa
     rts
 
-touches_f:                  ; F1, F3, F5, F7
-    !byte $85, $86, $87, $88
+touches_f:                  ; F1, F2, F3, F5, F7
+    !byte $85, $89, $86, $87, $88
 NB_TOUCHES_JEU = 12
 touches:
     !byte $91, $11, $9d, $1d, $0d, $20, $52, $03

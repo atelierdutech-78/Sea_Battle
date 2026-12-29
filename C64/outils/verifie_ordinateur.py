@@ -73,9 +73,11 @@ repere:""" + sources + """
 !source "{racine}/tir.asm"
 !source "{racine}/ordinateur.asm"
 !source "{racine}/ecrans.asm"
+confirme_tir = sim_avance_fin
 tire_adverse = tire         ; réseau : hors sujet ici
 choisit_adverse = ia_choisit
 reseau_jeu = $ffff
+ecran_records = $ffff
 texte_adresse = $ffff
 lettres_lo = $ffff
 lettres_hi = $ffff

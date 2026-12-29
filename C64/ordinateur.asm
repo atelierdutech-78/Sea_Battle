@@ -55,6 +55,7 @@ ordi_joue:
     jsr ordi_message
     ldy #DELAI_RESULTAT
     jsr pause
+    jsr confirme_tir
     lda ia_resultat
     cmp #TIR_EAU
     beq ordi_fin

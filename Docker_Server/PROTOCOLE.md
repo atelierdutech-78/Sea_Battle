@@ -48,6 +48,7 @@ Tout ce qui précède `<` ou `>` est ignoré : textes du modem, `CONNECT`, `NO C
 | `A` | | Jouer avec n'importe quel joueur |
 | `F` | 5 bateaux de 3 chiffres : colonne, ligne, sens | Donner sa flotte. Sens : 0 horizontal, 1 vertical |
 | `T` | colonne, ligne | Tirer |
+| `S` | | Le dernier tir reçu est montré : voir « Rythme des tirs » |
 | `N` | | Demander une nouvelle partie avec le même joueur |
 | `Q` | | Quitter la partie ou l'attente, et revenir au choix |
 | `B` | | Finir l'appel : le serveur ferme la liaison |
@@ -59,7 +60,7 @@ L'ordre des bateaux est : porte-avions, croiseur, sous-marin, sous-marin, torpil
 
 | Type | Données | Rôle |
 |---|---|---|
-| `H` | version `1` | Accueil : choisir `C`, `J` ou `A` |
+| `H` | version `1`, puis `S` si le serveur comprend `S` | Accueil : choisir `C`, `J` ou `A` |
 | `C` | code | Partie créée, attendre l'autre joueur |
 | `A` | | Attente d'un joueur |
 | `D` | nom de l'autre joueur | Deux joueurs réunis : placer sa flotte |
@@ -76,6 +77,16 @@ L'ordre des bateaux est : porte-avions, croiseur, sous-marin, sous-marin, torpil
 Résultat d'un tir : `0` à l'eau, `1` touché, `2` coulé. Après « coulé », la suite donne le bateau : numéro de 0 à 4, colonne, ligne, sens.
 
 Un tir touché ou coulé redonne la main au même joueur. Un tir à l'eau la passe.
+
+### Rythme des tirs
+
+Le joueur visé montre chaque tir pendant une ou deux secondes. Le tireur ne doit pas aller plus vite que lui.
+
+1. Le serveur répond `H1S`. Le jeu envoie alors un premier `S` : il annonce qu'il confirmera les tirs reçus.
+2. Après chaque `O`, le jeu montre le tir et son résultat, puis il envoie `S`.
+3. Si le tireur envoie un autre `T` avant ce `S`, le serveur garde ce tir. Il le traite dès que `S` arrive, ou après 8 secondes.
+
+Un ancien jeu n'envoie jamais `S` : le serveur n'attend pas. Un ancien serveur répond `H1` : le jeu n'envoie pas `S`.
 
 | Erreur | Sens |
 |---|---|

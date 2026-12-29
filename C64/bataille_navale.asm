@@ -28,6 +28,7 @@ start:
     lda #LANGUE_DEPART
     sta langue
     jsr reseau_init
+    jsr records_init
     jsr installe_cars
     jsr regle_video
     jsr regle_sprite
@@ -62,6 +63,7 @@ nouvelle_partie:
 !ifdef TEST_FLOTTE {
     jsr test_flotte         ; fourni par outils/verifie_tir.py
 }
+    jsr records_commence
 boucle_tours:
     jsr tour_joueur
     ldx #CAMP_ORDI
@@ -73,6 +75,7 @@ boucle_tours:
     bne boucle_tours
 partie_finie:
     txa                     ; camp du perdant
+    jsr records_ajoute
     jsr ecran_fin
     jmp nouvelle_partie
 
@@ -240,9 +243,10 @@ fin_programme:
     !error "Le programme atteint le sprite en $37C0"
 }
 
-; Les textes suivent les sprites, les caractères et les variables.
+; Les textes et les records suivent les sprites, les caractères et les variables.
 * = TEXTES
 !source "langues.asm"
+!source "records.asm"
 fin_textes:
 !if fin_textes > $a000 {
     !error "Les textes atteignent la ROM BASIC"

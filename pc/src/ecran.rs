@@ -3,7 +3,9 @@
 use crate::donnees::{COULEURS, ECRAN};
 use crate::langues::{t, LANGUE_DEPART, LETTRES, TEXTES};
 use crate::police::{code_ecran, police};
+use crate::reglages::Options;
 use crate::regles::{Bateau, TAILLES};
+use crate::theme::Theme;
 
 pub const LARGEUR: usize = 384;
 pub const HAUTEUR: usize = 272;
@@ -66,7 +68,55 @@ fn rvb(couleur: u8) -> u32 {
     }
 }
 
+/// Genre d'écran. Le thème C64 lit seulement les caractères ; un autre thème choisit son décor ici.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Page {
+    Texte,
+    Titre,
+    Langue,
+    Plateau,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Aspect {
+    Flot,
+    Coule,
+    /// Bateau à placer, sur des cases libres.
+    Apercu,
+    /// Bateau à placer, sur une case occupée.
+    Refuse,
+}
+
+impl Aspect {
+    fn couleur(self) -> u8 {
+        match self {
+            Aspect::Flot => GRIS_CLAIR,
+            Aspect::Coule | Aspect::Apercu => JAUNE,
+            Aspect::Refuse => ROUGE_CLAIR,
+        }
+    }
+}
+
+/// Tir à animer. Le thème C64 ne le montre pas.
+#[derive(Clone, Copy)]
+pub struct Eclat {
+    pub x: usize,
+    pub y: usize,
+    pub touche: bool,
+    pub debut: usize,
+}
+
+#[derive(Clone)]
 pub struct Ecran {
+    pub theme: Theme,
+    pub options: Options,
+    pub page: Page,
+    /// Trames depuis le départ, pour les animations.
+    pub trames: usize,
+    /// Contenu du plateau.
+    pub bateaux: Vec<(usize, Bateau, Aspect)>,
+    pub marques: Vec<(usize, usize, u8)>,
+    pub eclat: Option<Eclat>,
     /// Langue des textes : place dans TEXTES.
     pub langue: usize,
     pub codes: [u8; 1000],
@@ -76,8 +126,8 @@ pub struct Ecran {
     /// Montre le titre dans le bord haut.
     pub titre: bool,
     /// Résultat montré dans le bord haut, sous le titre.
-    resultat: [u8; BORD_COLS],
-    police: [[u8; 8]; 256],
+    pub(crate) resultat: [u8; BORD_COLS],
+    pub(crate) police: [[u8; 8]; 256],
 }
 
 impl Default for Ecran {
@@ -89,6 +139,13 @@ impl Default for Ecran {
 impl Ecran {
     pub fn new() -> Self {
         let mut e = Ecran {
+            theme: Theme::C64,
+            options: Options::default(),
+            page: Page::Texte,
+            trames: 0,
+            bateaux: Vec::new(),
+            marques: Vec::new(),
+            eclat: None,
             langue: LANGUE_DEPART,
             codes: [32; 1000],
             couleurs: [BLEU; 1000],
@@ -106,12 +163,15 @@ impl Ecran {
         self.couleurs = [JAUNE; 1000];
         self.couleurs[LIGNE_MESSAGE..].fill(BLEU);
         self.titre = true;
+        self.page = Page::Texte;
+        self.oublie_plateau();
         self.montre_resultat();
     }
 
     /// Plateau vide et légende.
     pub fn plateau(&mut self) {
         self.vide();
+        self.page = Page::Plateau;
         self.codes = ECRAN;
         self.couleurs = COULEURS;
         for (ligne, colonne, couleur, numero) in [
@@ -129,6 +189,7 @@ impl Ecran {
 
     /// Redessine le cadre vide : 21 lignes de 21 caractères.
     pub fn efface_plateau(&mut self) {
+        self.oublie_plateau();
         for ligne in 3..24 {
             let zone = ligne * 40 + 2..ligne * 40 + 23;
             self.codes[zone.clone()].copy_from_slice(&ECRAN[zone.clone()]);
@@ -136,7 +197,19 @@ impl Ecran {
         }
     }
 
+    fn oublie_plateau(&mut self) {
+        self.bateaux.clear();
+        self.marques.clear();
+        self.eclat = None;
+    }
+
+    /// Anime un tir sur cette case.
+    pub fn eclate(&mut self, x: usize, y: usize, touche: bool) {
+        self.eclat = Some(Eclat { x, y, touche, debut: self.trames });
+    }
+
     pub fn grand_titre(&mut self) {
+        self.page = Page::Titre;
         for (n, lettres) in LETTRES[self.langue].iter().enumerate() {
             let debut = (2 + n + n / 3) * 40 + 8;
             self.codes[debut..debut + 24].copy_from_slice(lettres);
@@ -146,7 +219,7 @@ impl Ecran {
     /// Les quatre bateaux du titre. `y` : ligne du plateau.
     pub fn bateaux_titre(&mut self, y: u8) {
         for (num, x) in [(0, 0), (1, 6), (2, 11), (4, 15)] {
-            self.bateau(num, Bateau { x, y, vertical: false }, GRIS_CLAIR);
+            self.bateau(num, Bateau { x, y, vertical: false }, Aspect::Flot);
         }
     }
 
@@ -170,12 +243,15 @@ impl Ecran {
         place - ligne * 40
     }
 
-    /// Écrit un champ, avec un curseur pendant la saisie.
+    /// Écrit un champ, avec un curseur pendant la saisie. Après 24 caractères, il continue sur la ligne du dessous.
     pub fn champ(&mut self, ligne: usize, colonne: usize, texte: &str, curseur: bool) {
-        let fin = ligne * 40 + self.texte(ligne, colonne, BLANC, texte);
-        self.codes[fin] = if curseur { CAR_BLOC } else { 32 };
-        self.codes[fin + 1] = 32;
-        self.couleurs[fin..fin + 2].fill(BLANC);
+        const CHAMP_LIGNE: usize = 24;
+        let fin = [if curseur { CAR_BLOC } else { 32 }, 32];
+        for (n, code) in texte.chars().map(code_ecran).chain(fin).take(2 * CHAMP_LIGNE).enumerate() {
+            let place = (ligne + n / CHAMP_LIGNE) * 40 + colonne + n % CHAMP_LIGNE;
+            self.codes[place] = code;
+            self.couleurs[place] = BLANC;
+        }
     }
 
     /// Le message est écrit en ligne 24, en bleu sur bleu, puis montré dans le bord bas.
@@ -186,7 +262,8 @@ impl Ecran {
         }
     }
 
-    pub fn bateau(&mut self, num: usize, b: Bateau, couleur: u8) {
+    pub fn bateau(&mut self, num: usize, b: Bateau, aspect: Aspect) {
+        self.bateaux.push((num, b, aspect));
         let (x, y) = (b.x as usize, b.y as usize);
         let pas = if b.vertical { 40 } else { 1 };
         let forme = FORMES[num][b.vertical as usize];
@@ -194,11 +271,12 @@ impl Ecran {
         for (n, code) in forme.iter().enumerate() {
             let place = (4 + 2 * y) * 40 + 3 + 2 * x + n * pas;
             self.codes[place] = *code;
-            self.couleurs[place] = couleur;
+            self.couleurs[place] = aspect.couleur();
         }
     }
 
     pub fn marque(&mut self, x: usize, y: usize, code: u8, couleur: u8) {
+        self.marques.push((x, y, code));
         let place = (4 + 2 * y) * 40 + 3 + 2 * x;
         self.codes[place] = code;
         self.couleurs[place] = couleur;
@@ -235,9 +313,25 @@ impl Ecran {
         (&ligne[..fin], &ligne[debut..total.min(debut + BORD_COLS)])
     }
 
-    /// Dessine l'écran complet : LARGEUR x HAUTEUR points.
-    pub fn dessine(&self, image: &mut [u32]) {
-        image.fill(rvb(BLEU));
+    /// Couleur des marges de la fenêtre.
+    pub fn fond(&self) -> u32 {
+        match self.theme {
+            Theme::C64 => rvb(BLEU),
+            Theme::Amiga => 0,
+        }
+    }
+
+    /// Dessine l'écran complet avec le thème en cours. Rend sa taille en points.
+    pub fn dessine(&self, image: &mut Vec<u32>) -> (usize, usize) {
+        match self.theme {
+            Theme::C64 => self.dessine_c64(image),
+            Theme::Amiga => crate::amiga::dessine(self, image),
+        }
+    }
+
+    fn dessine_c64(&self, image: &mut Vec<u32>) -> (usize, usize) {
+        image.clear();
+        image.resize(LARGEUR * HAUTEUR, rvb(BLEU));
         for (n, (&code, &couleur)) in self.codes.iter().zip(&self.couleurs).enumerate() {
             self.car(image, TEXTE_X + n % 40 * 8, TEXTE_Y + n / 40 * 8, code, couleur);
         }
@@ -257,6 +351,7 @@ impl Ecran {
                 }
             }
         }
+        (LARGEUR, HAUTEUR)
     }
 
     /// Texte centré sur 24 colonnes dans un bord.

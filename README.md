@@ -2,11 +2,12 @@
 
 Version 0.1.1
 
-Sea Battle is a Battleship game. Play alone against the computer, or against another player over the network. The game runs on PAL Commodore 64 computers, in 6502 assembly, and on Windows, macOS and Linux, in Rust. Both versions have the same screens and can play against each other. The game text is available in English, French, Spanish, Portuguese and Italian. A server connects the two players and runs in Docker.
+Sea Battle is a Battleship game. Play alone against the computer, or against another player over the network. The game runs on PAL Commodore 64 computers, in 6502 assembly, and on Windows, macOS and Linux, in Rust. Both versions have the same screens and can play against each other. The game text is available in English, French, Spanish, Portuguese and Italian. A records table keeps the last 48 games and can be saved to disk. A server connects the two players and runs in Docker.
 
 | Folder | Contents | Setup |
 |---|---|---|
 | [`C64/`](C64/README.md) | C64 game source code, assembler and tests | Build and play on Windows or macOS |
+| [`Amiga/`](Amiga/README.md) | Amiga game source code, in 68000 assembly: first version, not in the releases yet | Build and play on Windows or macOS |
 | [`pc/`](pc/README.md) | PC version source code, in Rust, and tests | Build and play on Windows, macOS or Linux |
 | [`icons/`](icons/) | Icons of the PC version, and their source | |
 | [`Docker_Server/`](Docker_Server/README.md) | Two-player server, in Docker | Install on Windows or macOS |

@@ -1,6 +1,6 @@
 """Joue des scénarios sur la version C64 dans VICE et garde les écrans obtenus.
 
-Usage : capture_c64.py [dossier des captures d'image]
+Usage : capture_c64.py [dossier des captures d'image [écran ...]]
 Écrit tests/ecrans_c64/*.txt : les touches, puis 25 lignes de codes écran et
 25 lignes de couleurs. Le test tests/ecrans.rs joue les mêmes touches sur la version PC.
 À relancer seulement si un écran de la version C64 change.
@@ -31,7 +31,10 @@ ESSAIS = {
     "aide": "\x85",
     "aide_f5": "\x85\x87",
     "titre_f3": "\x86",
+    "records": "\x89",
     "menu_reseau": "\x11\r",
+    "adresse_longue": "\x11\r" + "\x11" * 4 + "\r" + "\x14" * 17 + "BATAILLE.NAVALE.SERVEUR.EXEMPLE.INTERNET.FR:646ZZ",
+    "adresse_effacee": "\x11\r" + "\x11" * 4 + "\r" + "1234567890" + "\x14" * 4,
     "placement": "\r",
     "placement_tourne": "\rC4 ",
     "placement_refus": "\rC4 \r\r",
@@ -46,7 +49,7 @@ ESSAIS = {
     "gagne_vue": PARTIE + "".join(tir(*c) for b in CASES for c in b) + " ",
 }
 # Les mêmes écrans dans les autres langues : tous les genres de textes y passent.
-TRADUITS = ["titre", "aide", "menu_reseau", "placement", "placement_refus", "placement_pret", "tir_invite", "tir_eau",
+TRADUITS = ["titre", "aide", "records", "menu_reseau", "placement", "placement_refus", "placement_pret", "tir_invite", "tir_eau",
             "tir_touche", "tir_deja", "tir_coule", "ma_flotte", "gagne", "gagne_vue"]
 
 
@@ -63,6 +66,8 @@ def main():
     sortie = Path(sys.argv[1] if len(sys.argv) > 1 else tempfile.gettempdir()).resolve()
     essais = {nom: (t, "FR") for nom, t in ESSAIS.items()} | {"langue": ("", None), "langue_bas": ("\x11", None)}
     essais |= {f"{l.lower()}_{nom}": (ESSAIS[nom], l) for l in ("EN", "ES", "PT", "IT") for nom in TRADUITS}
+    if len(sys.argv) > 2:
+        essais = {nom: essais[nom] for nom in sys.argv[2:]}
     with ThreadPoolExecutor(6) as pool:
         lots = {nom: pool.submit(joue, etapes(t), nom, sortie, OPTIONS, CODE, False, None, l)
                 for nom, (t, l) in essais.items()}
