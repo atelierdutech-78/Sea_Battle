@@ -1,6 +1,6 @@
 # The PC version
 
-Version 0.1.1
+Version 0.2.0
 
 The Commodore 64 Sea Battle game for Windows, macOS and Linux, in Rust. The screens, rules, controls and sounds follow the C64 version. For network games, it uses the same server: a PC can play against a C64, real or in VICE, or against another PC.
 

@@ -4,11 +4,14 @@ Usage : paquet.py CIBLE [CIBLE]
 Exemples de cibles : x86_64-pc-windows-msvc, aarch64-pc-windows-msvc, x86_64-unknown-linux-gnu.
 Deux cibles « apple-darwin » donnent une seule application, pour puce Apple et Intel,
 en archive .zip et en installateur .pkg.
+Les deux cibles Windows ensemble donnent en plus un seul installateur, si Inno Setup est là (variable ISCC, PATH ou dossiers habituels).
 """
 import io
 import json
+import os
 import platform
 import plistlib
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -71,6 +74,21 @@ def installateur_mac(racine, tmp, chemin, architectures):
     print(f"dist/{chemin.name}  {chemin.stat().st_size} octets")
 
 
+def installateur_windows(programmes):
+    """Un seul installateur non signé, pour Intel, AMD et ARM."""
+    dossiers = [Path(os.environ.get(v, "")) / d for v, d in (("LOCALAPPDATA", "Programs"), ("ProgramFiles(x86)", ""), ("ProgramFiles", ""))]
+    iscc = os.environ.get("ISCC") or shutil.which("iscc") or next(
+        (str(d / "Inno Setup 6/ISCC.exe") for d in dossiers if (d / "Inno Setup 6/ISCC.exe").is_file()), None)
+    if not iscc:
+        print("Inno Setup est introuvable : pas d'installateur Windows. Voir https://jrsoftware.org/isinfo.php")
+        return
+    nom = f"Sea-Battle-pc-{VERSION}-windows-setup"
+    if subprocess.run([iscc, "/Qp", f"/DVERSION={VERSION}", f"/DX64={programmes['windows-x64']}", f"/DARM64={programmes['windows-arm64']}",
+                       f"/DSORTIE={nom}", f"/O{DIST}", str(PC / "outils/installateur.iss")]).returncode:
+        raise SystemExit("ERREUR : installateur Windows impossible.")
+    print(f"dist/{nom}.exe  {(DIST / nom).with_name(nom + '.exe').stat().st_size} octets")
+
+
 def ecrit(chemin, fichiers):
     racine = chemin.name.removesuffix(".zip").removesuffix(".tar.gz")
 
@@ -108,11 +126,14 @@ def main():
                              [c.split("-")[0].replace("aarch64", "arm64") for c in mac])
         ecrit(DIST / f"Sea-Battle-pc-{VERSION}-macos.zip", {**fichiers, **notice})
         return
+    programmes = {}
     for cible in cibles:
-        programme = compile_cible(cible)
+        programme = programmes[NOMS[cible]] = compile_cible(cible)
         suffixe = "zip" if "windows" in cible else "tar.gz"
         ecrit(DIST / f"Sea-Battle-pc-{VERSION}-{NOMS[cible]}.{suffixe}",
               {f"Sea-Battle{programme.suffix}": programme.read_bytes(), **notice})
+    if {"windows-x64", "windows-arm64"} <= set(programmes):
+        installateur_windows(programmes)
 
 
 if __name__ == "__main__":

@@ -1,8 +1,8 @@
 """Prépare les fichiers d'une release GitHub dans dist/.
 
 Usage : release.py
-Compile le jeu C64, vérifie que le numéro de version est le même partout, puis écrit
-le .prg, les archives du C64 et du serveur, et les sommes de contrôle de toute la release.
+Compile les jeux C64 et Amiga, vérifie que le numéro de version est le même partout, puis écrit
+le .prg, la disquette Amiga, les archives du C64 et du serveur, et les sommes de contrôle de toute la release.
 Les archives PC viennent de pc/outils/paquet.py, lancé avant.
 """
 import hashlib
@@ -26,7 +26,7 @@ def controle_version(version):
     for nom, texte in (("Docker_Server/serveur.py", f'VERSION_LOGICIEL = "{version}"'),
                        ("Docker_Server/compose.yaml", f"image: bataille-navale-serveur:{version}\n"),
                        ("Docker_Server/README.md", f"Version {version}\n"), ("README.md", f"Version {version}\n"),
-                       ("README.md", f"Sea-Battle-c64-{version}.zip"),
+                       ("README.md", f"Sea-Battle-c64-{version}.zip"), ("README.md", f"Sea-Battle-amiga-{version}.adf"),
                        ("Docker_Server/README.md", f"Sea-Battle-server-{version}.zip"),
                        ("pc/README.md", f"Version {version}\n"),
                        ("pc/Cargo.toml", f'\nversion = "{version}"\n'),
@@ -54,11 +54,14 @@ def main():
     if subprocess.run([sys.executable, str(RACINE / "C64/outils/assemble.py"),
                        str(RACINE / "C64/bataille_navale.asm"), str(prg)]).returncode:
         raise SystemExit("ERREUR : compilation impossible.")
+    if subprocess.run([sys.executable, str(RACINE / "Amiga/outils/construit.py")]).returncode:
+        raise SystemExit("ERREUR : compilation Amiga impossible.")
     dist = RACINE / "dist"
     dist.mkdir(exist_ok=True)
     sorties = [dist / "seabat.prg", dist / f"Sea-Battle-c64-{version}.zip",
-               dist / f"Sea-Battle-server-{version}.zip"]
+               dist / f"Sea-Battle-server-{version}.zip", dist / f"Sea-Battle-amiga-{version}.adf"]
     sorties[0].write_bytes(prg.read_bytes())
+    sorties[3].write_bytes((RACINE / "Amiga/Sea-Battle.adf").read_bytes())
     archive(sorties[1], RACINE / "C64", JEU)
     archive(sorties[2], RACINE / "Docker_Server", SERVEUR)
     sorties += sorted(dist.glob(f"Sea-Battle-pc-{version}-*"))

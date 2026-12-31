@@ -4,7 +4,7 @@ The Commodore 64 game for Windows, macOS and Linux. Play against the computer, o
 
 ## Start the game
 
-- **Windows**: double-click `Sea-Battle.exe`. If Windows shows "Windows protected your PC", click "More info", then "Run anyway".
+- **Windows**: open the `windows-setup.exe` installer, or double-click `Sea-Battle.exe` from the archive. If Windows shows "Windows protected your PC", click "More info", then "Run anyway".
 - **macOS**: open `Sea-Battle.app`, or open the `.pkg` installer to put the game in Applications. If macOS blocks the game or the installer, open "System Settings", "Privacy & Security", then click "Open Anyway".
 - **Linux**: run `./Sea-Battle`. The ALSA and udev libraries are required; most desktops already have them.
 

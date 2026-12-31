@@ -1,6 +1,6 @@
 # The server
 
-Version 0.1.1
+Version 0.2.0
 
 The server connects two players, on C64 or PC, and acts as the referee. It handles several games at the same time. It runs in Docker, on Windows or macOS, and listens on TCP port 6464. The messages are described in [PROTOCOLE.md](PROTOCOLE.md) (in French).
 
@@ -27,7 +27,7 @@ docker compose version
 
 ## 2. Start the server
 
-1. Download `Sea-Battle-server-0.1.1.zip` from the Releases and extract it. You can also use this folder of the repository.
+1. Download `Sea-Battle-server-0.2.0.zip` from the Releases and extract it. You can also use this folder of the repository.
 2. Open PowerShell (Windows) or Terminal (macOS) in the folder that contains `compose.yaml`.
 3. Run:
 
@@ -42,7 +42,7 @@ docker compose version
    docker compose logs
    ```
 
-   The status becomes `healthy` after about 30 seconds. The log contains `serveur 0.1.1 prêt, port 6464` (server ready).
+   The status becomes `healthy` after about 30 seconds. The log contains `serveur 0.2.0 prêt, port 6464` (server ready).
 
 | Action | Command |
 |---|---|
