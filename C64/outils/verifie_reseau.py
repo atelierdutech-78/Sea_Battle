@@ -249,8 +249,8 @@ class Adversaire(Client):
                 mon_tour = False
 
 
-def verifie_fin(m, partie, moi, gagne, note, nom):
-    """moi : place de l'adversaire Python."""
+def verifie_fin(m, partie, moi, gagne, note, nom, adversaire):
+    """moi : place de l'adversaire, adversaire : son nom."""
     def flotte(d):
         return [(int(d[k]), int(d[k + 1]), int(d[k + 2])) for k in range(0, 15, 3)]
     c64, adverse = partie.flottes[1 - moi], partie.flottes[moi]
@@ -269,7 +269,7 @@ def verifie_fin(m, partie, moi, gagne, note, nom):
     note(f"{nom} : vue", m.ligne(0) == "FLOTTE DE L'ADVERSAIRE", m.ligne(0))
     n = m[0xC006]                           # dernière partie des records : nom, gagnée, tirs, en réseau
     p = m[0xC008 + 16 * (n - 1):0xC018 + 16 * (n - 1)] if n else b""
-    attendu = {"privée": b"PAUL", "victoire": b"EVE"}[nom].ljust(8, b"\0") + bytes([not gagne, len(adverse.tirs)])
+    attendu = adversaire.encode().ljust(8, b"\0") + bytes([not gagne, len(adverse.tirs)])
     note(f"{nom} : records", p[:10] == attendu and p[12:] == b"\1\0\0\0", p.hex())
 
 
@@ -320,7 +320,7 @@ async def session(nom_essai):
             gagne, partie, moi = await a.joue_contre(serveur)
             await asyncio.sleep(1.5)
             vu = await m.memoire()
-            verifie_fin(vu, partie, moi, gagne, note, "privée")
+            verifie_fin(vu, partie, moi, gagne, note, "privée", "PAUL")
             note("privée : message de fin", vu.ligne(24) == "RET=NOUVELLE PARTIE   ESP=AUTRE FLOTTE", vu.ligne(24))
             a.dit("N")
             await asyncio.sleep(1)
@@ -370,7 +370,7 @@ async def session(nom_essai):
             await a.attend("D")
             gagne, partie, moi = await a.joue_contre(serveur)
             await asyncio.sleep(1.5)
-            verifie_fin(await m.memoire(), partie, moi, gagne, note, "victoire")
+            verifie_fin(await m.memoire(), partie, moi, gagne, note, "victoire", "EVE")
             note("victoire : le C64 gagne", not gagne)
             await a.ferme()
         finally:

@@ -75,7 +75,7 @@ async def main():
         tirs = len(partie.flottes[0 if gagne else 1].tirs)
         attendu = f"GAGNE ! TIRS : {tirs}" if gagne else f"PERDU ! TIRS RECUS : {tirs}"
         note(f"{nom} : résultat du PC", sortie == f"contre JOUEUR : {attendu}", sortie)
-        verifie_fin(m, partie, 1, gagne, note, nom)
+        verifie_fin(m, partie, 1, gagne, note, nom, "RUST")
     return 0 if ok else 1
 
 
