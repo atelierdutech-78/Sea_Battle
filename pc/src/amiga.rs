@@ -38,22 +38,24 @@ const BATTEMENT: [u16; 8] = [0xf42, 0xf64, 0xf86, 0xfa8, 0xfca, 0xfa8, 0xf86, 0x
 /// Toutes les images, un octet par point.
 fn images() -> &'static [u8] {
     static IMAGES: OnceLock<Vec<u8>> = OnceLock::new();
-    IMAGES.get_or_init(|| {
-        let mut sortie = Vec::with_capacity(TAILLE);
-        let mut reste = COMPRESSE;
-        while let [n, suite @ ..] = reste {
-            let n = *n as usize;
-            if n < 128 {
-                sortie.extend_from_slice(&suite[..n + 1]);
-                reste = &suite[n + 1..];
-            } else {
-                sortie.resize(sortie.len() + 257 - n, suite[0]);
-                reste = &suite[1..];
-            }
+    IMAGES.get_or_init(|| decompresse(COMPRESSE, TAILLE))
+}
+
+/// Décompresse du ByteRun1.
+pub(crate) fn decompresse(mut reste: &[u8], taille: usize) -> Vec<u8> {
+    let mut sortie = Vec::with_capacity(taille);
+    while let [n, suite @ ..] = reste {
+        let n = *n as usize;
+        if n < 128 {
+            sortie.extend_from_slice(&suite[..n + 1]);
+            reste = &suite[n + 1..];
+        } else {
+            sortie.resize(sortie.len() + 257 - n, suite[0]);
+            reste = &suite[1..];
         }
-        debug_assert_eq!(sortie.len(), TAILLE);
-        sortie
-    })
+    }
+    debug_assert_eq!(sortie.len(), taille);
+    sortie
 }
 
 /// Image en numéros de couleur.
@@ -238,12 +240,12 @@ fn aspect_navire(aspect: Aspect) -> usize {
     }
 }
 
-fn ligne(e: &Ecran, n: usize) -> &[u8] {
+pub(crate) fn ligne(e: &Ecran, n: usize) -> &[u8] {
     &e.codes[n * 40..n * 40 + 40]
 }
 
 /// Enlève les espaces des deux bouts.
-fn serre(codes: &[u8]) -> &[u8] {
+pub(crate) fn serre(codes: &[u8]) -> &[u8] {
     let debut = codes.iter().position(|&c| c != 32).unwrap_or(codes.len());
     let fin = codes.iter().rposition(|&c| c != 32).map_or(debut, |n| n + 1);
     &codes[debut..fin]

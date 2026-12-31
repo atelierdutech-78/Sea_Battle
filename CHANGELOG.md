@@ -1,5 +1,15 @@
 # Versions
 
+## 0.3.0
+
+Versions 0.1.0 to 0.3.0 can play together. The C64 and Amiga games do not change.
+
+- New Amstrad CPC version, for the 464 and the 6128, on disc, on cassette or as a single file. It has the same options as the Amiga version: computer or network opponent, five languages, help, settings and records.
+- Amstrad: the records are saved to disc or to tape.
+- Amstrad: network games need a Hayes modem on an RS232C interface. The USIfAC interface is supported but not tested.
+- PC: new Amstrad CPC theme, with its pictures, sound effects and title music. Choose it in the settings (F5).
+- The Amstrad version was tested in the konCePCja emulator, not on a real CPC.
+
 ## 0.2.0
 
 Versions 0.1.0, 0.1.1 and 0.2.0 can play together.

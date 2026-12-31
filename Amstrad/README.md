@@ -16,10 +16,11 @@ The source code, file names and comments are in French.
 |---|---|
 | `compile.bat` | `sh compile.sh` |
 
-The build writes two files:
+The build writes three files:
 
 - `Sea-Battle.dsk`: floppy disk, for the 6128 or a 464 with a disc drive. Type `RUN"SEABAT`;
-- `Sea-Battle.cdt`: cassette, for the 464. Type `RUN"`, press PLAY, then press a key. Loading takes about four minutes. If a disc drive is connected, type `|TAPE` first.
+- `Sea-Battle.cdt`: cassette, for the 464. Type `RUN"`, press PLAY, then press a key. Loading takes about four minutes. If a disc drive is connected, type `|TAPE` first;
+- `SEABAT.BIN`: the program only, with its AMSDOS header, to copy to your own disc.
 
 ## Run in konCePCja
 

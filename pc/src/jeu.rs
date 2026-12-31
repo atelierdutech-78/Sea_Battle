@@ -6,6 +6,7 @@
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 
+use crate::ay;
 use crate::ecran::*;
 use crate::langues::{t, NB_LANGUES};
 use crate::ordinateur::Ordinateur;
@@ -138,6 +139,7 @@ pub struct Jeu<M: Machine> {
     langue_connue: bool, // lue dans le fichier : le jeu commence au titre
     son: Lecteur,
     partition: Partition,
+    partition_ay: ay::Partition,
     au_titre: bool, // la musique joue au titre et dans ses menus
     joystick: Joystick,
     alea: Alea,
@@ -171,6 +173,7 @@ impl<M: Machine> Jeu<M> {
             langue_connue: false,
             son: Lecteur::default(),
             partition: Partition::default(),
+            partition_ay: ay::Partition::default(),
             au_titre: true,
             joystick: Joystick::default(),
             alea: Alea::du_systeme(),
@@ -272,22 +275,30 @@ impl<M: Machine> Jeu<M> {
         }
         self.ecran.trames += 1;
         let Options { musique, effets, .. } = self.ecran.options;
-        let amiga = self.ecran.theme == Theme::Amiga;
-        let musique = musique && amiga && self.au_titre;
-        let (son, partition) = (&mut self.son, &mut self.partition);
+        let theme = self.ecran.theme;
+        let musique_de = |t| musique && self.au_titre && theme == t;
+        let (musique, musique_ay) = (musique_de(Theme::Amiga), musique_de(Theme::Amstrad));
+        let (son, partition, partition_ay) = (&mut self.son, &mut self.partition, &mut self.partition_ay);
         self.machine.puces(&mut |puces| {
             // Un thème se tait quand l'autre joue.
-            if amiga || !effets {
+            if theme != Theme::C64 || !effets {
                 son.coupe(&mut puces.sid);
             }
-            if partition.en_musique() != musique || !amiga && partition.joue() {
+            if partition.en_musique() != musique || theme != Theme::Amiga && partition.joue() {
                 partition.coupe(&mut puces.paula);
                 if musique {
                     partition.lance_musique();
                 }
             }
+            if partition_ay.en_musique() != musique_ay || theme != Theme::Amstrad && partition_ay.joue() {
+                partition_ay.coupe(&mut puces.ay);
+                if musique_ay {
+                    partition_ay.lance_musique();
+                }
+            }
             son.trame(&mut puces.sid);
             partition.trame(&mut puces.paula);
+            partition_ay.trame(&mut puces.ay);
         });
         if self.machine.trame(&self.ecran) {
             Ok(())
@@ -304,11 +315,13 @@ impl<M: Machine> Jeu<M> {
         if !self.ecran.options.effets {
             return;
         }
-        if self.ecran.theme == Theme::Amiga {
-            self.partition.lance_effet(effet);
-        } else {
-            let son = &mut self.son;
-            self.machine.puces(&mut |puces| son.joue(effet, &mut puces.sid));
+        match self.ecran.theme {
+            Theme::Amiga => self.partition.lance_effet(effet),
+            Theme::Amstrad => self.partition_ay.lance_effet(effet),
+            Theme::C64 => {
+                let son = &mut self.son;
+                self.machine.puces(&mut |puces| son.joue(effet, &mut puces.sid));
+            }
         }
     }
 
@@ -403,7 +416,7 @@ impl<M: Machine> Jeu<M> {
             let theme = (t::THEME, self.ecran.theme.nom());
             let (premiere, lignes) = match self.ecran.theme {
                 Theme::C64 => (16, vec![theme, effets, (t::RETOUR, "")]),
-                Theme::Amiga => (
+                Theme::Amiga | Theme::Amstrad => (
                     13,
                     vec![
                         theme,

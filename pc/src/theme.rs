@@ -8,10 +8,11 @@ pub enum Theme {
     #[default]
     C64,
     Amiga,
+    Amstrad,
 }
 
 /// Ordre du menu des réglages.
-pub const THEMES: [Theme; 2] = [Theme::C64, Theme::Amiga];
+pub const THEMES: [Theme; 3] = [Theme::C64, Theme::Amiga, Theme::Amstrad];
 
 impl Theme {
     /// Nom montré dans le menu, dans toutes les langues.
@@ -19,6 +20,7 @@ impl Theme {
         match self {
             Theme::C64 => "C64",
             Theme::Amiga => "AMIGA",
+            Theme::Amstrad => "AMSTRAD",
         }
     }
 

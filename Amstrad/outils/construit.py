@@ -1,7 +1,8 @@
 """Construit la version Amstrad : images, sons, textes, programme, disquette et cassette. Demande seulement Python 3.9.
 
 Usage : construit.py
-Écrit Sea-Battle.dsk (CPC 6128, ou 464 avec un lecteur) et Sea-Battle.cdt (CPC 464) dans le dossier Amstrad.
+Écrit dans le dossier Amstrad : Sea-Battle.dsk (CPC 6128, ou 464 avec un lecteur), Sea-Battle.cdt (CPC 464)
+et SEABAT.BIN, le programme seul avec son en-tête AMSDOS.
 """
 import subprocess
 import sys
@@ -38,11 +39,13 @@ def main():
     genere()
     debut, programme, symboles = assemble()
     d = Disquette()
-    d.fichier("SEABAT.BIN", entete_amsdos("SEABAT.BIN", programme, debut, debut) + programme)
+    fichier = entete_amsdos("SEABAT.BIN", programme, debut, debut) + programme
+    d.fichier("SEABAT.BIN", fichier)
+    (RACINE / "SEABAT.BIN").write_bytes(fichier)
     (RACINE / "Sea-Battle.dsk").write_bytes(d.image())
     (RACINE / "Sea-Battle.cdt").write_bytes(cassette("SEABAT", programme, debut, debut))
     libre = 0xA600 - symboles["fin_variables"]
-    print(f"programme : {len(programme)} octets, {libre} octets de mémoire libres\nSea-Battle.dsk et Sea-Battle.cdt : prêtes")
+    print(f"programme : {len(programme)} octets, {libre} octets de mémoire libres\nSea-Battle.dsk, Sea-Battle.cdt et SEABAT.BIN : prêts")
 
 
 if __name__ == "__main__":

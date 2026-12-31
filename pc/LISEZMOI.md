@@ -16,9 +16,9 @@ At the first start, choose the language with the arrow keys, then Enter: English
 
 ## Settings
 
-Press F5 on the title screen to open the settings. Enter on the theme line changes the look and the sound of the game: C64 or Amiga. The rules and the controls stay the same.
+Press F5 on the title screen to open the settings. Enter on the theme line changes the look and the sound of the game: C64, Amiga or Amstrad CPC. The rules and the controls stay the same.
 
-The Amiga theme has a title music, and the same settings as the Amiga version: music, sound effects, sea animation and shot animation. The C64 theme has only the sound effects setting.
+The Amiga and Amstrad themes have a title music and more settings: music, sound effects, sea animation and shot animation. The C64 theme has only the sound effects setting.
 
 During a battle, F5 also opens the settings when the game waits for you. Then the battle continues. In a network game, your opponent waits.
 

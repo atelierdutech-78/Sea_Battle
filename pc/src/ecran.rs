@@ -26,7 +26,7 @@ pub const GRIS_CLAIR: u8 = 15;
 
 pub const CAR_TOUCHE: u8 = 106;
 pub const CAR_EAU: u8 = 111;
-const CAR_BLOC: u8 = 160;
+pub(crate) const CAR_BLOC: u8 = 160;
 const LIGNE_MESSAGE: usize = 24 * 40;
 
 /// Formes des bateaux : horizontal, puis vertical.
@@ -318,6 +318,7 @@ impl Ecran {
         match self.theme {
             Theme::C64 => rvb(BLEU),
             Theme::Amiga => 0,
+            Theme::Amstrad => crate::amstrad::fond(self),
         }
     }
 
@@ -326,6 +327,7 @@ impl Ecran {
         match self.theme {
             Theme::C64 => self.dessine_c64(image),
             Theme::Amiga => crate::amiga::dessine(self, image),
+            Theme::Amstrad => crate::amstrad::dessine(self, image),
         }
     }
 

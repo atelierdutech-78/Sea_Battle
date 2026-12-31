@@ -11,7 +11,7 @@ import signal
 from lignes import Liaison, LiaisonPerdue
 from partie import Partie, Refus
 
-VERSION_LOGICIEL = "0.2.0"
+VERSION_LOGICIEL = "0.3.0"
 VERSION = "1"               # version du protocole, comparée à celle du C64
 ACCUEIL = VERSION + "S"     # S : ce serveur comprend le message S
 CONFIRME_MAX = 8.0          # secondes : au-delà, le tir suivant passe sans attendre S

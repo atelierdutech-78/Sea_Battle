@@ -155,6 +155,8 @@ fn memes_ecrans_que_le_c64() {
             image(&jeu.ecran, &Path::new(d).join(format!("{nom}.ppm")));
             jeu.ecran.theme = Theme::Amiga;
             image(&jeu.ecran, &Path::new(d).join(format!("amiga_{nom}.ppm")));
+            jeu.ecran.theme = Theme::Amstrad;
+            image(&jeu.ecran, &Path::new(d).join(format!("amstrad_{nom}.ppm")));
         }
         for n in 0..1000 {
             let (vu, coul) = (jeu.ecran.codes[n], jeu.ecran.couleurs[n]);
@@ -243,7 +245,7 @@ impl Machine for Ecoute {
     }
 }
 
-/// Le son suit le thème : musique au titre Amiga seulement, effets dans les deux thèmes, et options.
+/// Le son suit le thème : musique au titre Amiga et Amstrad, effets dans tous les thèmes, et options.
 #[test]
 fn son_du_theme() {
     // Force du son après ces touches. RETURN attend 98 trames : un effet joue au début, et le silence
@@ -261,7 +263,12 @@ fn son_du_theme() {
     let avec = |suite: &[u8]| force(&[&amiga[..], suite].concat());
     assert!(force(&[RETURN]).1 < 0.001, "pas de musique au titre C64");
     assert!(avec(&[]).0 > 0.05, "musique avec le thème Amiga");
-    assert!(avec(&[RETURN]).1 < 0.001, "le thème C64 coupe la musique");
+    assert!(avec(&[RETURN]).0 > 0.05, "musique avec le thème Amstrad");
+    assert!(avec(&[RETURN, RETURN]).1 < 0.001, "le thème C64 coupe la musique");
+    assert!(avec(&[RETURN, BAS, RETURN]).1 < 0.001, "MUSIQUE : NON, thème Amstrad");
+    assert!(avec(&[RETURN, STOP, RETURN]).1 < 0.001, "pas de musique Amstrad pendant la bataille");
+    assert!(avec(&[RETURN, STOP, RETURN, RETURN]).0 > 0.05, "effet Amstrad");
+    assert!(avec(&[RETURN, BAS, BAS, RETURN, STOP, RETURN, RETURN]).0 < 0.001, "EFFETS SONORES : NON, thème Amstrad");
     assert!(avec(&[BAS, RETURN]).1 < 0.001, "MUSIQUE : NON");
     assert!(avec(&[BAS, RETURN, RETURN]).0 > 0.05, "MUSIQUE : OUI");
     // RETURN au titre lance une partie, puis RETURN pose le premier bateau.
@@ -336,7 +343,10 @@ fn theme_dans_les_reglages() {
     let jeu = joue(&[RETURN, f5, RETURN]);
     assert_eq!((jeu.ecran.theme, jeu.ecran.lit_ligne(13).trim()), (Theme::Amiga, "> THEME : AMIGA"));
     assert_eq!(jeu.ecran.dessine(&mut Vec::new()), (320, 256));
-    assert_eq!(joue(&[RETURN, f5, RETURN, RETURN]).ecran.theme, Theme::C64);
+    let jeu = joue(&[RETURN, f5, RETURN, RETURN]);
+    assert_eq!((jeu.ecran.theme, jeu.ecran.lit_ligne(13).trim()), (Theme::Amstrad, "> THEME : AMSTRAD"));
+    assert_eq!(jeu.ecran.dessine(&mut Vec::new()), (384, 272));
+    assert_eq!(joue(&[RETURN, f5, RETURN, RETURN, RETURN]).ecran.theme, Theme::C64);
 
     // Le thème ne change pas le contenu de l'écran.
     let fin = [RETURN, BAS, RETURN, BAS];
@@ -345,17 +355,25 @@ fn theme_dans_les_reglages() {
     assert_eq!(jeu.ecran.codes[..960], joue(&[&[RETURN][..], &fin].concat()).ecran.codes[..960]);
 
     // L'animation d'un tir se voit, puis s'arrête.
-    let mut points = [Vec::new(), Vec::new(), Vec::new()];
-    jeu.ecran.trames = 0;
-    jeu.ecran.dessine(&mut points[0]);
-    jeu.ecran.eclate(9, 9, true);
-    jeu.ecran.dessine(&mut points[1]);
-    jeu.ecran.trames = 64 * 4; // toutes les couleurs animées reviennent au départ
-    jeu.ecran.dessine(&mut points[2]);
-    assert!(points[0] != points[1] && points[0] == points[2]);
+    for theme in [Theme::Amstrad, Theme::Amiga] {
+        jeu.ecran.theme = theme;
+        let mut points = [Vec::new(), Vec::new(), Vec::new()];
+        jeu.ecran.eclat = None;
+        jeu.ecran.trames = 0;
+        jeu.ecran.dessine(&mut points[0]);
+        jeu.ecran.eclate(9, 9, true);
+        jeu.ecran.dessine(&mut points[1]);
+        jeu.ecran.trames = 64 * 4; // toutes les couleurs animées reviennent au départ
+        jeu.ecran.dessine(&mut points[2]);
+        assert!(points[0] != points[1] && points[0] == points[2], "{theme:?}");
+    }
     if let Some(d) = std::env::var_os("BN_CAPTURES") {
         jeu.ecran.trames = 8;
         image(&jeu.ecran, &Path::new(&d).join("tir_anime.ppm"));
+        jeu.ecran.theme = Theme::Amstrad;
+        image(&jeu.ecran, &Path::new(&d).join("tir_anime_amstrad.ppm"));
+        image(&joue(&[RETURN, f5, RETURN, RETURN]).ecran, &Path::new(&d).join("reglages_amstrad.ppm"));
+        image(&joue(&[RETURN, BAS, BAS, BAS, RETURN]).ecran, &Path::new(&d).join("langue_c64.ppm"));
         image(&joue(&[RETURN, f5]).ecran, &Path::new(&d).join("reglages_c64.ppm"));
         image(&joue(&[RETURN, f5, RETURN]).ecran, &Path::new(&d).join("reglages_amiga.ppm"));
     }
@@ -467,7 +485,7 @@ fn records_sauves_puis_charges() {
     std::fs::remove_file(&fichier).unwrap();
     assert_eq!(joue(&[f6, b'C'], true).ecran.lit_ligne(24), "ERREUR DE FICHIER");
     if let Some(d) = std::env::var_os("BN_CAPTURES") {
-        for (nom, theme) in [("c64", Theme::C64), ("amiga", Theme::Amiga)] {
+        for (nom, theme) in [("c64", Theme::C64), ("amiga", Theme::Amiga), ("amstrad", Theme::Amstrad)] {
             let mut e = deux.clone();
             e.theme = theme;
             image(&e, &Path::new(&d).join(format!("records_{nom}.ppm")));

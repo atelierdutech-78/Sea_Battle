@@ -5,8 +5,11 @@
 //! `jeu` suit le déroulement de la version C64 ; `fenetre` le relie au PC.
 
 pub mod amiga;
+pub mod amstrad;
+pub mod ay;
 pub mod donnees;
 pub mod donnees_amiga;
+pub mod donnees_amstrad;
 pub mod ecran;
 pub mod fenetre;
 pub mod jeu;

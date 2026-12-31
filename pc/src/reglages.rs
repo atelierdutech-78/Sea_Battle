@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use crate::langues::CODES_LANGUES;
 use crate::theme::{Theme, THEMES};
 
-/// Sons et animations. La musique et les animations servent seulement au thème Amiga.
+/// Sons et animations. La musique et les animations servent seulement aux thèmes Amiga et Amstrad.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Options {
     pub musique: bool,
