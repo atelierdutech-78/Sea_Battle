@@ -8,6 +8,7 @@ Sea Battle is a Battleship game. Play alone against the computer, or against ano
 |---|---|---|
 | [`C64/`](C64/README.md) | C64 game source code, assembler and tests | Build and play on Windows or macOS |
 | [`Amiga/`](Amiga/README.md) | Amiga game source code, in 68000 assembly | Build and play on Windows or macOS |
+| [`Amstrad/`](Amstrad/README.md) | Amstrad CPC 464 and 6128 game source code, in Z80 assembly | Build and play on Windows or macOS |
 | [`pc/`](pc/README.md) | PC version source code, in Rust, and tests | Build and play on Windows, macOS or Linux |
 | [`icons/`](icons/) | Icons of the PC version, and their source | |
 | [`Docker_Server/`](Docker_Server/README.md) | Two-player server, in Docker | Install on Windows or macOS |
